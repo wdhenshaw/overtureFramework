@@ -2,7 +2,9 @@
 OS := $(OS)
 
 ifeq ($(OS),)
-  ifeq ($(OSTYPE),darwin)
+  # Use uname rather than $(OSTYPE): only tcsh exports OSTYPE (as "darwin");
+  # bash and zsh do not export it, and report e.g. "darwin24.0" if they do.
+  ifeq ($(shell uname -s),Darwin)
     OS := Darwin
   endif
 endif

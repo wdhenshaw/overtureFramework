@@ -10,6 +10,9 @@ o See INSTALL_UBUNTU for detailed installation instructions for Ubuntu.
 
 o See INSTALL_MAC for detailed installation instructions for macOS.
 
+o To have an AI coding assistant such as Claude Code do the macOS installation for you,
+  point it at INSTALL_MAC_CLAUDE.md (it follows INSTALL_MAC and checks the result).
+
 
 (0) Make sure sure that "." is in your path, many Overture and cg scripts assume this.
       For example, I have the following in my .cshrc
