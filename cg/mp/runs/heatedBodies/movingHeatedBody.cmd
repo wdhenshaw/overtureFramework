@@ -5,7 +5,7 @@
 echo to terminal 0
 # 
 # Usage:
-#    cgmp [-noplot] io -g=<name> -method=[ins|cns] -nu=<> -mu=<> -kappa=<num> -tf=<tFinal> -tp=<tPlot> ...
+#    cgmp [-noplot] movingHeatedBody -g=<name> -method=[ins|cns] -nu=<> -mu=<> -kappa=<num> -tf=<tFinal> -tp=<tPlot> ...
 #           -solver=<yale/best> -ktcFluid=<> -ktcFluid=<> -tz=[poly/trig/none] -bg=<backGroundGrid> ...
 #           -nc=<num> degreex=<num> -degreet=<num> -ts=[fe|be|im|pc] -coupled=[0|1]  -mixedInterface=[0|1] ...
 #           -go=[run/halt/og]
@@ -29,7 +29,7 @@ $degreeSpace=2; $degreeTime=2; $T0=10.; $Twall=10.;
 $u0=0.;  $Tf0=0; # initial velocity and temp in the fluid
 $nu=.025; $kThermal=-1.; $ktcFluid=.05; $kappa=.04; $ktcSolid=.5; $ad2=0; 
 $bcTypeFluid="wall"; # [wall|inflow]
-$uInflow=0.;             # inflow velocity
+$uInflow=0.;  $vInflow=0.;           # inflow velocity
 $gravity = "0 -10. 0."; $solver="best"; $dtMax=.05; $psolver="best"; $pc="ilu"; $ogmgCoarseGridSolver="yale"; $ogmgIlucgFill=20; $ogmgAutoChoose=0;
 $rtolp=1.e-5; $atolp=1.e-7; $rtoli=1.e-7; $atoli=1.e-9; 
 $fx1=1.; $fx2=2.; 
@@ -49,7 +49,7 @@ include $getCommonOptions
 #  -- now get additional options: 
 GetOptions( "degreex=i"=>\$degreex, "degreet=i"=>\$degreet,"fx1=f"=>\$fx1,"fx2=f"=>\$fx2,"T0=f"=>\$T0,"Twall=f"=>\$Twall,\
             "ad2=i"=>\$ad2, "method=s"=>\$method , "flushFrequency=s"=>\$flushFrequency, "solver=s"=>\$solver, "psolver=s"=>\$psolver,\
-            "ogmgAutoChoose=i"=>\$ogmgAutoChoose,  "bcTypeFluid=s"=>\$bcTypeFluid,"uInflow=f"=>\$uInflow,\
+            "ogmgAutoChoose=i"=>\$ogmgAutoChoose,  "bcTypeFluid=s"=>\$bcTypeFluid,"uInflow=f"=>\$uInflow,"vInflow=f"=>\$vInflow,\
             "tx=f"=>\$tx,"ty=f"=>\$ty ,"amps=f"=>\$amps   );
 # -------------------------------------------------------------------------------------------------
 if( $kThermal < 0 && $method eq "ins" ){ $kThermal=$nu/$prandtl; }; 
@@ -81,12 +81,16 @@ $domainName=outerDomain; $solverName="fluid";
 $bc = "all=noSlipWall\n bcNumber100=noSlipWall, mixedDerivative(0.*t+1.*t.n=0.)\n bcNumber100=heatFluxInterface";
 # try inflow outflow
 $halfH=0.2; $cpn=1; 
-$bcInflow = "all=noSlipWall\n  bcNumber1=inflowWithVelocityGiven, parabolic(d=$halfH, p=1.,u=$uInflow,T=$Tf0)\n bcNumber2=outflow, pressure(10.*p+$cpn*p.n=0.)\n bcNumber100=noSlipWall, mixedDerivative(0.*t+1.*t.n=0.)\n bcNumber100=heatFluxInterface";
+$bcInflow = "all=noSlipWall\n  bcNumber1=inflowWithVelocityGiven, parabolic(d=$halfH, p=1.,u=$uInflow,v=$vInflow,T=$Tf0)\n bcNumber2=outflow, pressure(10.*p+$cpn*p.n=0.)\n bcNumber100=noSlipWall, mixedDerivative(0.*t+1.*t.n=0.)\n bcNumber100=heatFluxInterface";
+# -- vertical channel , inflow at bottom, outflow at top
+$halfH=0.2; $cpn=1; 
+$bcInflow = "all=noSlipWall\n  bcNumber3=inflowWithVelocityGiven, parabolic(d=$halfH, p=1.,u=$uInflow,v=$vInflow,T=$Tf0)\n bcNumber4=outflow, pressure(10.*p+$cpn*p.n=0.)\n bcNumber100=noSlipWall, mixedDerivative(0.*t+1.*t.n=0.)\n bcNumber100=heatFluxInterface";
 #
 if( $bcTypeFluid eq "inflow" ){ $bc=$bcInflow; }
 #
 # $bc = "all=slipWall, mixedDerivative(0.*t+1.*t.n=0.)\n bcNumber100=noSlipWall, mixedDerivative(0.*t+1.*t.n=0.)\n bcNumber100=heatFluxInterface";
-if( $tz eq "turn off twilight zone" ){$ic = "uniform flow\n p=1., u=$uInflow, T=$Tf0";}
+# INITIAL CONDITIONS
+if( $tz eq "turn off twilight zone" ){$ic = "uniform flow\n p=1., u=$uInflow, v=$uInflow, T=$Tf0";}
 $ktc=$ktcFluid; 
 $fx=$fx1; $fy=$fx1; $fz=$fx1; $ft=$fx1;
 if( $method eq "ins" ){ $cmd = "include $ENV{CG}/mp/cmd/insDomain.h"; }else{ $cmd ="*"; };
@@ -97,7 +101,7 @@ $cmd
 $bc = "all=noSlipWall uniform(u=.0,T=$T0)\n bcNumber100=noSlipWall, mixedDerivative(0.*t+1.*t.n=0.)\n bcNumber100=heatFluxInterface";
 # gravitationally stratified : rho(y) = rho0*exp( gravity[1]/(Rg*T0) ( y - y0 ))
 $rho0=1.; $y0=0.; 
-if( $tz eq "turn off twilight zone" ){ $ic = "OBIC:user defined...\n gravitationally stratified\n $rho0 $y0\n r=$rho0 u=$uInflow v=0. T=$T0\n exit";}
+if( $tz eq "turn off twilight zone" ){ $ic = "OBIC:user defined...\n gravitationally stratified\n $rho0 $y0\n r=$rho0 u=$uInflow v=$vInflow T=$T0\n exit";}
 if( $method eq "cns" ){ $cmd = "include $ENV{CG}/mp/cmd/cnsDomain.h"; }else{ $cmd ="*"; };
 $cmd
 #

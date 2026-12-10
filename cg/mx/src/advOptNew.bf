@@ -1502,20 +1502,21 @@ else if( updateSolution.eq.1 )then
        do iv=0,numberOfPolarizationVectors-1
          pce = pc+iv*nd
 
-         OGDERIV( 0,0,0,0,i1,i2,i3,t, pc, p0    )
-         OGDERIV( 1,0,0,0,i1,i2,i3,t, pc, p0t   )
-         OGDERIV( 2,0,0,0,i1,i2,i3,t, pc, p0tt  )
-         OGDERIV( 3,0,0,0,i1,i2,i3,t, pc, p0ttt )
-         OGDERIV( 4,0,0,0,i1,i2,i3,t, pc, p0tttt)
-         OGDERIV( 0,2,0,0,i1,i2,i3,t, pc, p0xx  )
-         OGDERIV( 0,0,2,0,i1,i2,i3,t, pc, p0yy  )
-         OGDERIV( 0,0,0,2,i1,i2,i3,t, pc, p0zz  )
-         OGDERIV( 1,2,0,0,i1,i2,i3,t, pc, p0xxt )
-         OGDERIV( 1,0,2,0,i1,i2,i3,t, pc, p0yyt )
-         OGDERIV( 1,0,0,2,i1,i2,i3,t, pc, p0zzt )
-         OGDERIV( 2,2,0,0,i1,i2,i3,t, pc, p0xxtt)
-         OGDERIV( 2,0,2,0,i1,i2,i3,t, pc, p0yytt)
-         OGDERIV( 2,0,0,2,i1,i2,i3,t, pc, p0zztt)
+         ! *wdh* 2026, Nov 11 -- changed pc below to pce (found when working on cgWave)
+         OGDERIV( 0,0,0,0,i1,i2,i3,t, pce, p0    )
+         OGDERIV( 1,0,0,0,i1,i2,i3,t, pce, p0t   )
+         OGDERIV( 2,0,0,0,i1,i2,i3,t, pce, p0tt  )
+         OGDERIV( 3,0,0,0,i1,i2,i3,t, pce, p0ttt )
+         OGDERIV( 4,0,0,0,i1,i2,i3,t, pce, p0tttt)
+         OGDERIV( 0,2,0,0,i1,i2,i3,t, pce, p0xx  )
+         OGDERIV( 0,0,2,0,i1,i2,i3,t, pce, p0yy  )
+         OGDERIV( 0,0,0,2,i1,i2,i3,t, pce, p0zz  )
+         OGDERIV( 1,2,0,0,i1,i2,i3,t, pce, p0xxt )
+         OGDERIV( 1,0,2,0,i1,i2,i3,t, pce, p0yyt )
+         OGDERIV( 1,0,0,2,i1,i2,i3,t, pce, p0zzt )
+         OGDERIV( 2,2,0,0,i1,i2,i3,t, pce, p0xxtt)
+         OGDERIV( 2,0,2,0,i1,i2,i3,t, pce, p0yytt)
+         OGDERIV( 2,0,0,2,i1,i2,i3,t, pce, p0zztt)
 
          ! Derivatives of OG individual p eqn forcing terms fp
          fp00      = p0tt   + b1v(iv)*p0t   + b0v(iv)*p0   - a1v(iv)*e0t   - a0v(iv)*e0

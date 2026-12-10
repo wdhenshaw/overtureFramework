@@ -43,7 +43,7 @@ exit this menu
 DISPLAY SQUARES:0 0
 DISPLAY AXES:0 0
 # displacement
-# pause
+pause
 #
 line width scale factor:0 3
 hardcopy vertical resolution:0 2048

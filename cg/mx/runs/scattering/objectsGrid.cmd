@@ -78,14 +78,16 @@ create mappings
 #
 $gridNames="#"; 
 #
-# --- build I-beam grid 
+# --- build the master I-beam grid ----
 #
 $count=0;
 # For IBeam: 
 $centerHeight=.75; $centerWidth=.25;
 $edgeHeight=.25;   $edgeWidth=1.;
 include $ENV{CG}/mx/runs/scattering/iBeam.h
-# include iBeam.h
+#
+# --- now build copies by translation and rotation
+#
 $mapName="iBeamGridBase";
 # 
 $xr=.0; $yr=0; # center for rotation
@@ -101,11 +103,13 @@ $xShift=-1; $yShift=-1.5; $angle=90;
 $count=$count+1; $gridName="iBeam$count"; $gridNames .= "\n" . $gridName;
 include $ENV{CG}/mx/runs/scattering/transform.h
 #
-# --- build base split-ring
+# --- build the master split-ring grid ----
 #
 $count=0;
 include $ENV{CG}/mx/runs/scattering/splitRing.h
 $mapName="splitRingGridBase";
+#
+# --- now build copies by translation and rotation
 # 
 $xr=.0; $yr=0; # center for rotation
 $xShift=3.5; $yShift=0; $angle=0; 
@@ -121,10 +125,12 @@ $count=$count+1; $gridName="splitRing$count"; $gridNames .= "\n" . $gridName;
 include $ENV{CG}/mx/runs/scattering/transform.h
 #
 #
-#  -- build the baseTriangle
+#  -- build the master triangle grid ---
 include $ENV{CG}/mx/runs/scattering/triangle.h
 #
-# build shifted/rotated/scaled versions
+#
+# --- now build copies by translation and rotation
+# 
 $count=0;
 $mapName="triangleBase";
 # 

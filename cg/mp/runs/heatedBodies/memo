@@ -3,10 +3,38 @@ ml=3
 
 longer domain, taller too..
 ogen -noplot solidAnnulusInASquareGrid.cmd -prefix=solidAnnulusInARectangle -xb=5 -yb=1.5 -order=2 -interp=e -factor=4 -ml=2
-ogen -noplot solidAnnulusInASquareGrid.cmd -prefix=solidAnnulusInARectangle -xb=2 -yb=1.5 -order=2 -interp=e -factor=8 -ml=3
+ogen -noplot solidAnnulusInASquareGrid.cmd -prefix=solidAnnulusInARectangle -xb=4 -yb=1.5 -order=2 -interp=e -factor=8 -ml=3
 
 ****************************************
+***** Wed Aug 12, 2026
+***** Tues Aug 11, 2026
 ***** Fri Aug 7, 2026
+
+MAKE A VERTICAL CHANNEL 
+ogen -noplot solidAnnulusInASquareGrid.cmd -prefix=solidAnnulusInAVerticalChannel -yb=5 -order=2 -interp=e -factor=16 -ml=4
+ogen -noplot solidAnnulusInASquareGrid.cmd -prefix=solidAnnulusInAVerticalChannel -yb=5 -order=2 -interp=e -factor=8 -ml=3
+ogen -noplot solidAnnulusInASquareGrid.cmd -prefix=solidAnnulusInAVerticalChannel -yb=5 -order=2 -interp=e -factor=4 -ml=2
+
+
+@@@@@@@@ G16 
+plotStuff plotSolution -show=movingHeatedAnnulusRectangleG16.show -name=movingHeatedAnnulusRectangleG16 -Tfmin=0 -Tfmax=3.5 -sol=13 23 35
+
+OK
+setsid $cgmp -noplot movingHeatedBody.cmd -g=solidAnnulusInAVerticalChannele16.order2.ml4.hdf -method=ins -nu=0.0025 -kappa=0.004 -ad2=1 -tf=2 -tp=0.05 -bcTypeFluid=inflow -uInflow=1 -solver=yale -psolver=multigrid -ogmgAutoChoose=0 -show=movingHeatedAnnulusRectangleG16.show -tx=1 -ty=0 -amps=0.3  -go=go > movingHeatedAnnulusRectangleG16.out
+
+
+
+@@@@@@@@ G8 
+plotStuff plotSolution -show=movingHeatedAnnulusRectangleG8.show -name=movingHeatedAnnulusRectangleG8 -Tfmin=0 -Tfmax=3.5 -sol=13 23 35
+
+WRONG IC: 
+setsid $cgmp -noplot movingHeatedBody.cmd -g=solidAnnulusInAVerticalChannele8.order2.ml3.hdf -method=ins -nu=0.005 -kappa=0.0075 -ad2=1 -tf=2 -tp=0.05 -bcTypeFluid=inflow -uInflow=1 -solver=yale -psolver=multigrid -ogmgAutoChoose=0 -show=movingHeatedAnnulusRectangleG8.show -tx=1 -ty=0 -amps=0.3  -go=go > movingHeatedAnnulusRectangleG8.out
+
+@@@@@@@@ G4 vertical  OK till t=2
+plotStuff plotSolution -show=movingHeatedAnnulusRectangleG4.show -name=movingHeatedAnnulusRectangleG4 -sol=1
+
+setsid $cgmp -noplot movingHeatedBody.cmd -g=solidAnnulusInAVerticalChannele4.order2.ml2.hdf -method=ins -nu=0.01 -kappa=0.02 -ad2=1 -tf=2 -tp=0.05 -bcTypeFluid=inflow -uInflow=1 -solver=yale -psolver=multigrid -ogmgAutoChoose=0 -show=movingHeatedAnnulusRectangleG4.show -tx=1 -ty=0 -amps=0.3 -go=go > movingHeatedAnnulusRectangleG4.out
+
 
 
 TRY USING INFLOW AND OUTFLOW INSTEAD:
@@ -14,12 +42,12 @@ TRY USING INFLOW AND OUTFLOW INSTEAD:
 >>>>>>> Bigger domain
 
 @@@@@ G8 
-plotStuff plotSolution -show=movingHeatedAnnulusRectangleG8.show -name=movingHeatedAnnulusRectangleG8 -sol=3
-
-$cgmp -noplot movingHeatedBody.cmd -g=solidAnnulusInARectanglee8.order2.ml3.hdf -method=ins -nu=0.0025 -kappa=0.005 -ad2=1 -tf=2 -tp=0.05 -bcTypeFluid=inflow -uInflow=1 -solver=yale -psolver=multigrid -ogmgAutoChoose=0 -show=movingHeatedAnnulusRectangleG8.show -tx=0 -ty=1 -amps=0.3  -go=go > movingHeatedAnnulusRectangleG8.out
+plotStuff plotSolution -show=movingHeatedAnnulusRectangleG8b.show -name=movingHeatedAnnulusRectangleG8b -sol=1
+To do: 
+$cgmp -noplot movingHeatedBody.cmd -g=solidAnnulusInARectanglee8.order2.ml3.hdf -method=ins -nu=0.0025 -kappa=0.005 -ad2=1 -tf=2 -tp=0.05 -bcTypeFluid=inflow -uInflow=1 -solver=yale -psolver=multigrid -ogmgAutoChoose=0 -show=movingHeatedAnnulusRectangleG8b.show -tx=0 -ty=1 -amps=0.3  -go=go > movingHeatedAnnulusRectangleG8.out
 
 @@@@@@@@ G4 --> inflow at outflow 
-plotStuff plotSolution -show=movingHeatedAnnulusRectangleG4.show -name=movingHeatedAnnulusRectangleG4 -sol=3
+plotStuff plotSolution -show=movingHeatedAnnulusRectangleG4.show -name=movingHeatedAnnulusRectangleG4 -sol=1
 
 $cgmp -noplot movingHeatedBody.cmd -g=solidAnnulusInARectanglee4.order2.ml2.hdf -method=ins -nu=0.01 -kappa=0.02 -ad2=1 -tf=2 -tp=0.05 -bcTypeFluid=inflow -uInflow=1 -solver=yale -psolver=multigrid -ogmgAutoChoose=0 -show=movingHeatedAnnulusRectangleG4.show -tx=0 -ty=1 -amps=0.3  -go=go > movingHeatedAnnulusRectangleG4.out
 

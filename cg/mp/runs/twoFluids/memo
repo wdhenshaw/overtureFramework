@@ -1,0 +1,152 @@
+
+
+***************************************************
+******** Fri AUg 14, 2026
+
+CONT ON A FLUID DISK IN A BOX
+
+ogen noplot diskArray -interp=e -nCylx=2 -nCyly=1 -bc="1 2 3 4" -rad=.5 -dist=1.25 -factor=4  
+ogen noplot diskArray -interp=e -nCylx=2 -nCyly=1 -bc="1 2 3 4" -rad=.5 -dist=1.25 -factor=8  
+
+@@ G8 TWO DISKS, HOT BOTTOM: 
+plotStuff plotSolution -show=twoFluidDisksG8 -domain1=outerDomain -domain2=innerDomain -field=streamLines -res=2048 -sol=70 110 122
+plotStuff plotSolution -show=twoFluidDisksG8 -domain1=outerDomain -domain2=innerDomain -res=2048 -sol=70 110 122
+
+setsid $cgmp -noplot fluidDiskInAChannel.cmd -g=diskArray2x1ye8.order2.hdf -method=ins -nu1=2.0e-4 -nu2=2.0e-4 -ad2=1 -tf=100 -tp=0.5 -bcTypeFluid=wall -Tbody=0 -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=twoFluidDisksG8.show -go=go > twoFluidDisksG8.out
+
+
+
+@@ G4 TWO DISKS, HOT BOTTOM: 
+plotStuff plotSolution -show=twoFluidDisksG4 -domain1=outerDomain -domain2=innerDomain -sol=1
+
+setsid $cgmp -noplot fluidDiskInAChannel.cmd -g=diskArray2x1ye4.order2.hdf -method=ins -nu1=2.0e-4 -nu2=2.0e-4 -ad2=1 -tf=100 -tp=0.5 -bcTypeFluid=wall -Tbody=0 -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=twoFluidDisksG4.show -go=go > twoFluidDisksG4.out
+
+
+MORE DISKS
+ogen noplot diskArray -interp=e -nCylx=2 -nCyly=2 -factor=8  
+ogen noplot diskArray -interp=e -nCylx=2 -nCyly=2 -factor=4  
+ogen noplot diskArray -interp=e -nCylx=2 -nCyly=2 -factor=2  
+
+@@ G8 FOUR DISKS
+plotStuff plotSolution -show=fourFluidDisksG8 -domain1=outerDomain -domain2=innerDomain -field=streamLines -res=2048 -sol=27   
+plotStuff plotSolution -show=fourFluidDisksG8 -domain1=outerDomain -domain2=innerDomain -res=2048 -sol=27   
+
+setsid $cgmp -noplot fluidDiskInAChannel.cmd -g=diskArray2x2ye8.order2.hdf -method=ins -nu1=2.0e-4 -nu2=2.0e-4 -ad2=1 -tf=20 -tp=0.5 -bcTypeFluid=wall -Tbody=10 -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=fourFluidDisksG8.show -go=go > fourFluidDisksG8.out
+
+
+@@ G4 FOUR DISKS
+plotStuff plotSolution -show=fourFluidDisksG4 -domain1=outerDomain -domain2=innerDomain -sol=1           
+
+setsid $cgmp -noplot fluidDiskInAChannel.cmd -g=diskArray2x2ye4.order2.hdf -method=ins -nu1=1.0e-3 -nu2=1.0e-3 -ad2=1 -tf=20 -tp=0.5 -bcTypeFluid=wall -vInflow=1 -Tbody=10 -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=fourFluidDisksG4.show -go=go > fourFluidDisksG4.out
+
+
+$cgmp fluidDiskInAChannel.cmd -g=diskArray2x2ye2.order2.hdf -method=ins -nu1=5.0e-3 -nu2=5.0e-3 -ad2=1 -tf=10 -tp=0.2 -bcTypeFluid=wall -vInflow=1 -Tbody=10 -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=fourFluidDisksG2.show -go=halt
+
+
+@@@@@@@@G16 DISK IN A CHANNEL
+plotStuff plotSolution -show=fluidDiskInAChannelG16 -domain1=outerDomain -domain2=innerDomain -sol=1           
+
+$cgmp -noplot fluidDiskInAChannel.cmd -g=diskInAChannele16.order2.hdf -method=ins -nu1=2.0e-3 -nu2=2.0e-3 -ad2=1 -tf=5 -tp=0.1 -bcTypeFluid=inflow -vInflow=1 -Tbody=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=fluidDiskInAChannelG16.show -go=go > fluidDiskInAChannelG16.out
+
+
+***************************************************
+******** Thurs Aug 13, 2026
+
+START ON A FLUID DISK IN A BOX
+
+ogen -noplot io.cmd -prefix=diskInAChannel -yb=2 -interp=e -order=2 -factor=16
+ogen -noplot io.cmd -prefix=diskInAChannel -yb=2 -interp=e -order=2 -factor=8
+ogen -noplot io.cmd -prefix=diskInAChannel -yb=2 -interp=e -order=2 -factor=4
+ogen -noplot io.cmd -prefix=diskInAChannel -yb=2 -interp=e -order=2 -factor=2
+
+
+plotStuff plotSolution -show=fluidDiskInAChannelG8 -domain1=outerDomain -domain2=innerDomain -sol=1           
+      -Tmin1=0 -Tmax1=8 -Tmin2=0 -Tmax2=2 -sol=32 63 74 86
+
+
+@G8 
+$cgmp -noplot fluidDiskInAChannel.cmd -g=diskInAChannele8.order2.hdf -method=ins -nu1=5.0e-3 -nu2=5.0e-3 -ad2=1 -tf=10 -tp=0.5 -bcTypeFluid=inflow -vInflow=1 -Tbody=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=fluidDiskInAChannelG8.show -go=go > fluidDiskInAChannelG8.out
+
+@@@ G2
+$cgmp fluidDiskInAChannel.cmd -g=diskInAChannele2.order2.hdf -method=ins -nu1=5.0e-2 -nu2=5.0e-2 -ad2=1 -tf=100 -tp=.1 -bcTypeFluid=inflow -vInflow=1 -Tbody=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=fluidDiskInAChannelG2.show -go=halt
+
+
+ogen -noplot twoFluidsGrid -outerBC=xPeriodic -order=2 -interp=e -nCylx=7 -factor=8
+
+twoFluidsGridXp7Cylse8.order2.hdf
+
+@@@@@ G16 7 cyls
+plotStuff plotSolution -show=twoFluids7CylsG16 -Tmin1=0 -Tmax1=8 -Tmin2=0 -Tmax2=2 -sol=32 41 83
+
+
+$cgmp -noplot twoFluids.cmd -g=twoFluidsGridXp7Cylse16.order2.hdf -method=ins -nu1=1.0e-4 -nu2=1.0e-4 -ad2=1 -tf=100 -tp=1 -bcTypeFluid=wall -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=twoFluids7CylsG16.show -go=go > twoFluids7CylsG16.out
+
+
+***************************************************
+******** Wed Aug 12, 2026
+
+
+ADD obstacles in the domains
+
+ADD SOME ANNULUS
+
+
+
+ogen -noplot twoFluidsGrid -outerBC=xPeriodic -order=2 -interp=e -factor=16
+
+
+
+@@@ G32 
+plotStuff plotSolution -show=twoFluidsG32a5 -Tmin1=0 -Tmax1=8 -Tmin2=0 -Tmax2=2 -sol=32 63 74 86
+
+
+setsid $cgmp -noplot twoFluids.cmd -g=twoFluidsGridXpe32.order2.hdf -method=ins -nu1=1e-5 -nu2=1e-5 -ad2=1 -tf=100 -tp=1 -bcTypeFluid=wall -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=twoFluidsG32a5.show -go=go > twoFluidsG32a5.out
+
+setsid $cgmp -noplot twoFluids.cmd -g=twoFluidsGridXpe32.order2.hdf -method=ins -nu1=1e-5 -nu2=1e-5 -ad2=1 -tf=100 -tp=1 -bcTypeFluid=wall -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=twoFluidsG32aaa.show -go=go > twoFluidsG32aaa.out
+
+
+
+$cgmp twoFluids.cmd -g=twoFluidsGridXpe16.order2.hdf -method=ins -nu1=1.0e-4 -nu2=1.0e-4 -ad2=1 -tf=100 -tp=1 -bcTypeFluid=wall -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=twoFluidsG16.show -go=halt
+
+
+$cgmp twoFluids.cmd -g=twoFluidsGridXpe8.order2.hdf -method=ins -nu1=0.001 -nu2=0.01 -ad2=1 -tf=20 -tp=1 -bcTypeFluid=wall -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=twoFluidsG8.show -go=halt
+
+
+
+Heated bottom, closed box
+
+Periodic in x: 
+ogen -noplot twoFluidsGrid -outerBC=xPeriodic -order=2 -interp=e -factor=32
+ogen -noplot twoFluidsGrid -outerBC=xPeriodic -order=2 -interp=e -factor=16
+ogen -noplot twoFluidsGrid -outerBC=xPeriodic -order=2 -interp=e -factor=8
+ogen -noplot twoFluidsGrid -outerBC=xPeriodic -order=2 -interp=e -factor=4
+
+CHANGE OPTIONS: NOW SET nu and Prandtl
+
+@@@ G32 
+plotStuff plotSolution -show=twoFluidsG32 -Tmin1=0 -Tmax1=8 -Tmin2=0 -Tmax2=2 -sol=32 63 74 86
+
+setsid $cgmp -noplot twoFluids.cmd -g=twoFluidsGridXpe32.order2.hdf -method=ins -nu1=1e-5 -nu2=1e-5 -ad2=1 -tf=100 -tp=1 -bcTypeFluid=wall -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=twoFluidsG32.show -go=go > twoFluidsG32.out
+
+@@ G16 : Looks good: go longer to see Rayleigh-Benard cells
+plotStuff plotSolution -show=twoFluidsG16 -sol=11 21 31 
+
+setsid $cgmp -noplot twoFluids.cmd -g=twoFluidsGridXpe16.order2.hdf -method=ins -nu1=1.0e-4 -nu2=1.0e-4 -ad2=1 -tf=100 -tp=1 -bcTypeFluid=wall -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=twoFluidsG16.show -go=go > twoFluidsG16.out
+
+$cgmp twoFluids.cmd -g=twoFluidsGridXpe8.order2.hdf -method=ins -nu1=0.001 -nu2=0.01 -ad2=1 -tf=20 -tp=1 -bcTypeFluid=wall -Twall=10 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=twoFluidsG8.show -go=halt
+
+
+$cgmp twoFluids.cmd -g=twoFluidsGridXpe4.order2.hdf -method=ins -nu1=0.05 -kThermal1=0.04 -ktcFluid1=0.05 -nu2=0.1 -kThermal2=0.07 -ktcFluid2=.04 -ad2=1 -tf=2 -tp=0.05 -bcTypeFluid=wall -Twall=1 -solver=yale -psolver=yale -ogmgAutoChoose=0 -show=twoFluidsG2.show -go=halt
+
+***************************************************
+******** Tues Aug 11, 2026
+
+START ON TWO INS REGIONS WITH HEAT TRANSFER
+
+
+ogen -noplot twoFluidsGrid -factor=2 -order=2 -interp=e
+
+twoFluidsGride2.order2.hdf
+
+
+$cgmp twoFluids.cmd -g=twoFluidsGride2.order2.hdf -method=ins -nu=0.05 -kappa=0.05 -ad2=1 -tf=2 -tp=0.01 -bcTypeFluid=inflow -uInflow=1 -solver=yale -psolver=multigrid -ogmgAutoChoose=0 -show=twoFluidsG2.show -go=halt

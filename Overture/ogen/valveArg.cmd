@@ -16,7 +16,8 @@
 #
 $order=2; $factor=1; $interp="i"; # default values
 $orderOfAccuracy = "second order"; $ng=2; $interpType = "implicit for all grids";
-$name=""; $xa=-2.; $xb=2.; $ya=-2.; $yb=2.; 
+$name=""; 
+$xa=0.; $xb=1.; $ya=0.; $yb=1.;
 $ml=0; 
 # 
 # get command line arguments
@@ -58,15 +59,13 @@ create mappings
       backGround
     set corners
       # 0 1.  0 1.
-      $xa=0.; $xb=1.; $ya=0.; $yb=1.;
       $xa $xb $ya $yb
     lines
- # 41 41
- # 51 51
-      # 49 49 
       $nx = intmg( ($xb-$xa)/$ds +1.5 ); 
       $ny = intmg( ($yb-$ya)/$ds +1.5 ); 
       $nx $ny
+    boundary conditions
+      1 2 3 4 
     share
       1 2 3 4
   exit
@@ -77,11 +76,6 @@ create mappings
     mappingName
       valve
     vertices
- # .4 .4 .65 .65  ok
- # .45 .45 .7 .7  ok
- # .47  .47  .72  .72  ok
- # .475 .475 .725 .725 no
- # .47  .47  .72  .72  last used, ok
      4
      0.47  0.
      0.47  .75
@@ -89,17 +83,11 @@ create mappings
      0.72  0.
     n-dist
       fixed normal distance
- # .1
-      # $nDist=.05; 
-      # $nr = int( $rFactor*$nDist/$ds + 2.5 );
-#       -- fix grid points in the normal direction
+      #       -- fix grid points in the normal direction
       $nr = intmg( 8+1.5);
       $nDist = ($nr-5)*$ds;  if( $nDist>.05 ){ $nDist=.05; }
       $nDist
     lines
- # 65 9
- # 75 9
-      # 73 9 
       # $rFactor=2.0; # extra grid points in normal direction for stretching
       $length=1.7; # approx length of the curve
       $sFactor=1.1; 
@@ -108,6 +96,8 @@ create mappings
     boundary conditions
       1 1 1 0
     share
+      # two boundaries of the valve lie on (share) the bottom boundary of the backGround grid.
+      # The share flag is to to 3 for these boundaries to match the share flag on the backGround grid.
       3 3 0 0 
     sharpness
       15
@@ -137,13 +127,8 @@ create mappings
       0.5 1.
       n-dist
         fixed normal distance
- # .1
-        # .05
         $nDist
       lines
- # 61 9
- # 61 9
-        # 65 9
         $length=1.; # approx length of the curve
         $ns = intmg( $sFactor*$length/$ds +1.5 );
         $ns $nr 
@@ -157,6 +142,7 @@ create mappings
       boundary conditions
         1 1 1 0
       share
+        # The stopper shares a boundary with the right and top boundaries of the backGround grid.
         2 4 0 0
   exit
 exit

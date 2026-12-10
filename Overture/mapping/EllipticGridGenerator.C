@@ -48,7 +48,7 @@ startingGrid(const realArray & u0,
       if( level==0 )
         rBoundary[level](J1,J2,J3,Rr) =r0(J1,J2,J3,Rx);
       else
-	fineToCoarse(level-1,rBoundary[level-1],rBoundary[level]);    
+        fineToCoarse(level-1,rBoundary[level-1],rBoundary[level]);    
     }
 
     xBoundary[level].updateToMatchGrid(mg[level],all,all,all,Rx);
@@ -147,7 +147,7 @@ getResidual(realArray & resid1,
     }
     
     if( useBlockTridiag )
-	printf("******getResidual: BlockTridiag not implemented yet. Using non-block line smooth *****\n");
+        printf("******getResidual: BlockTridiag not implemented yet. Using non-block line smooth *****\n");
 
     // printf("getResidual : compute urr...\n");
       
@@ -156,20 +156,20 @@ getResidual(realArray & resid1,
       switch (lineSmoothType)
       {
       case line1Smooth:
-	resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,1)*( uss(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis2,level)))+
+        resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,1)*( uss(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis2,level)))+
                                   source[level](J1,J2,J3,1)*us(J1,J2,J3,j) )+
-			     coeff(J1,J2,J3,2)*( urs(J1,J2,J3,j) ) );
-	break;
+                             coeff(J1,J2,J3,2)*( urs(J1,J2,J3,j) ) );
+        break;
       case line2Smooth:
-	resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,0)*( urr(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis1,level)))+
+        resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,0)*( urr(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis1,level)))+
                              source[level](J1,J2,J3,0)*ur(J1,J2,J3,j) )+
-			     coeff(J1,J2,J3,2)*( urs(J1,J2,J3,j) ) );
-	break;
-      default:	
-	resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,0)*( urr(J1,J2,J3,j)+source[level](J1,J2,J3,0)*ur(J1,J2,J3,j) )+
-			     coeff(J1,J2,J3,1)*( uss(J1,J2,J3,j)+source[level](J1,J2,J3,1)*us(J1,J2,J3,j) )+
-			     coeff(J1,J2,J3,2)*( urs(J1,J2,J3,j) ) );
-	break;
+                             coeff(J1,J2,J3,2)*( urs(J1,J2,J3,j) ) );
+        break;
+      default:  
+        resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,0)*( urr(J1,J2,J3,j)+source[level](J1,J2,J3,0)*ur(J1,J2,J3,j) )+
+                             coeff(J1,J2,J3,1)*( uss(J1,J2,J3,j)+source[level](J1,J2,J3,1)*us(J1,J2,J3,j) )+
+                             coeff(J1,J2,J3,2)*( urs(J1,J2,J3,j) ) );
+        break;
       }
       
     }
@@ -191,12 +191,12 @@ getResidual(realArray & resid1,
       
       realArray norm= evaluate( SQR(normal(J1,J2,J3,0)) + SQR(normal(J1,J2,J3,1)) + SQR(normal(J1,J2,J3,2)) );
       const realArray & normalDotResidual = evaluate( normal(J1,J2,J3,0)*resid1(J1,J2,J3,0)+
-						normal(J1,J2,J3,1)*resid1(J1,J2,J3,1)+
-						normal(J1,J2,J3,2)*resid1(J1,J2,J3,2) );
+                                                normal(J1,J2,J3,1)*resid1(J1,J2,J3,1)+
+                                                normal(J1,J2,J3,2)*resid1(J1,J2,J3,2) );
       where( norm>0. )
-	norm=normalDotResidual/norm;
+        norm=normalDotResidual/norm;
       for( j=0; j<rangeDimension; j++ )
-	resid1(J1,J2,J3,j)-=norm*normal(J1,J2,J3,j);
+        resid1(J1,J2,J3,j)-=norm*normal(J1,J2,J3,j);
     }
 
     if( debug & 4 )
@@ -210,7 +210,7 @@ getResidual(realArray & resid1,
     
 
 /* -----
-    if ((boundaryCondition(0,0)==2)||(boundaryCondition(0,1)==2)||(boundaryCondition(1,0)==2)||	(boundaryCondition(1,1)==2))
+    if ((boundaryCondition(0,0)==2)||(boundaryCondition(0,1)==2)||(boundaryCondition(1,0)==2)|| (boundaryCondition(1,1)==2))
     {
       get2DBoundaryResidual(level,resid1);
     }
@@ -242,60 +242,60 @@ getResidual(realArray & resid1,
       
       for( j=0;j<rangeDimension; j++)
       {
-	switch (lineSmoothType)
-	{
-	case line1Smooth:
-	  resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,1)*( uss(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis2,level)))+
+        switch (lineSmoothType)
+        {
+        case line1Smooth:
+          resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,1)*( uss(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis2,level)))+
                                                    source[level](J1,J2,J3,1)*us(J1,J2,J3,j) )+
-			       coeff(J1,J2,J3,2)*( utt(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis3,level)))+
+                               coeff(J1,J2,J3,2)*( utt(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis3,level)))+
                                                    source[level](J1,J2,J3,2)*ut(J1,J2,J3,j) )+
-			       coeff(J1,J2,J3,3)*urs(J1,J2,J3,j) +
-			       coeff(J1,J2,J3,4)*urt(J1,J2,J3,j) +
-			       coeff(J1,J2,J3,5)*ust(J1,J2,J3,j) );
-	  break;
-	case line2Smooth:
-	  resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,0)*( urr(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis1,level)))+
-						   source[level](J1,J2,J3,0)*ur(J1,J2,J3,j) )+
-			       coeff(J1,J2,J3,2)*( utt(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis3,level)))+
-						   source[level](J1,J2,J3,2)*ut(J1,J2,J3,j) )+
-			       coeff(J1,J2,J3,3)*urs(J1,J2,J3,j) +
-			       coeff(J1,J2,J3,4)*urt(J1,J2,J3,j) +
-			       coeff(J1,J2,J3,5)*ust(J1,J2,J3,j) );
-	  break;
-	case line3Smooth:
-	  resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,0)*( urr(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis1,level)))+
+                               coeff(J1,J2,J3,3)*urs(J1,J2,J3,j) +
+                               coeff(J1,J2,J3,4)*urt(J1,J2,J3,j) +
+                               coeff(J1,J2,J3,5)*ust(J1,J2,J3,j) );
+          break;
+        case line2Smooth:
+          resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,0)*( urr(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis1,level)))+
                                                    source[level](J1,J2,J3,0)*ur(J1,J2,J3,j) )+
-			       coeff(J1,J2,J3,1)*( uss(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis2,level)))+
+                               coeff(J1,J2,J3,2)*( utt(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis3,level)))+
+                                                   source[level](J1,J2,J3,2)*ut(J1,J2,J3,j) )+
+                               coeff(J1,J2,J3,3)*urs(J1,J2,J3,j) +
+                               coeff(J1,J2,J3,4)*urt(J1,J2,J3,j) +
+                               coeff(J1,J2,J3,5)*ust(J1,J2,J3,j) );
+          break;
+        case line3Smooth:
+          resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,0)*( urr(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis1,level)))+
+                                                   source[level](J1,J2,J3,0)*ur(J1,J2,J3,j) )+
+                               coeff(J1,J2,J3,1)*( uss(J1,J2,J3,j)+u1(J1,J2,J3,j)*(2./SQR(dx(axis2,level)))+
                                                    source[level](J1,J2,J3,1)*us(J1,J2,J3,j) )+
-			       coeff(J1,J2,J3,3)*urs(J1,J2,J3,j) +
-			       coeff(J1,J2,J3,4)*urt(J1,J2,J3,j) +
-			       coeff(J1,J2,J3,5)*ust(J1,J2,J3,j) );
-	  break;
-	default:	
-	  resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,0)*( urr(J1,J2,J3,j)+source[level](J1,J2,J3,0)*ur(J1,J2,J3,j) )+
-			       coeff(J1,J2,J3,1)*( uss(J1,J2,J3,j)+source[level](J1,J2,J3,1)*us(J1,J2,J3,j) )+
-			       coeff(J1,J2,J3,2)*( utt(J1,J2,J3,j)+source[level](J1,J2,J3,2)*ut(J1,J2,J3,j) )+
-			       coeff(J1,J2,J3,3)*urs(J1,J2,J3,j) +
-			       coeff(J1,J2,J3,4)*urt(J1,J2,J3,j) +
-			       coeff(J1,J2,J3,5)*ust(J1,J2,J3,j) );
-	}
+                               coeff(J1,J2,J3,3)*urs(J1,J2,J3,j) +
+                               coeff(J1,J2,J3,4)*urt(J1,J2,J3,j) +
+                               coeff(J1,J2,J3,5)*ust(J1,J2,J3,j) );
+          break;
+        default:        
+          resid1(J1,J2,J3,j)=-(coeff(J1,J2,J3,0)*( urr(J1,J2,J3,j)+source[level](J1,J2,J3,0)*ur(J1,J2,J3,j) )+
+                               coeff(J1,J2,J3,1)*( uss(J1,J2,J3,j)+source[level](J1,J2,J3,1)*us(J1,J2,J3,j) )+
+                               coeff(J1,J2,J3,2)*( utt(J1,J2,J3,j)+source[level](J1,J2,J3,2)*ut(J1,J2,J3,j) )+
+                               coeff(J1,J2,J3,3)*urs(J1,J2,J3,j) +
+                               coeff(J1,J2,J3,4)*urt(J1,J2,J3,j) +
+                               coeff(J1,J2,J3,5)*ust(J1,J2,J3,j) );
+        }
       }
       if( includeRightHandSide )
-	resid1(J1,J2,J3,Rx)+=rhs[level](J1,J2,J3,Rx);
+        resid1(J1,J2,J3,Rx)+=rhs[level](J1,J2,J3,Rx);
 
       
       if( debug & 4 )
       {
-	display(coeff,"getResidual: coeff",debugFile);
-	display(urr,"getResidual: urr",debugFile);
-	display(uss,"getResidual: uss",debugFile);
-	display(utt,"getResidual: utt",debugFile);
-	display(urs,"getResidual: urs",debugFile);
-	display(urt,"getResidual: urt",debugFile);
-	display(ust,"getResidual: ust",debugFile);
-	display(resid1,"getResidual: resid1",debugFile);
+        display(coeff,"getResidual: coeff",debugFile);
+        display(urr,"getResidual: urr",debugFile);
+        display(uss,"getResidual: uss",debugFile);
+        display(utt,"getResidual: utt",debugFile);
+        display(urs,"getResidual: urs",debugFile);
+        display(urt,"getResidual: urt",debugFile);
+        display(ust,"getResidual: ust",debugFile);
+        display(resid1,"getResidual: resid1",debugFile);
       }
-	
+        
     }
     else
     {
@@ -343,9 +343,9 @@ updateRightHandSideWithFASCorrection(int i )
 
 int EllipticGridGenerator::
 getCoefficients(realArray & coeff, 
-		const Index & J1, 
-		const Index & J2, 
-		const Index & J3,
+                const Index & J1, 
+                const Index & J2, 
+                const Index & J3,
                 const realArray & ur, 
                 const realArray & us,
                 const realArray & ut /* = Overture::nullRealDistributedArray() */ )
@@ -460,7 +460,7 @@ estimateUnderRelaxationCoefficients()
       omegaMax(0,l)=.5/( pMax[0]*dx(0,l) );
     }
     printf("estimateUnderRelaxationCoefficients: level=%i pMax=(%6.2e,%6.2e,%6.2e) omega=%6.2e\n",
-	   l,pMax[0],pMax[1],pMax[2],omegaMax(0,l));
+           l,pMax[0],pMax[1],pMax[2],omegaMax(0,l));
   }
 
   return 0;
@@ -536,25 +536,25 @@ getControlFunctions(const int & level )
         defineBoundaryControlFunction();
 
 
-	int applyBoundarySource = 0;
-	for( axis=0; axis<domainDimension; axis++ )
-	  applyBoundarySource+=( boundaryCondition(0,axis)==noSlipOrthogonalAndSpecifiedSpacing || 
-				 boundaryCondition(1,axis)==noSlipOrthogonalAndSpecifiedSpacing );
+        int applyBoundarySource = 0;
+        for( axis=0; axis<domainDimension; axis++ )
+          applyBoundarySource+=( boundaryCondition(0,axis)==noSlipOrthogonalAndSpecifiedSpacing || 
+                                 boundaryCondition(1,axis)==noSlipOrthogonalAndSpecifiedSpacing );
 
-	Index Ib1,Ib2,Ib3, Ig1,Ig2,Ig3;
-	Index Kv[3], &K1=Kv[0], &K2=Kv[1], &K3=Kv[2];
-	for( axis=0; axis<domainDimension; axis++ )
-	{
-	  for( int side=Start; side<=End; side++ )
-	  {
-	    if( boundaryCondition(side,axis)==noSlipOrthogonalAndSpecifiedSpacing )
-	    {
-	      getBoundaryIndex(mg[level].gridIndexRange(),side,axis,Ib1,Ib2,Ib3);
-	
-	      const realArray & ur =  u[level].r1(Ib1,Ib2,Ib3,Rx)(Ib1,Ib2,Ib3,Rx);  // evaluate on the boundary only
-	      const realArray & us =  u[level].r2(Ib1,Ib2,Ib3,Rx)(Ib1,Ib2,Ib3,Rx);
-	      const realArray & urr = u[level].r1r1(Ib1,Ib2,Ib3,Rx)(Ib1,Ib2,Ib3,Rx);
-	      const realArray & uss = u[level].r2r2(Ib1,Ib2,Ib3,Rx)(Ib1,Ib2,Ib3,Rx);
+        Index Ib1,Ib2,Ib3, Ig1,Ig2,Ig3;
+        Index Kv[3], &K1=Kv[0], &K2=Kv[1], &K3=Kv[2];
+        for( axis=0; axis<domainDimension; axis++ )
+        {
+          for( int side=Start; side<=End; side++ )
+          {
+            if( boundaryCondition(side,axis)==noSlipOrthogonalAndSpecifiedSpacing )
+            {
+              getBoundaryIndex(mg[level].gridIndexRange(),side,axis,Ib1,Ib2,Ib3);
+        
+              const realArray & ur =  u[level].r1(Ib1,Ib2,Ib3,Rx)(Ib1,Ib2,Ib3,Rx);  // evaluate on the boundary only
+              const realArray & us =  u[level].r2(Ib1,Ib2,Ib3,Rx)(Ib1,Ib2,Ib3,Rx);
+              const realArray & urr = u[level].r1r1(Ib1,Ib2,Ib3,Rx)(Ib1,Ib2,Ib3,Rx);
+              const realArray & uss = u[level].r2r2(Ib1,Ib2,Ib3,Rx)(Ib1,Ib2,Ib3,Rx);
   
 /* ----------
               // Scale the normal derivatives to be what we know they should be
@@ -563,93 +563,93 @@ getControlFunctions(const int & level )
               // if axis==0 then |ur| = dx/dr and |urr|= (dx/dr)*(1+beta*dr -1.)=dx*beta
 
               if( axis==axis2 )
-	      {
+              {
                 realArray & usNormInverse = evaluate(1./(SQRT( SQR(us(Ib1,Ib2,Ib3,0)) + SQR(us(Ib1,Ib2,Ib3,1)) )));
                 realArray & ussNormInverse = evaluate(1./(SQRT( SQR(uss(Ib1,Ib2,Ib3,0)) + SQR(uss(Ib1,Ib2,Ib3,1))) ));
-		for( int dir=0; dir<rangeDimension; dir++ )
-		{
+                for( int dir=0; dir<rangeDimension; dir++ )
+                {
                   // us(Ib1,Ib2,Ib3,dir)*=(boundarySpacing(side,axis)/mg[0].gridSpacing(axis))*usNormInverse;
-		  // uss(Ib1,Ib2,Ib3,dir)*=(boundarySpacing(side,axis)/mg[0].gridSpacing(axis)*
+                  // uss(Ib1,Ib2,Ib3,dir)*=(boundarySpacing(side,axis)/mg[0].gridSpacing(axis)*
                   //                       boundaryLayerExponent)*ussNormInverse;
-		  uss(Ib1,Ib2,Ib3,dir)*=boundaryLayerExponent*ussNormInverse/usNormInverse;
-		}
-	      }
-	      else
-	      {
-		throw "error";
-	      }
+                  uss(Ib1,Ib2,Ib3,dir)*=boundaryLayerExponent*ussNormInverse/usNormInverse;
+                }
+              }
+              else
+              {
+                throw "error";
+              }
 ------ */
 
-	      const realArray & urNormSquaredInverse = evaluate(1./( SQR(ur(Ib1,Ib2,Ib3,0))+SQR(ur(Ib1,Ib2,Ib3,1)) ));
-	      const realArray & usNormSquaredInverse = evaluate(1./( SQR(us(Ib1,Ib2,Ib3,0))+SQR(us(Ib1,Ib2,Ib3,1)) ));
-	  
+              const realArray & urNormSquaredInverse = evaluate(1./( SQR(ur(Ib1,Ib2,Ib3,0))+SQR(ur(Ib1,Ib2,Ib3,1)) ));
+              const realArray & usNormSquaredInverse = evaluate(1./( SQR(us(Ib1,Ib2,Ib3,0))+SQR(us(Ib1,Ib2,Ib3,1)) ));
+          
               assert( rangeDimension==2 );
-	      
-	      
-	      printf("getControlFunctions: boundarySpacing(side,axis)=%e\n",boundarySpacing(side,axis));
-	      printf("getControlFunctions: max(uss(Ib1,Ib2,Ib3,0)) = %e \n",max(fabs(uss(Ib1,Ib2,Ib3,0))));
-	      printf("getControlFunctions: max(uss(Ib1,Ib2,Ib3,1)) = %e \n",max(fabs(uss(Ib1,Ib2,Ib3,1))));
-	    
-	      const realArray & urDotUrr = ur(Ib1,Ib2,Ib3,0)*urr(Ib1,Ib2,Ib3,0)+ur(Ib1,Ib2,Ib3,1)*urr(Ib1,Ib2,Ib3,1);
-	      const realArray & urDotUss = ur(Ib1,Ib2,Ib3,0)*uss(Ib1,Ib2,Ib3,0)+ur(Ib1,Ib2,Ib3,1)*uss(Ib1,Ib2,Ib3,1);
-	      p(Ib1,Ib2,Ib3,0) -= ( urDotUrr*urNormSquaredInverse + urDotUss*usNormSquaredInverse );
+              
+              
+              printf("getControlFunctions: boundarySpacing(side,axis)=%e\n",boundarySpacing(side,axis));
+              printf("getControlFunctions: max(uss(Ib1,Ib2,Ib3,0)) = %e \n",max(fabs(uss(Ib1,Ib2,Ib3,0))));
+              printf("getControlFunctions: max(uss(Ib1,Ib2,Ib3,1)) = %e \n",max(fabs(uss(Ib1,Ib2,Ib3,1))));
+            
+              const realArray & urDotUrr = ur(Ib1,Ib2,Ib3,0)*urr(Ib1,Ib2,Ib3,0)+ur(Ib1,Ib2,Ib3,1)*urr(Ib1,Ib2,Ib3,1);
+              const realArray & urDotUss = ur(Ib1,Ib2,Ib3,0)*uss(Ib1,Ib2,Ib3,0)+ur(Ib1,Ib2,Ib3,1)*uss(Ib1,Ib2,Ib3,1);
+              p(Ib1,Ib2,Ib3,0) -= ( urDotUrr*urNormSquaredInverse + urDotUss*usNormSquaredInverse );
 
-	      const realArray & usDotUrr = us(Ib1,Ib2,Ib3,0)*urr(Ib1,Ib2,Ib3,0)+us(Ib1,Ib2,Ib3,1)*urr(Ib1,Ib2,Ib3,1);
-	      const realArray & usDotUss = us(Ib1,Ib2,Ib3,0)*uss(Ib1,Ib2,Ib3,0)+us(Ib1,Ib2,Ib3,1)*uss(Ib1,Ib2,Ib3,1);
-	      p(Ib1,Ib2,Ib3,1) -= ( usDotUrr*urNormSquaredInverse + usDotUss*usNormSquaredInverse );
+              const realArray & usDotUrr = us(Ib1,Ib2,Ib3,0)*urr(Ib1,Ib2,Ib3,0)+us(Ib1,Ib2,Ib3,1)*urr(Ib1,Ib2,Ib3,1);
+              const realArray & usDotUss = us(Ib1,Ib2,Ib3,0)*uss(Ib1,Ib2,Ib3,0)+us(Ib1,Ib2,Ib3,1)*uss(Ib1,Ib2,Ib3,1);
+              p(Ib1,Ib2,Ib3,1) -= ( usDotUrr*urNormSquaredInverse + usDotUss*usNormSquaredInverse );
 
 
-	      if( debug & 4 )
-		display(p(Ib1,Ib2,Ib3,axis),"getControlFunctions: p(Ib1,Ib2,Ib3,axis)",debugFile);
+              if( debug & 4 )
+                display(p(Ib1,Ib2,Ib3,axis),"getControlFunctions: p(Ib1,Ib2,Ib3,axis)",debugFile);
 
-	      getGhostIndex(mg[level].gridIndexRange(),side,axis,Ig1,Ig2,Ig3,-1); // first line in
-	      realArray uDiff(Ib1,Ib2,Ib3,Rx);
-	      uDiff = u1(Ig1,Ig2,Ig3,Rx)-u1(Ib1,Ib2,Ib3,Rx);
-	      if( rangeDimension==2 )
-		uDiff(Ib1,Ib2,Ib3,0)=SQRT( SQR(uDiff(Ib1,Ib2,Ib3,0))+SQR(uDiff(Ib1,Ib2,Ib3,1)) );
-	      else
-		uDiff(Ib1,Ib2,Ib3,0)=SQRT( SQR(uDiff(Ib1,Ib2,Ib3,0))+
-					   SQR(uDiff(Ib1,Ib2,Ib3,1))+
-					   SQR(uDiff(Ib1,Ib2,Ib3,2)) );
-	      real minSpacing=min(uDiff(Ib1,Ib2,Ib3,0));
-	      real maxSpacing=max(uDiff(Ib1,Ib2,Ib3,0));
+              getGhostIndex(mg[level].gridIndexRange(),side,axis,Ig1,Ig2,Ig3,-1); // first line in
+              realArray uDiff(Ib1,Ib2,Ib3,Rx);
+              uDiff = u1(Ig1,Ig2,Ig3,Rx)-u1(Ib1,Ib2,Ib3,Rx);
+              if( rangeDimension==2 )
+                uDiff(Ib1,Ib2,Ib3,0)=SQRT( SQR(uDiff(Ib1,Ib2,Ib3,0))+SQR(uDiff(Ib1,Ib2,Ib3,1)) );
+              else
+                uDiff(Ib1,Ib2,Ib3,0)=SQRT( SQR(uDiff(Ib1,Ib2,Ib3,0))+
+                                           SQR(uDiff(Ib1,Ib2,Ib3,1))+
+                                           SQR(uDiff(Ib1,Ib2,Ib3,2)) );
+              real minSpacing=min(uDiff(Ib1,Ib2,Ib3,0));
+              real maxSpacing=max(uDiff(Ib1,Ib2,Ib3,0));
 
-	      real averageSpacing=sum(uDiff(Ib1,Ib2,Ib3,0));
-	      int num=Ib1.getLength()*Ib2.getLength()*Ib3.getLength();
-	      averageSpacing/=max(1,num);
+              real averageSpacing=sum(uDiff(Ib1,Ib2,Ib3,0));
+              int num=Ib1.getLength()*Ib2.getLength()*Ib3.getLength();
+              averageSpacing/=max(1,num);
 
-	      printf("getControlFunctions: (side,axis)=(%i,%i) requested spacing=%6.2e, actual spacing: average=%6.2e,"
-		     " min=%6.2e, max=%6.2e\n",side,axis,boundarySpacing(side,axis),averageSpacing,
-		     minSpacing,maxSpacing);
+              printf("getControlFunctions: (side,axis)=(%i,%i) requested spacing=%6.2e, actual spacing: average=%6.2e,"
+                     " min=%6.2e, max=%6.2e\n",side,axis,boundarySpacing(side,axis),averageSpacing,
+                     minSpacing,maxSpacing);
 
-	      // Fill in the interior values using transfinite interpolation.	    
-	      K1=Ib1; K2=Ib2; K3=Ib3;
+              // Fill in the interior values using transfinite interpolation.       
+              K1=Ib1; K2=Ib2; K3=Ib3;
 
-	      const realArray r1 = side==0 ? evaluate(1.-r(J1,J2,J3,axis)) : r(J1,J2,J3,axis);
+              const realArray r1 = side==0 ? evaluate(1.-r(J1,J2,J3,axis)) : r(J1,J2,J3,axis);
 
-	      for( int i=Jv[axis].getBase()+1; i<=Jv[axis].getBound()-1; i++ ) // assumes end points not changed
-	      {
-		Kv[axis]=i;
-         	for( dir=0; dir<domainDimension; dir++ )
-		  p(K1,K2,K3,dir)+=r1(K1,K2,K3)*p(Ib1,Ib2,Ib3,dir);  // incremental sum of TFI for interior pts.
-	      }
-	    }
-	  }
-	}
-	// corner correction for the TFI   **** finish for 3D ***
-	if( applyBoundarySource>1 )
-	{
-	  for( dir=0; dir<domainDimension; dir++ )
-	  {
-	    p(J1,J2,J3,dir)-=
-	      (1.-r(J1,J2,J3,0))*( 
-		(1.-r(J1,J2,J3,1))*p(J1.getBase() ,J2.getBase() ,J3.getBase(),dir) + 
-		(   r(J1,J2,J3,1))*p(J1.getBase() ,J2.getBound(),J3.getBase(),dir)  )+
-	      (   r(J1,J2,J3,0))*( 
-		(1.-r(J1,J2,J3,1))*p(J1.getBound(),J2.getBase() ,J3.getBase(),dir) + 
-		(   r(J1,J2,J3,1))*p(J1.getBound(),J2.getBound(),J3.getBase(),dir)  ) ;
-	  }
-	}
+              for( int i=Jv[axis].getBase()+1; i<=Jv[axis].getBound()-1; i++ ) // assumes end points not changed
+              {
+                Kv[axis]=i;
+                for( dir=0; dir<domainDimension; dir++ )
+                  p(K1,K2,K3,dir)+=r1(K1,K2,K3)*p(Ib1,Ib2,Ib3,dir);  // incremental sum of TFI for interior pts.
+              }
+            }
+          }
+        }
+        // corner correction for the TFI   **** finish for 3D ***
+        if( applyBoundarySource>1 )
+        {
+          for( dir=0; dir<domainDimension; dir++ )
+          {
+            p(J1,J2,J3,dir)-=
+              (1.-r(J1,J2,J3,0))*( 
+                (1.-r(J1,J2,J3,1))*p(J1.getBase() ,J2.getBase() ,J3.getBase(),dir) + 
+                (   r(J1,J2,J3,1))*p(J1.getBase() ,J2.getBound(),J3.getBase(),dir)  )+
+              (   r(J1,J2,J3,0))*( 
+                (1.-r(J1,J2,J3,1))*p(J1.getBound(),J2.getBase() ,J3.getBase(),dir) + 
+                (   r(J1,J2,J3,1))*p(J1.getBound(),J2.getBound(),J3.getBase(),dir)  ) ;
+          }
+        }
       
       }
       
@@ -664,46 +664,46 @@ getControlFunctions(const int & level )
     
       for( axis=0; axis<domainDimension; axis++ )
       {
-	// Attraction toward a point R_n^j 
-	//  P_{n} = - a sign( r_n - R_j ) exp( - c | \rv-\Rv_j | )
+        // Attraction toward a point R_n^j 
+        //  P_{n} = - a sign( r_n - R_j ) exp( - c | \rv-\Rv_j | )
     
-	for( j=0; j<numberOfPointsOfAttraction; j++ )
-	{
-	  // In the periodic case we add on the periodic images of the attraction
-	  nperiod=( boundaryCondition(0,axis)==-1 || boundaryCondition(1,axis)==-1 ) ? numberOfPeriods : 0;
+        for( j=0; j<numberOfPointsOfAttraction; j++ )
+        {
+          // In the periodic case we add on the periodic images of the attraction
+          nperiod=( boundaryCondition(0,axis)==-1 || boundaryCondition(1,axis)==-1 ) ? numberOfPeriods : 0;
 
-	  for( np=-nperiod; np<=nperiod; np++)
-	  {
-	    norm=0.;
-	    for( dir=0; dir<domainDimension; dir++ )
-	    {
-	      rMinusR0(J1,J2,J3,dir) = r(J1,J2,J3,dir) - (pointAttractionParameters(2+dir,j)-np);
-	      norm += SQR(rMinusR0(J1,J2,J3,dir));
-	    }
-	    norm=SQRT(norm);
-	    p(J1,J2,J3,axis) -=pointAttractionParameters(0,j)*signOf(rMinusR0(J1,J2,J3,axis))*
-	      exp(-pointAttractionParameters(1,j)*norm);
-	  }
-	}
+          for( np=-nperiod; np<=nperiod; np++)
+          {
+            norm=0.;
+            for( dir=0; dir<domainDimension; dir++ )
+            {
+              rMinusR0(J1,J2,J3,dir) = r(J1,J2,J3,dir) - (pointAttractionParameters(2+dir,j)-np);
+              norm += SQR(rMinusR0(J1,J2,J3,dir));
+            }
+            norm=SQRT(norm);
+            p(J1,J2,J3,axis) -=pointAttractionParameters(0,j)*signOf(rMinusR0(J1,J2,J3,axis))*
+              exp(-pointAttractionParameters(1,j)*norm);
+          }
+        }
     
-	// Attraction toward a line 
-	//  P_{n} = - a sign( r_n - R_j ) exp( - c | r_n - R_j | )
-	for( j=0; j<numberOfLinesOfAttraction; j++ )
-	{
-	  if( lineAttractionDirection(j)==axis )
-	  {
-	    // In the periodic case we add on the periodic images of the attraction
-	    nperiod=( boundaryCondition(0,axis)==-1 || boundaryCondition(1,axis)==-1 ) ? numberOfPeriods : 0;
+        // Attraction toward a line 
+        //  P_{n} = - a sign( r_n - R_j ) exp( - c | r_n - R_j | )
+        for( j=0; j<numberOfLinesOfAttraction; j++ )
+        {
+          if( lineAttractionDirection(j)==axis )
+          {
+            // In the periodic case we add on the periodic images of the attraction
+            nperiod=( boundaryCondition(0,axis)==-1 || boundaryCondition(1,axis)==-1 ) ? numberOfPeriods : 0;
 
-	    for( np=-nperiod; np<=nperiod; np++)
-	    {
-	      rMinusR0(J1,J2,J3,axis) = r(J1,J2,J3,axis) - (lineAttractionParameters(2,j)-np);
-	      norm = fabs(rMinusR0(J1,J2,J3,axis));
-	      p(J1,J2,J3,axis) -=lineAttractionParameters(0,j)*signOf(rMinusR0(J1,J2,J3,axis))*
-		exp(-lineAttractionParameters(1,j)*norm);
-	    }
-	  }
-	}
+            for( np=-nperiod; np<=nperiod; np++)
+            {
+              rMinusR0(J1,J2,J3,axis) = r(J1,J2,J3,axis) - (lineAttractionParameters(2,j)-np);
+              norm = fabs(rMinusR0(J1,J2,J3,axis));
+              p(J1,J2,J3,axis) -=lineAttractionParameters(0,j)*signOf(rMinusR0(J1,J2,J3,axis))*
+                exp(-lineAttractionParameters(1,j)*norm);
+            }
+          }
+        }
       }
     }
 
@@ -804,62 +804,62 @@ defineBoundaryControlFunction()
       for( int side=Start; side<=End; side++ )
       {
         if( boundaryCondition(side,axis)==noSlipOrthogonalAndSpecifiedSpacing )
-	{
+        {
           applyBoundarySource++;
-	  getBoundaryIndex(mg[level].gridIndexRange(),side,axis,I1,I2,I3);    // boundary line
+          getBoundaryIndex(mg[level].gridIndexRange(),side,axis,I1,I2,I3);    // boundary line
           getGhostIndex(mg[level].gridIndexRange(),side,axis,Ig1,Ig2,Ig3,+1); // first ghost line.
-	  
+          
           // first compute the outward unit normal : grad_x t
-	  realArray normal(I1,I2,I3,Rx);
+          realArray normal(I1,I2,I3,Rx);
 
           const int sgn = 2*side-1;  // multiply normal by this to be an outward normal
 
-	  realArray ur(I1,I2,I3,Rx), urr(I1,I2,I3,Rx); // tangential derivative
-	  if( axisp1==0 )
-	  {
-	    ur=uu.r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
-	    urr=uu.r1r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
-	  }
-	  else if( axisp1==1 )
-	  {
-	    ur=uu.r2(I1,I2,I3,Rx)(I1,I2,I3,Rx);
-	    urr=uu.r2r2(I1,I2,I3,Rx)(I1,I2,I3,Rx);
-	  }
-	  else
-	  {
-	    ur=uu.r3(I1,I2,I3,Rx)(I1,I2,I3,Rx);
-	    urr=uu.r3r3(I1,I2,I3,Rx)(I1,I2,I3,Rx);
-	  }
-	  realArray norm(I1,I2,I3);
-	  if( rangeDimension==2 )
-	  {
-	    normal(I1,I2,I3,axis1)=-ur(I1,I2,I3,axis2); // this will be normal in the direction of increasing r_axis
-	    normal(I1,I2,I3,axis2)= ur(I1,I2,I3,axis1);
-	    norm=SQRT(SQR(normal(I1,I2,I3,axis1))+SQR(normal(I1,I2,I3,axis2)));
-	  }
-	  else
-	  {
-	    realArray us(I1,I2,I3,Rx); 
-	    if( axisp2==0 )
-	      us=uu.r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
-	    else if( axisp2==1 )
-	      us=uu.r2(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
-	    else 
-	      us=uu.r3(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
+          realArray ur(I1,I2,I3,Rx), urr(I1,I2,I3,Rx); // tangential derivative
+          if( axisp1==0 )
+          {
+            ur=uu.r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+            urr=uu.r1r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+          }
+          else if( axisp1==1 )
+          {
+            ur=uu.r2(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+            urr=uu.r2r2(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+          }
+          else
+          {
+            ur=uu.r3(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+            urr=uu.r3r3(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+          }
+          realArray norm(I1,I2,I3);
+          if( rangeDimension==2 )
+          {
+            normal(I1,I2,I3,axis1)=-ur(I1,I2,I3,axis2); // this will be normal in the direction of increasing r_axis
+            normal(I1,I2,I3,axis2)= ur(I1,I2,I3,axis1);
+            norm=SQRT(SQR(normal(I1,I2,I3,axis1))+SQR(normal(I1,I2,I3,axis2)));
+          }
+          else
+          {
+            realArray us(I1,I2,I3,Rx); 
+            if( axisp2==0 )
+              us=uu.r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+            else if( axisp2==1 )
+              us=uu.r2(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
+            else 
+              us=uu.r3(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
             // this will be normal in the direction of increasing r_axis
             normal(I1,I2,I3,axis1)=ur(I1,I2,I3,axis2)*us(I1,I2,I3,axis3)-ur(I1,I2,I3,axis3)*us(I1,I2,I3,axis2);
             normal(I1,I2,I3,axis2)=ur(I1,I2,I3,axis3)*us(I1,I2,I3,axis1)-ur(I1,I2,I3,axis1)*us(I1,I2,I3,axis3);
             normal(I1,I2,I3,axis3)=ur(I1,I2,I3,axis1)*us(I1,I2,I3,axis2)-ur(I1,I2,I3,axis2)*us(I1,I2,I3,axis1);
-	    norm=SQRT(SQR(normal(I1,I2,I3,axis1))+SQR(normal(I1,I2,I3,axis2))+SQR(normal(I1,I2,I3,axis3)));
-	  }
+            norm=SQRT(SQR(normal(I1,I2,I3,axis1))+SQR(normal(I1,I2,I3,axis2))+SQR(normal(I1,I2,I3,axis3)));
+          }
           where( norm>0. ) // **** what to do about norm==0 ?
-	  {
-	    norm=(-sgn*boundarySpacing(side,axis))/norm;
-	  }
+          {
+            norm=(-sgn*boundarySpacing(side,axis))/norm;
+          }
           printf("defineBoundaryControlFunction: setting ghost point on (side,axis)=(%i,%i) \n",side,axis);
-	  
-	  for( dir=0; dir<rangeDimension; dir++ )
-	    normal(I1,I2,I3,dir)*=norm;            // now inward !!
+          
+          for( dir=0; dir<rangeDimension; dir++ )
+            normal(I1,I2,I3,dir)*=norm;            // now inward !!
 
           //  u(+1) = u(0) + normal
           //  u(-1) = u(0) - normal/alpha
@@ -877,16 +877,16 @@ defineBoundaryControlFunction()
 
 /* ----
           realArray ut(I1,I2,I3,Rx);
-	  if( axis==0 )
-	    ut=uu.r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+          if( axis==0 )
+            ut=uu.r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
           else if( axis==1 )
-	    ut=uu.r2(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+            ut=uu.r2(I1,I2,I3,Rx)(I1,I2,I3,Rx);
           else
-	    ut=uu.r3(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+            ut=uu.r3(I1,I2,I3,Rx)(I1,I2,I3,Rx);
 
           real averageUt = sum( SQRT(SQR(ut(I1,I2,I3,0)) + SQR(ut(I1,I2,I3,1)) ));
-	  averageUt/=I1.getLength()*I2.getLength()*I3.getLength();
-	  ut/=averageUt;
+          averageUt/=I1.getLength()*I2.getLength()*I3.getLength();
+          ut/=averageUt;
 ---- */
           // un = derivative in the normal direction (ur or us)
           // unn = second derivative in the normal direction.
@@ -895,41 +895,41 @@ defineBoundaryControlFunction()
           const real unNormSquaredInverse = SQR(dx(axis,level)/boundarySpacing(side,axis));
 
           if( domainDimension==2 )
-	  {
-	    const realArray & urNormSquaredInverse = evaluate(1./( SQR(ur(I1,I2,I3,0)) + SQR(ur(I1,I2,I3,1)) ));
+          {
+            const realArray & urNormSquaredInverse = evaluate(1./( SQR(ur(I1,I2,I3,0)) + SQR(ur(I1,I2,I3,1)) ));
 
             // printf("getControlFunctions: max(uss) = %e \n",max(fabs(uss)));
-	    
-	    const realArray & unDotUrr = un(I1,I2,I3,0)*urr(I1,I2,I3,0)+un(I1,I2,I3,1)*urr(I1,I2,I3,1);
-	    const realArray & unDotUnn = un(I1,I2,I3,0)*unn(I1,I2,I3,0)+un(I1,I2,I3,1)*unn(I1,I2,I3,1);
-	    p(I1,I2,I3,axis  ) -= ( unDotUrr*urNormSquaredInverse  + unDotUnn*unNormSquaredInverse );
+            
+            const realArray & unDotUrr = un(I1,I2,I3,0)*urr(I1,I2,I3,0)+un(I1,I2,I3,1)*urr(I1,I2,I3,1);
+            const realArray & unDotUnn = un(I1,I2,I3,0)*unn(I1,I2,I3,0)+un(I1,I2,I3,1)*unn(I1,I2,I3,1);
+            p(I1,I2,I3,axis  ) -= ( unDotUrr*urNormSquaredInverse  + unDotUnn*unNormSquaredInverse );
 
-	    const realArray & urDotUrr = ur(I1,I2,I3,0)*urr(I1,I2,I3,0)+ur(I1,I2,I3,1)*urr(I1,I2,I3,1);
-	    const realArray & urDotUnn = ur(I1,I2,I3,0)*unn(I1,I2,I3,0)+ur(I1,I2,I3,1)*unn(I1,I2,I3,1);
-	    p(I1,I2,I3,axisp1) -= ( urDotUrr*urNormSquaredInverse  + urDotUnn*unNormSquaredInverse );
-	    
-	  }
-	  else
-	  {
-	    throw "error";
-	  }
-	  
-	  if( debug & 4 )
-	    display(p(I1,I2,I3,axis),"getControlFunctions: p(I1,I2,I3,axis)",debugFile);
+            const realArray & urDotUrr = ur(I1,I2,I3,0)*urr(I1,I2,I3,0)+ur(I1,I2,I3,1)*urr(I1,I2,I3,1);
+            const realArray & urDotUnn = ur(I1,I2,I3,0)*unn(I1,I2,I3,0)+ur(I1,I2,I3,1)*unn(I1,I2,I3,1);
+            p(I1,I2,I3,axisp1) -= ( urDotUrr*urNormSquaredInverse  + urDotUnn*unNormSquaredInverse );
+            
+          }
+          else
+          {
+            throw "error";
+          }
+          
+          if( debug & 4 )
+            display(p(I1,I2,I3,axis),"getControlFunctions: p(I1,I2,I3,axis)",debugFile);
 
 
-	  // Fill in the interior values using transfinite interpolation.	    
-	  K1=I1; K2=I2; K3=I3;
+          // Fill in the interior values using transfinite interpolation.           
+          K1=I1; K2=I2; K3=I3;
 
-	  const realArray r1 = side==0 ? evaluate(1.-r(J1,J2,J3,axis)) : r(J1,J2,J3,axis);
+          const realArray r1 = side==0 ? evaluate(1.-r(J1,J2,J3,axis)) : r(J1,J2,J3,axis);
 
-	  for( int i=Jv[axis].getBase()+1; i<=Jv[axis].getBound()-1; i++ ) // assumes end points not changed
-	  {
-	    Kv[axis]=i;
-  	    for( dir=0; dir<domainDimension; dir++ )
-	      p(K1,K2,K3,dir)+=r1(K1,K2,K3)*p(I1,I2,I3,dir);  // incremental sum of TFI for interior pts.
-	  }
-	}
+          for( int i=Jv[axis].getBase()+1; i<=Jv[axis].getBound()-1; i++ ) // assumes end points not changed
+          {
+            Kv[axis]=i;
+            for( dir=0; dir<domainDimension; dir++ )
+              p(K1,K2,K3,dir)+=r1(K1,K2,K3)*p(I1,I2,I3,dir);  // incremental sum of TFI for interior pts.
+          }
+        }
       }
     }
     periodicUpdate(uu);
@@ -937,13 +937,13 @@ defineBoundaryControlFunction()
     {
       for( dir=0; dir<domainDimension; dir++ )
       {
-	p(J1,J2,J3,dir)-=
-	  (1.-r(J1,J2,J3,0))*( 
-	    (1.-r(J1,J2,J3,1))*p(J1.getBase() ,J2.getBase() ,J3.getBase(),dir) + 
-	    (   r(J1,J2,J3,1))*p(J1.getBase() ,J2.getBound(),J3.getBase(),dir)  )+
-	  (   r(J1,J2,J3,0))*( 
-	    (1.-r(J1,J2,J3,1))*p(J1.getBound(),J2.getBase() ,J3.getBase(),dir) + 
-	    (   r(J1,J2,J3,1))*p(J1.getBound(),J2.getBound(),J3.getBase(),dir)  ) ;
+        p(J1,J2,J3,dir)-=
+          (1.-r(J1,J2,J3,0))*( 
+            (1.-r(J1,J2,J3,1))*p(J1.getBase() ,J2.getBase() ,J3.getBase(),dir) + 
+            (   r(J1,J2,J3,1))*p(J1.getBase() ,J2.getBound(),J3.getBase(),dir)  )+
+          (   r(J1,J2,J3,0))*( 
+            (1.-r(J1,J2,J3,1))*p(J1.getBound(),J2.getBase() ,J3.getBase(),dir) + 
+            (   r(J1,J2,J3,1))*p(J1.getBound(),J2.getBound(),J3.getBase(),dir)  ) ;
       }
     }
     const int numberOfSmooths=16;
@@ -977,11 +977,11 @@ smoothJacobi( RealMappedGridFunction & v,  const int & numberOfSmooths /* = 4 */
       v(I1,I2,I3,C)=(1.-omegaRelax)*v(I1,I2,I3,C)+omegaRelax*.5*( v(I1+1,I2,I3,C)+v(I1-1,I2,I3,C) );
     else if( domainDimension==2 )
       v(I1,I2,I3,C)=(1.-omegaRelax)*v(I1,I2,I3,C)+omegaRelax*.25*( v(I1+1,I2,I3,C)+v(I1-1,I2,I3,C)+
-								   v(I1,I2-1,I3,C)+v(I1,I2+1,I3,C) );
+                                                                   v(I1,I2-1,I3,C)+v(I1,I2+1,I3,C) );
     else 
       v(I1,I2,I3,C)=(1.-omegaRelax)*v(I1,I2,I3,C)+(omegaRelax/6.)*( v(I1+1,I2,I3,C)+v(I1-1,I2,I3,C)+
-								    v(I1,I2-1,I3,C)+v(I1,I2+1,I3,C)+
-								    v(I1,I2,I3+1,C)+v(I1-1,I2,I3-1,C)  );
+                                                                    v(I1,I2-1,I3,C)+v(I1,I2+1,I3,C)+
+                                                                    v(I1,I2,I3+1,C)+v(I1-1,I2,I3-1,C)  );
   }
   v.applyBoundaryCondition(0,BCTypes::extrapolate,BCTypes::allBoundaries,0.); 
   v.periodicUpdate();
@@ -1019,10 +1019,10 @@ defineSurfaceControlFunction()
   const realArray & us  = uu.r2();
 
   const realArray & urNorm = evaluate( mg[level].gridSpacing(axis1)/
-				 SQRT( SQR(ur(I1,I2,I3,0))+SQR(ur(I1,I2,I3,1))+SQR(ur(I1,I2,I3,2)) ) );
+                                 SQRT( SQR(ur(I1,I2,I3,0))+SQR(ur(I1,I2,I3,1))+SQR(ur(I1,I2,I3,2)) ) );
 
   const realArray & usNorm = evaluate( mg[level].gridSpacing(axis2)/
-				 SQRT( SQR(us(I1,I2,I3,0))+SQR(us(I1,I2,I3,1))+SQR(us(I1,I2,I3,2)) ) );
+                                 SQRT( SQR(us(I1,I2,I3,0))+SQR(us(I1,I2,I3,1))+SQR(us(I1,I2,I3,2)) ) );
 
   realArray normal(I1,I2,I3,Rx);
   normal(I1,I2,I3,0)=ur(I1,I2,I3,1)*us(I1,I2,I3,2)-ur(I1,I2,I3,2)*us(I1,I2,I3,1);
@@ -1040,11 +1040,11 @@ defineSurfaceControlFunction()
   
   weight.updateToMatchGrid(mg[level]); 
   weight(I1,I2,I3) = ( fabs((urr(I1,I2,I3,0)*normal(I1,I2,I3,0)+
-			     urr(I1,I2,I3,1)*normal(I1,I2,I3,1)+
-			     urr(I1,I2,I3,2)*normal(I1,I2,I3,2))*urNorm)+
-		       fabs((uss(I1,I2,I3,0)*normal(I1,I2,I3,0)+
-			     uss(I1,I2,I3,1)*normal(I1,I2,I3,1)+
-			     uss(I1,I2,I3,2)*normal(I1,I2,I3,2))*usNorm) )*norm;
+                             urr(I1,I2,I3,1)*normal(I1,I2,I3,1)+
+                             urr(I1,I2,I3,2)*normal(I1,I2,I3,2))*urNorm)+
+                       fabs((uss(I1,I2,I3,0)*normal(I1,I2,I3,0)+
+                             uss(I1,I2,I3,1)*normal(I1,I2,I3,1)+
+                             uss(I1,I2,I3,2)*normal(I1,I2,I3,2))*usNorm) )*norm;
 
   int numberOfSmooths=4;
   smoothJacobi(weight,numberOfSmooths);
@@ -1110,8 +1110,8 @@ weightFunction( RealMappedGridFunction & weight_ )
 
 int EllipticGridGenerator::
 periodicUpdate(realMappedGridFunction & x, 
-	       const Range & C /* =nullRange */,
-	       const bool & isAGridFunction /* = TRUE */ )
+               const Range & C /* =nullRange */,
+               const bool & isAGridFunction /* = TRUE */ )
 //===========================================================================
 /// \param Access: {\bf Protected}.
 /// \details 
@@ -1141,78 +1141,78 @@ periodicUpdate(realMappedGridFunction & x,
       if( FALSE && (bool)userMap->getIsPeriodic(axis) )
       {
         // Make sure that grid points on periodic boundaries remain on the original edge.
-	getBoundaryIndex(c.dimension(),Start,axis,I1,I2,I3);
-	Iv[axis]=Range(c.gridIndexRange(Start,axis),c.gridIndexRange(Start,axis));
-	x(I1,I2,I3,0)=-1.;
+        getBoundaryIndex(c.dimension(),Start,axis,I1,I2,I3);
+        Iv[axis]=Range(c.gridIndexRange(Start,axis),c.gridIndexRange(Start,axis));
+        x(I1,I2,I3,0)=-1.;
       
-	// for( dir=c0; dir<=c1; dir++ )
-	//  x(I1,I2,I3,dir)-=periodVector[dir];
+        // for( dir=c0; dir<=c1; dir++ )
+        //  x(I1,I2,I3,dir)-=periodVector[dir];
       }
 
       if( userMap->getIsPeriodic(axis)==Mapping::derivativePeriodic )
       {
         real sumAbs=0.;
-	for(  dir=0; dir<rangeDimension; dir++ )
-	{
+        for(  dir=0; dir<rangeDimension; dir++ )
+        {
           periodVector[dir]=userMap->getPeriodVector(dir,axis);
           sumAbs+=fabs(periodVector[dir]);
-	}
-	
+        }
+        
         if( ( fabs(periodVector[0])+fabs(periodVector[1])+fabs(periodVector[2]) ) ==0. )
-	{
-	  printf("periodicUpdate:WARNING: the grid axis=%i is derivativePeriodic but the periodVector is all zeroes.\n"
+        {
+          printf("periodicUpdate:WARNING: the grid axis=%i is derivativePeriodic but the periodVector is all zeroes.\n"
                  "There is probably a mistake in the original Mapping, not setting the periodVector properly \n"
                  "since the periodVector is a `new' option. I will try to set this periodVector.\n",axis);
-	
+        
           printf("periodicUpdate: periodVector=(%6.2e,%6.2e,%6.2e)\n",userMap->getPeriodVector(0,axis),
-	       userMap->getPeriodVector(1,axis), rangeDimension==3 ? userMap->getPeriodVector(2,axis) : 0.);
+               userMap->getPeriodVector(1,axis), rangeDimension==3 ? userMap->getPeriodVector(2,axis) : 0.);
 
           // compute the period vector
           const realArray & x = userMap->getGrid();
           Index Jv[3], &J1=Jv[0], &J2=Jv[1], &J3=Jv[2];
           for( dir=0; dir<3; dir++ )
-	  {
-   	    Iv[dir]=x.dimension(dir);
+          {
+            Iv[dir]=x.dimension(dir);
             Jv[dir]=Iv[dir];
-	  }
-	  Iv[axis]=Iv[axis].getBase();
-	  Jv[axis]=Jv[axis].getBound();
+          }
+          Iv[axis]=Iv[axis].getBase();
+          Jv[axis]=Jv[axis].getBound();
           realArray xDiff(I1,I2,I3,Rx);
           xDiff = x(J1,J2,J3,Rx)-x(I1,I2,I3,Rx);
           printf("Setting the period vector to be (");
           for( dir=0; dir<rangeDimension; dir++ )
-	  {
-	    const real maxDiff=max(xDiff(I1,I2,I3,dir));
-	    const real minDiff=min(xDiff(I1,I2,I3,dir));
+          {
+            const real maxDiff=max(xDiff(I1,I2,I3,dir));
+            const real minDiff=min(xDiff(I1,I2,I3,dir));
             if( fabs(maxDiff-minDiff) <= REAL_EPSILON*10.*maxDiff )
-	    {
-	      periodVector[dir]=.5*(maxDiff+minDiff);
-	      userMap->setPeriodVector(dir,axis,periodVector[dir]);
-	    }
-	    else
-	    {
-	      printf("\nperiodicUpdate:ERROR? the grid axis=%i is derivativePeriodic but the grid does not seem\n"
-		     " to match. max(x_%i(right)-x_%i(left))=%e, min(x(right)-x(left))=%e \n",axis,dir,dir,
+            {
+              periodVector[dir]=.5*(maxDiff+minDiff);
+              userMap->setPeriodVector(dir,axis,periodVector[dir]);
+            }
+            else
+            {
+              printf("\nperiodicUpdate:ERROR? the grid axis=%i is derivativePeriodic but the grid does not seem\n"
+                     " to match. max(x_%i(right)-x_%i(left))=%e, min(x(right)-x(left))=%e \n",axis,dir,dir,
                      maxDiff,minDiff);
-	      throw "error";
-	    }
+              throw "error";
+            }
             sumAbs+=fabs(periodVector[dir]);
             printf("%6.2e,",periodVector[dir]);
-	  }
+          }
           printf(")\n");
-	}
+        }
 
         if( sumAbs>0. )
-	{
-	  getBoundaryIndex(c.dimension(),Start,axis,I1,I2,I3);
-	  Iv[axis]=Range(c.dimension(Start,axis),c.gridIndexRange(Start,axis)-1);
-	  for( dir=c0; dir<=c1; dir++ )
-	    x(I1,I2,I3,dir)-=periodVector[dir];
-	  Iv[axis]=Range(c.gridIndexRange(End,axis),c.dimension(End,axis));
-	  for( dir=c0; dir<=c1; dir++ )
-	    x(I1,I2,I3,dir)+=periodVector[dir];
-	}
-	
+        {
+          getBoundaryIndex(c.dimension(),Start,axis,I1,I2,I3);
+          Iv[axis]=Range(c.dimension(Start,axis),c.gridIndexRange(Start,axis)-1);
+          for( dir=c0; dir<=c1; dir++ )
+            x(I1,I2,I3,dir)-=periodVector[dir];
+          Iv[axis]=Range(c.gridIndexRange(End,axis),c.dimension(End,axis));
+          for( dir=c0; dir<=c1; dir++ )
+            x(I1,I2,I3,dir)+=periodVector[dir];
+        }
+        
       }
     }
   }

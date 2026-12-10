@@ -301,7 +301,7 @@ updateForNewBoundaryConditions()
   for( axis=0; axis<domainDimension; axis++ )
   {
     if( boundaryCondition(Start,axis)==noSlipOrthogonalAndSpecifiedSpacing ||
-	boundaryCondition(End  ,axis)==noSlipOrthogonalAndSpecifiedSpacing )
+        boundaryCondition(End  ,axis)==noSlipOrthogonalAndSpecifiedSpacing )
     {
       applyBoundarySourceControlFunction=TRUE;
       break;
@@ -320,10 +320,10 @@ updateForNewBoundaryConditions()
     {
       for( side=Start; side<=End; side++ )
       {
-	if( boundaryCondition(side,axis)==freeFloating || boundaryCondition(side,axis)<0 )
-	  gridIndex(side,axis,level)=mg[level].gridIndexRange(side,axis);   // include boundary for equation.
-	else
-	  gridIndex(side,axis,level)=mg[level].gridIndexRange(side,axis)+(1-2*side);
+        if( boundaryCondition(side,axis)==freeFloating || boundaryCondition(side,axis)<0 )
+          gridIndex(side,axis,level)=mg[level].gridIndexRange(side,axis);   // include boundary for equation.
+        else
+          gridIndex(side,axis,level)=mg[level].gridIndexRange(side,axis)+(1-2*side);
       }
     }
   }
@@ -373,11 +373,11 @@ dot( const realArray & a,
 
 int EllipticGridGenerator::
 restrictMovement( const int & level,
-		  const RealMappedGridFunction & u0, 
-		  RealMappedGridFunction & u1,
-		  const Index & I1_ /* =nullIndex */, 
-		  const Index & I2_ /* =nullIndex */, 
-		  const Index & I3_ /* =nullIndex */)               
+                  const RealMappedGridFunction & u0, 
+                  RealMappedGridFunction & u1,
+                  const Index & I1_ /* =nullIndex */, 
+                  const Index & I2_ /* =nullIndex */, 
+                  const Index & I3_ /* =nullIndex */)               
 // =================================================================================
 //  /Description:
 //    Restrict the movement of the grid points to move at most a factor
@@ -422,8 +422,8 @@ restrictMovement( const int & level,
       where( duDotDu0 > theta*du0DotDu0 )
       {
         const realArray & limit = evaluate(theta-duDotDu0/du0DotDu0);
-	for( dir=0; dir<rangeDimension; dir++ )
-	  du(I1,I2,I3,dir)=limit*du0(I1,I2,I3,dir);
+        for( dir=0; dir<rangeDimension; dir++ )
+          du(I1,I2,I3,dir)=limit*du0(I1,I2,I3,dir);
       }
     }
     is[axis]=0;
@@ -473,12 +473,12 @@ plot( const RealMappedGridFunction & v, const aString & label )
 
 int EllipticGridGenerator::
 projectBoundaryPoints(const int & level,
-		      RealMappedGridFunction & uu, 
-		      const int & side,  
-		      const int & axis,
-		      const Index & I1,
-		      const Index & I2,
-		      const Index & I3 )
+                      RealMappedGridFunction & uu, 
+                      const int & side,  
+                      const int & axis,
+                      const Index & I1,
+                      const Index & I2,
+                      const Index & I3 )
 // ===================================================================================
 /// \param Access: {\bf Protected}.
 /// \details 
@@ -509,11 +509,11 @@ projectBoundaryPoints(const int & level,
       project.mapGrid(r2,u2);  
       if( debug &2 )
       {
-	if( domainDimension==rangeDimension )
-	  printf("projectBoundaryPoints: level=%i, max(r2-rB)=%e \n",level,max(fabs(rB(I1,I2,I3,Rr)-r2)));
-	else
-	  printf("projectBoundaryPoints: project onto referance surf, level=%i, max(r2-rB)=%e \n",level,
-		 max(fabs(rB(I1,I2,I3,Rr)-r2)));
+        if( domainDimension==rangeDimension )
+          printf("projectBoundaryPoints: level=%i, max(r2-rB)=%e \n",level,max(fabs(rB(I1,I2,I3,Rr)-r2)));
+        else
+          printf("projectBoundaryPoints: project onto referance surf, level=%i, max(r2-rB)=%e \n",level,
+                 max(fabs(rB(I1,I2,I3,Rr)-r2)));
       }
       rB(I1,I2,I3,Rr)=r2;
     }
@@ -543,11 +543,11 @@ projectBoundaryPoints(const int & level,
       Range R(0,numberOfPoints-1);
       if( subSurfaceIndex.getLength(0)!=numberOfPoints )
       {
-	subSurfaceIndex.redim(R);
-	subSurfaceIndex=-1;
-	// for a composite surface subSurfaceNormal holds the previous normal on input to project
-	subSurfaceNormal.redim(numberOfPoints,3);
-	subSurfaceNormal=0.;           // what about the first time??
+        subSurfaceIndex.redim(R);
+        subSurfaceIndex=-1;
+        // for a composite surface subSurfaceNormal holds the previous normal on input to project
+        subSurfaceNormal.redim(numberOfPoints,3);
+        subSurfaceNormal=0.;           // what about the first time??
       }
       
       realArray r(R,Rr), xx(I1,I2,I3,Rx), xP(I1,I2,I3,Rx), xxr(R,Rx,Rr);
@@ -567,8 +567,8 @@ projectBoundaryPoints(const int & level,
       throw "error";
       
 //       cs.project( subSurfaceIndex,xx.getLocalArrayWithGhostBoundaries(),
-// 		  r.getLocalArrayWithGhostBoundaries(),xP.getLocalArrayWithGhostBoundaries(),
-// 		  xxr.getLocalArrayWithGhostBoundaries(),subSurfaceNormal.getLocalArrayWithGhostBoundaries() );
+//                r.getLocalArrayWithGhostBoundaries(),xP.getLocalArrayWithGhostBoundaries(),
+//                xxr.getLocalArrayWithGhostBoundaries(),subSurfaceNormal.getLocalArrayWithGhostBoundaries() );
 #endif
       
       xx.reshape(I1,I2,I3,Rx);
@@ -689,146 +689,146 @@ applyBoundaryConditions(const int & level,
       for( int side=Start; side<=End; side++ )
       {
         if( boundaryCondition(side,axis)==slipOrthogonal )
-	{
+        {
            // do not adjust end points. These must remain at 0. and 1.
           const int extra=domainDimension==rangeDimension ? -1 : 0;
-	  getBoundaryIndex(mg[level].gridIndexRange(),side,axis,I1,I2,I3,extra);
+          getBoundaryIndex(mg[level].gridIndexRange(),side,axis,I1,I2,I3,extra);
           getGhostIndex(mg[level].gridIndexRange(),side,axis,Ip1,Ip2,Ip3,-1,extra); // first line inside
-	  
+          
           realArray du(I1,I2,I3,Rx);
           if( domainDimension==rangeDimension || axis!=axis3 )
             du=u1(Ip1,Ip2,Ip3,Rx)-xB(I1,I2,I3,Rx);  // xB holds the old position of the boundary point.
           else // project a surface grid:
             du=u1(I1,I2,I3,Rx)-xB(I1,I2,I3,Rx);  // xB holds the old position of the boundary point.
-	  realArray ur(I1,I2,I3,Rx); 
-	  if( axisp1==0 )
-	    ur=uu.r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
-	  else if( axisp1==1 )
-	    ur=uu.r2(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
-	  else
-	    ur=uu.r3(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
+          realArray ur(I1,I2,I3,Rx); 
+          if( axisp1==0 )
+            ur=uu.r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+          else if( axisp1==1 )
+            ur=uu.r2(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
+          else
+            ur=uu.r3(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
           if( rangeDimension==2 )
-	  {
-	    const realArray & urDotDu=evaluate( du(I1,I2,I3,0)*ur(I1,I2,I3,0)+du(I1,I2,I3,1)*ur(I1,I2,I3,1) );
-	    const realArray & urDotUr=evaluate( SQR(ur(I1,I2,I3,0))+SQR(ur(I1,I2,I3,1)) );
-	    realArray dr = evaluate(urDotDu/urDotUr);
-	    // we need the current r values of the boundary points
+          {
+            const realArray & urDotDu=evaluate( du(I1,I2,I3,0)*ur(I1,I2,I3,0)+du(I1,I2,I3,1)*ur(I1,I2,I3,1) );
+            const realArray & urDotUr=evaluate( SQR(ur(I1,I2,I3,0))+SQR(ur(I1,I2,I3,1)) );
+            realArray dr = evaluate(urDotDu/urDotUr);
+            // we need the current r values of the boundary points
 /* -----
             where( dr>.5*(rB(I1+is1,I2+is2,I3,axisp1)-rB(I1,I2,I3,axisp1)) )
-	    {
+            {
               dr=.5*(rB(I1+is1,I2+is2,I3,axisp1)-rB(I1,I2,I3,axisp1));
-	    }
+            }
             where( dr<.5*(rB(I1-is1,I2-is2,I3,axisp1)-rB(I1,I2,I3,axisp1)) )
-	    {
+            {
               dr=.5*(rB(I1-is1,I2-is2,I3,axisp1)-rB(I1,I2,I3,axisp1));
-	    }
+            }
 ----- */
             if( debug & 4 )
               display(rBoundary[level](I1,I2,I3,axisp1),
                 sPrintF(buff,"applyOrthogonalSlipBC: rBoundary[level] on (axis,side)=(%i,%i) level=%i",
                  axis,side,level));
-	    rB(I1,I2,I3,axisp1)+=omegaSlip*dr;
+            rB(I1,I2,I3,axisp1)+=omegaSlip*dr;
             if( debug & 4 )
               display(dr,sPrintF(buff,"applyOrthogonalSlipBC: dr on (axis,side)=(%i,%i)",axis,side));
 
             if( debug & 4 )
               printf("slipOrthogonal BC: level=%i, (side,axis)=(%i,%i) max(dr)=%e\n",level,side,axis,max(fabs(dr)));
-	    
-	  }
-	  else if( domainDimension==2 && rangeDimension==3 && axis!=axis3 )
-	  {
+            
+          }
+          else if( domainDimension==2 && rangeDimension==3 && axis!=axis3 )
+          {
             // move points on the "edge" of a surface grid.
-	    const realArray & urDotDu=evaluate( du(I1,I2,I3,0)*ur(I1,I2,I3,0)+
+            const realArray & urDotDu=evaluate( du(I1,I2,I3,0)*ur(I1,I2,I3,0)+
                                           du(I1,I2,I3,1)*ur(I1,I2,I3,1)+
                                           du(I1,I2,I3,2)*ur(I1,I2,I3,2) );
-	    const realArray & urDotUr=evaluate( SQR(ur(I1,I2,I3,0))+SQR(ur(I1,I2,I3,1))+SQR(ur(I1,I2,I3,2)) );
-	    const realArray & dr = evaluate(urDotDu/urDotUr);
+            const realArray & urDotUr=evaluate( SQR(ur(I1,I2,I3,0))+SQR(ur(I1,I2,I3,1))+SQR(ur(I1,I2,I3,2)) );
+            const realArray & dr = evaluate(urDotDu/urDotUr);
 
-	    rB(I1,I2,I3,axisp1)+=omegaSlip*dr;  // ***************************
+            rB(I1,I2,I3,axisp1)+=omegaSlip*dr;  // ***************************
 
 
-	  }
-	  else if( domainDimension==3 || axis==axis3 )
-	  {
+          }
+          else if( domainDimension==3 || axis==axis3 )
+          {
             //  Project the face of a volume grid *OR* project the surface of a surface grid
             // Here we solve the system
             //    [ ur.ur  ur.us ] [ dr ] = [ ur.du ]
             //    [ ur.us  us.us ] [ ds ] = [ us.du ]
             // for dr and ds.
-	    realArray us(I1,I2,I3,Rx); 
-	    if( axisp2==0 )
-	      us=uu.r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
-	    else if( axisp2==1 )
-	      us=uu.r2(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
-	    else 
-	      us=uu.r3(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
-	    const realArray & urDotDu=evaluate(du(I1,I2,I3,0)*ur(I1,I2,I3,0)+
-					 du(I1,I2,I3,1)*ur(I1,I2,I3,1)+
-					 du(I1,I2,I3,2)*ur(I1,I2,I3,2));
-	    const realArray & usDotDu=evaluate(du(I1,I2,I3,0)*us(I1,I2,I3,0)+
-					 du(I1,I2,I3,1)*us(I1,I2,I3,1)+
-					 du(I1,I2,I3,2)*us(I1,I2,I3,2));
-	    const realArray & urDotUr=evaluate( SQR(ur(I1,I2,I3,0)) + SQR(ur(I1,I2,I3,1)) + SQR(ur(I1,I2,I3,2)) );
-	    const realArray & usDotUs=evaluate( SQR(us(I1,I2,I3,0)) + SQR(us(I1,I2,I3,1)) + SQR(us(I1,I2,I3,2)) );
-	    const realArray & urDotUs=evaluate(ur(I1,I2,I3,0)*us(I1,I2,I3,0)+
+            realArray us(I1,I2,I3,Rx); 
+            if( axisp2==0 )
+              us=uu.r1(I1,I2,I3,Rx)(I1,I2,I3,Rx);
+            else if( axisp2==1 )
+              us=uu.r2(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
+            else 
+              us=uu.r3(I1,I2,I3,Rx)(I1,I2,I3,Rx); // tangential derivative
+            const realArray & urDotDu=evaluate(du(I1,I2,I3,0)*ur(I1,I2,I3,0)+
+                                         du(I1,I2,I3,1)*ur(I1,I2,I3,1)+
+                                         du(I1,I2,I3,2)*ur(I1,I2,I3,2));
+            const realArray & usDotDu=evaluate(du(I1,I2,I3,0)*us(I1,I2,I3,0)+
+                                         du(I1,I2,I3,1)*us(I1,I2,I3,1)+
+                                         du(I1,I2,I3,2)*us(I1,I2,I3,2));
+            const realArray & urDotUr=evaluate( SQR(ur(I1,I2,I3,0)) + SQR(ur(I1,I2,I3,1)) + SQR(ur(I1,I2,I3,2)) );
+            const realArray & usDotUs=evaluate( SQR(us(I1,I2,I3,0)) + SQR(us(I1,I2,I3,1)) + SQR(us(I1,I2,I3,2)) );
+            const realArray & urDotUs=evaluate(ur(I1,I2,I3,0)*us(I1,I2,I3,0)+
                                          ur(I1,I2,I3,1)*us(I1,I2,I3,1)+
                                          ur(I1,I2,I3,2)*us(I1,I2,I3,2));
             const realArray & detInverse = evaluate(1./(urDotUr*usDotUs-SQR(urDotUs)));
-	    const realArray & dr = evaluate((usDotUs*urDotDu-urDotUs*usDotDu)*detInverse);
-	    const realArray & ds = evaluate((urDotUr*usDotDu-urDotUs*urDotDu)*detInverse);
-	    
-	    // we need the current r values of the boundary points
-	    rB(I1,I2,I3,axisp1)+=omegaSlip*dr;
-	    rB(I1,I2,I3,axisp2)+=omegaSlip*ds;
+            const realArray & dr = evaluate((usDotUs*urDotDu-urDotUs*usDotDu)*detInverse);
+            const realArray & ds = evaluate((urDotUr*usDotDu-urDotUs*urDotDu)*detInverse);
+            
+            // we need the current r values of the boundary points
+            rB(I1,I2,I3,axisp1)+=omegaSlip*dr;
+            rB(I1,I2,I3,axisp2)+=omegaSlip*ds;
 
             if( FALSE )
-	    {
-	      display(u1(I1,I2,I3,Rx),"\nu1 to be projected",debugFile);
-	      display(xB(I1,I2,I3,Rx),"\nxB previous boundary point",debugFile);
-	      display(rB(I1,I2,I3,Rr),"\nrB previous unit square coordinates",debugFile);
-	      display(du,"\ndu",debugFile);
-	      display(dr,"\ndr",debugFile);
-	      display(ds,"\nds",debugFile);
-	    }
-	    
-	    if( debug & 2 && domainDimension==2 && rangeDimension==3 )
-	      printf("projection BC: level=%i, (side,axis)=(%i,%i) max(dr)=%6.2e, max(ds)=%6.2e, max(du)=%6.2e\n",level,side,axis,
-		     max(fabs(dr)),max(fabs(ds)),max(fabs(du)));
+            {
+              display(u1(I1,I2,I3,Rx),"\nu1 to be projected",debugFile);
+              display(xB(I1,I2,I3,Rx),"\nxB previous boundary point",debugFile);
+              display(rB(I1,I2,I3,Rr),"\nrB previous unit square coordinates",debugFile);
+              display(du,"\ndu",debugFile);
+              display(dr,"\ndr",debugFile);
+              display(ds,"\nds",debugFile);
+            }
+            
+            if( debug & 2 && domainDimension==2 && rangeDimension==3 )
+              printf("projection BC: level=%i, (side,axis)=(%i,%i) max(dr)=%6.2e, max(ds)=%6.2e, max(du)=%6.2e\n",level,side,axis,
+                     max(fabs(dr)),max(fabs(ds)),max(fabs(du)));
 
-	  }
-	  
+          }
+          
           // we may have to put guards on rBoundary.
           if( debug & 4 )
-  	    display(rBoundary[level](I1,I2,I3,Rr),
-		  sPrintF(buff,"applyOrthogonalSlipBC: AFTER : rBoundary[level] on (axis,side)=(%i,%i) level=%i",
-			  axis,side,level));
+            display(rBoundary[level](I1,I2,I3,Rr),
+                  sPrintF(buff,"applyOrthogonalSlipBC: AFTER : rBoundary[level] on (axis,side)=(%i,%i) level=%i",
+                          axis,side,level));
 
-	  // userMap->mapGrid(rBoundary[level](I1,I2,I3,Rx),u2); // this doesn't work -- reshape view is wrong.
+          // userMap->mapGrid(rBoundary[level](I1,I2,I3,Rx),u2); // this doesn't work -- reshape view is wrong.
 
           projectBoundaryPoints(level,uu,side,axis,I1,I2,I3);
 /* --------
-	  if( domainDimension<rangeDimension && projectionMap!=userMap )
-	  {
+          if( domainDimension<rangeDimension && projectionMap!=userMap )
+          {
             printf("project the surface \n");
-	    realArray r2(I1,I2,I3,Rr),u2(I1,I2,I3,Rx);
+            realArray r2(I1,I2,I3,Rr),u2(I1,I2,I3,Rx);
             u2=u1(I1,I2,I3,Rx);
-	    projectionMap->inverseMapGrid(u2,r2);
-	    projectionMap->mapGrid(r2,u2);
-	    u1(I1,I2,I3,Rx)=u2;
-	  }
-	  else
-	  {
-	    realArray r2(I1,I2,I3,Rr), u2(I1,I2,I3,Rx);
-	    r2=rB(I1,I2,I3,Rr);
-	    if( domainDimension<rangeDimension && axis==axis3 )
-	      projectionMap->mapGrid(r2,u2);  // this is the surface we project onto.
-	    else
-	      userMap->mapGrid(r2,u2);  
-	    u1(I1,I2,I3,Rx)=u2;
-	    xB(I1,I2,I3,Rx)=u2;
-	  }
------------ */	  
-	}
+            projectionMap->inverseMapGrid(u2,r2);
+            projectionMap->mapGrid(r2,u2);
+            u1(I1,I2,I3,Rx)=u2;
+          }
+          else
+          {
+            realArray r2(I1,I2,I3,Rr), u2(I1,I2,I3,Rx);
+            r2=rB(I1,I2,I3,Rr);
+            if( domainDimension<rangeDimension && axis==axis3 )
+              projectionMap->mapGrid(r2,u2);  // this is the surface we project onto.
+            else
+              userMap->mapGrid(r2,u2);  
+            u1(I1,I2,I3,Rx)=u2;
+            xB(I1,I2,I3,Rx)=u2;
+          }
+----------- */    
+        }
       } // end for side
       // is[axisp1]=0;  // reset
     }
@@ -881,25 +881,25 @@ stretchTheGrid(Mapping & mapToStretch)
     {
       if( boundaryCondition(side,axis)==noSlipOrthogonalAndSpecifiedSpacing )
       {
-	getBoundaryIndex(mg[level].gridIndexRange(),side,axis,I1,I2,I3);    // boundary line
-	getGhostIndex(mg[level].gridIndexRange(),side,axis,Ig1,Ig2,Ig3,-1); // first interior line
-	  
-	// determine the average current grid spacing
+        getBoundaryIndex(mg[level].gridIndexRange(),side,axis,I1,I2,I3);    // boundary line
+        getGhostIndex(mg[level].gridIndexRange(),side,axis,Ig1,Ig2,Ig3,-1); // first interior line
+          
+        // determine the average current grid spacing
         real averageSpacing,minimumSpacing,maximumSpacing;
-	determineBoundarySpacing( side, axis,averageSpacing,minimumSpacing,maximumSpacing );
-	
+        determineBoundarySpacing( side, axis,averageSpacing,minimumSpacing,maximumSpacing );
+        
 /* ----
-	realArray uDiff(I1,I2,I3,Rx);
-	uDiff = u1(I1,I2,I3,Rx)-u1(Ig1,Ig2,Ig3,Rx);
-	real averageSpacing;
-	if( rangeDimension==2 )
-	  averageSpacing = sum( SQRT( SQR(uDiff(I1,I2,I3,0))+SQR(uDiff(I1,I2,I3,1)) ) );
-	else
-	  averageSpacing = sum( SQRT( SQR(uDiff(I1,I2,I3,0))+SQR(uDiff(I1,I2,I3,1))+SQR(uDiff(I1,I2,I3,2)) ) );
-	int num=I1.getLength()*I2.getLength()*I3.getLength();
-	averageSpacing/=max(1,num);
----- */	  
-	spacingRatio(side,axis) = averageSpacing/boundarySpacing(side,axis);
+        realArray uDiff(I1,I2,I3,Rx);
+        uDiff = u1(I1,I2,I3,Rx)-u1(Ig1,Ig2,Ig3,Rx);
+        real averageSpacing;
+        if( rangeDimension==2 )
+          averageSpacing = sum( SQRT( SQR(uDiff(I1,I2,I3,0))+SQR(uDiff(I1,I2,I3,1)) ) );
+        else
+          averageSpacing = sum( SQRT( SQR(uDiff(I1,I2,I3,0))+SQR(uDiff(I1,I2,I3,1))+SQR(uDiff(I1,I2,I3,2)) ) );
+        int num=I1.getLength()*I2.getLength()*I3.getLength();
+        averageSpacing/=max(1,num);
+---- */   
+        spacingRatio(side,axis) = averageSpacing/boundarySpacing(side,axis);
         printf("stretchTheGrid: (side,axis)=(%i,%i) average spacing = %e, spacingRatio=%e \n",
              side,axis,averageSpacing,spacingRatio(side,axis));
 
@@ -926,8 +926,8 @@ stretchTheGrid(Mapping & mapToStretch)
       // assign stretching parameters for a*tanh(b(r-c))  : a=1., b=spacingRatio, c=0 or 1.
       for( int i=0; i<numberOfSidesToStretch; i++ )
       {
-	int side = StretchStart ? i : i+1;
-	stretchedSquare.stretchFunction(axis).setLayerParameters( side, 1.,spacingRatio(side,axis),side);
+        int side = StretchStart ? i : i+1;
+        stretchedSquare.stretchFunction(axis).setLayerParameters( side, 1.,spacingRatio(side,axis),side);
       }
     }
   }
@@ -980,7 +980,7 @@ determineBoundarySpacing(const int & side,
 
   getBoundaryIndex(mg[level].gridIndexRange(),side,axis,I1,I2,I3);    // boundary line
   getGhostIndex(mg[level].gridIndexRange(),side,axis,Ig1,Ig2,Ig3,-1); // first interior line
-	  
+          
   // determine the average current grid spacing
   realArray uDiff(I1,I2,I3,Rx);
   uDiff = u1(Ig1,Ig2,Ig3,Rx)-u1(I1,I2,I3,Rx);
@@ -988,8 +988,8 @@ determineBoundarySpacing(const int & side,
     uDiff(I1,I2,I3,0)=SQRT( SQR(uDiff(I1,I2,I3,0))+SQR(uDiff(I1,I2,I3,1)) );
   else
     uDiff(I1,I2,I3,0)=SQRT( SQR(uDiff(I1,I2,I3,0))+
-			    SQR(uDiff(I1,I2,I3,1))+
-			    SQR(uDiff(I1,I2,I3,2)) );
+                            SQR(uDiff(I1,I2,I3,1))+
+                            SQR(uDiff(I1,I2,I3,2)) );
   minimumSpacing=min(uDiff(I1,I2,I3,0));
   maximumSpacing=max(uDiff(I1,I2,I3,0));
   
@@ -1045,32 +1045,32 @@ redBlack(const int & level,
     {
       for( int rb1=0; rb1<2; rb1++ )
       {
-	int shift1= (rb1+rb2+rb3) % 2;
-	int shift2= rb1;
-	int shift3= domainDimension==3 ? rb2 : 0;
-	K1=Range(J1.getBase()+shift1,J1.getBound(),2);  // stride 2
-	K2=domainDimension>1 ? Range(J2.getBase()+shift2,J2.getBound(),2) : Range(J2);  // stride 2
-	K3=domainDimension>2 ? Range(J3.getBase()+shift3,J3.getBound(),2) : Range(J3);
+        int shift1= (rb1+rb2+rb3) % 2;
+        int shift2= rb1;
+        int shift3= domainDimension==3 ? rb2 : 0;
+        K1=Range(J1.getBase()+shift1,J1.getBound(),2);  // stride 2
+        K2=domainDimension>1 ? Range(J2.getBase()+shift2,J2.getBound(),2) : Range(J2);  // stride 2
+        K3=domainDimension>2 ? Range(J3.getBase()+shift3,J3.getBound(),2) : Range(J3);
 
-	getResidual( resid,level,Kv,coeff,computeCoefficients,includeRightHandSide,computeControlFunctions);
-	
-	const real dxSq=dx(0,level)*dx(0,level);
-	const real dySq=dx(1,level)*dx(1,level);
-	const real dzSq=dx(2,level)*dx(2,level);
-	realArray omegaOverDiag(K1,K2,K3);
+        getResidual( resid,level,Kv,coeff,computeCoefficients,includeRightHandSide,computeControlFunctions);
+        
+        const real dxSq=dx(0,level)*dx(0,level);
+        const real dySq=dx(1,level)*dx(1,level);
+        const real dzSq=dx(2,level)*dx(2,level);
+        realArray omegaOverDiag(K1,K2,K3);
 
-	if( domainDimension==2 )
-	  omegaOverDiag =  (-.5*omega0)/(coeff(K1,K2,K3,0)*(1./dxSq)+coeff(K1,K2,K3,1)*(1./dySq));
-	else if( domainDimension==3 )
-	  omegaOverDiag=(-.5*omega0)/(coeff(K1,K2,K3,0)*(1./dxSq)+coeff(K1,K2,K3,1)*(1./dySq)+
+        if( domainDimension==2 )
+          omegaOverDiag =  (-.5*omega0)/(coeff(K1,K2,K3,0)*(1./dxSq)+coeff(K1,K2,K3,1)*(1./dySq));
+        else if( domainDimension==3 )
+          omegaOverDiag=(-.5*omega0)/(coeff(K1,K2,K3,0)*(1./dxSq)+coeff(K1,K2,K3,1)*(1./dySq)+
                                      coeff(K1,K2,K3,2)*(1./dzSq));
-	else 
-	  omegaOverDiag = (-.5*omega0)/(coeff(K1,K2,K3,0)*(1./dxSq)) ;
+        else 
+          omegaOverDiag = (-.5*omega0)/(coeff(K1,K2,K3,0)*(1./dxSq)) ;
   
-	for( int j=0; j<rangeDimension; j++ )
-	  u1(K1,K2,K3,j)+=resid(K1,K2,K3,j)*omegaOverDiag;
+        for( int j=0; j<rangeDimension; j++ )
+          u1(K1,K2,K3,j)+=resid(K1,K2,K3,j)*omegaOverDiag;
 
-	periodicUpdate(uu);
+        periodicUpdate(uu);
       }
     }
   }
@@ -1259,7 +1259,7 @@ lineSmoother(const int & direction,
   if( controlFunctions )
   {
     const realArray & sourceTerm =evaluate((.5/dx(direction,level))*coeff(J1,J2,J3,direction)*
-					   source[level](J1,J2,J3,direction)); 
+                                           source[level](J1,J2,J3,direction)); 
     a(J1,J2,J3)-=sourceTerm;
     c(J1,J2,J3)+=sourceTerm;
   }
@@ -1272,8 +1272,8 @@ lineSmoother(const int & direction,
       // resid = RHS - L(u)
       // subtract the left hand side operator from the entire residual
       r(J1,J2,J3,component)=resid(J1,J2,J3,component)+( a(J1,J2,J3)*u1(J1-is[0],J2-is[1],J3-is[2],component)+
-							b(J1,J2,J3)*u1(J1      ,J2      ,J3      ,component)+
-							c(J1,J2,J3)*u1(J1+is[0],J2+is[1],J3+is[2],component) );
+                                                        b(J1,J2,J3)*u1(J1      ,J2      ,J3      ,component)+
+                                                        c(J1,J2,J3)*u1(J1+is[0],J2+is[1],J3+is[2],component) );
     }
   }
   else
@@ -1298,13 +1298,13 @@ lineSmoother(const int & direction,
       int n= side==Start ? Jv[direction].getBase() : Jv[direction].getBound();
       Ibv[direction]=Range(n,n);
       if( boundaryCondition(side,direction)==dirichlet || 
-	  boundaryCondition(side,direction)==noSlipOrthogonalAndSpecifiedSpacing )
+          boundaryCondition(side,direction)==noSlipOrthogonalAndSpecifiedSpacing )
       {
-	// dirichlet boundary conditions:
-	a(Ib1,Ib2,Ib3)=0.;
-	b(Ib1,Ib2,Ib3)=1.;
-	c(Ib1,Ib2,Ib3)=0.;
-	r(Ib1,Ib2,Ib3,Rx)=u1(Ib1,Ib2,Ib3,Rx);
+        // dirichlet boundary conditions:
+        a(Ib1,Ib2,Ib3)=0.;
+        b(Ib1,Ib2,Ib3)=1.;
+        c(Ib1,Ib2,Ib3)=0.;
+        r(Ib1,Ib2,Ib3,Rx)=u1(Ib1,Ib2,Ib3,Rx);
 
       }
       else if( level==0 && boundaryCondition(side,direction)==freeFloating )
@@ -1315,22 +1315,22 @@ lineSmoother(const int & direction,
 
         b(Ib1,Ib2,Ib3)=1.;
         if( side==Start )
-	{
-	  c(Ib1,Ib2,Ib3)=-2.;
-	  a(Ib1,Ib2,Ib3)=1.;  // for an extended system this will be the coeff of u_2
-	}
-	else
-	{
-	  a(Ib1,Ib2,Ib3)=-2.;
-	  c(Ib1,Ib2,Ib3)=1.;  // for an extended system this will be the coeff of u_{n-2}
-	}
-	r(Ib1,Ib2,Ib3,Rx)=0.;
+        {
+          c(Ib1,Ib2,Ib3)=-2.;
+          a(Ib1,Ib2,Ib3)=1.;  // for an extended system this will be the coeff of u_2
+        }
+        else
+        {
+          a(Ib1,Ib2,Ib3)=-2.;
+          c(Ib1,Ib2,Ib3)=1.;  // for an extended system this will be the coeff of u_{n-2}
+        }
+        r(Ib1,Ib2,Ib3,Rx)=0.;
       }
       else if( FALSE && boundaryCondition(side,direction)==slipOrthogonal )
       {
         // ******* this didn't seem to work *****
 
-	// slip orthogonal boundary condition
+        // slip orthogonal boundary condition
         //  (x_1-x_0) . x_t = 0  : this will mean differnt tridiagonal systems for each component!
 
         //  Thus just extrapolate :  u_0 = 2*u_1-u2
@@ -1339,43 +1339,43 @@ lineSmoother(const int & direction,
 
         b(Ib1,Ib2,Ib3)=1.;
         if( side==Start )
-	{
-	  c(Ib1,Ib2,Ib3)=-2.;
-	  a(Ib1,Ib2,Ib3)=1.;  // for an extended system this will be the coeff of u_2
-	}
-	else
-	{
-	  a(Ib1,Ib2,Ib3)=-2.;
-	  c(Ib1,Ib2,Ib3)=1.;  // for an extended system this will be the coeff of u_{n-2}
-	}
-	r(Ib1,Ib2,Ib3,Rx)=0.;
+        {
+          c(Ib1,Ib2,Ib3)=-2.;
+          a(Ib1,Ib2,Ib3)=1.;  // for an extended system this will be the coeff of u_2
+        }
+        else
+        {
+          a(Ib1,Ib2,Ib3)=-2.;
+          c(Ib1,Ib2,Ib3)=1.;  // for an extended system this will be the coeff of u_{n-2}
+        }
+        r(Ib1,Ib2,Ib3,Rx)=0.;
       }
       else if( userMap->getIsPeriodic(direction)==Mapping::derivativePeriodic )
       {
         systemType=TridiagonalSolver::periodic;
-	// derivativePeriodic :
+        // derivativePeriodic :
         //  a0*u_{-1} + b0*u_0 + c0*u_1 = r0
         //  u_{-1} = u_n - periodicShift
         // ==> a0*u_n b0*u_0 + c0*u_1 = r0 + periodicShift*a0
         //     an*u_{n-1} + b_n*u_n + c_n u_0 = r_n - periodicShift*c0
         for( int dir=0; dir<rangeDimension; dir++ )
-	{
+        {
           real periodVector=userMap->getPeriodVector(dir,direction);
           if( periodVector!=0. )
-	  {
-	    if( side==Start )
-	      r(Ib1,Ib2,Ib3,dir)+=periodVector*a(Ib1,Ib2,Ib3);
-	    else
-	      r(Ib1,Ib2,Ib3,dir)-=periodVector*c(Ib1,Ib2,Ib3);
-	  }
-	}
+          {
+            if( side==Start )
+              r(Ib1,Ib2,Ib3,dir)+=periodVector*a(Ib1,Ib2,Ib3);
+            else
+              r(Ib1,Ib2,Ib3,dir)-=periodVector*c(Ib1,Ib2,Ib3);
+          }
+        }
       }
       else 
       {
-	// slip orthogonal boundary conditions??
-	a(Ib1,Ib2,Ib3)=0.;
-	b(Ib1,Ib2,Ib3)=1.;
-	c(Ib1,Ib2,Ib3)=0.;
+        // slip orthogonal boundary conditions??
+        a(Ib1,Ib2,Ib3)=0.;
+        b(Ib1,Ib2,Ib3)=1.;
+        c(Ib1,Ib2,Ib3)=0.;
         r(Ib1,Ib2,Ib3,Rx)=u1(Ib1,Ib2,Ib3,Rx);
       }
     }
@@ -1452,10 +1452,10 @@ smooth(const int & level,
     case zebraSmooth:
       // printf("line smooth at level=%i...\n",i);
       if( useBlockTridiag )
-	printf("****** BlockTridiag not implemented yet. Using non-block line smooth *****\n");
+        printf("****** BlockTridiag not implemented yet. Using non-block line smooth *****\n");
     
       if( smoothingMethod==zebraSmooth )
-	printf("****** zebraSmooth not implemented yet, using lineSmooth *****\n");
+        printf("****** zebraSmooth not implemented yet, using lineSmooth *****\n");
     
       for( axis=0; axis<domainDimension; axis++ )
         lineSmoother( axis, level,u[level] );  // solve for x,y,z 
@@ -1463,18 +1463,18 @@ smooth(const int & level,
 
     case line1Smooth:
         lineSmoother( axis1, level,u[level] );  // line smooth in along axis1
-	break;
-	
+        break;
+        
     case line2Smooth:
       axis=min(axis2,domainDimension-1);
       lineSmoother( axis, level,u[level] );   // line smooth in along axis2
       break;
-	
+        
     case line3Smooth:
       axis=min(axis3,domainDimension-1);
       lineSmoother( axis, level,u[level] );  // line smooth in along axis3
       break;
-	
+        
     default:
       printf("smooth:ERROR:Unknown method. Exiting\n");
       exit(1);
@@ -1534,8 +1534,8 @@ smooth(const int & level,
 
 int EllipticGridGenerator::
 fineToCoarse(const int & level, 
-	     const RealMappedGridFunction & uFine, 
-	     RealMappedGridFunction & uCoarse,
+             const RealMappedGridFunction & uFine, 
+             RealMappedGridFunction & uCoarse,
              const bool & isAGridFunction /* = FALSE */ )
 // ============================================================================================
 /// \param Access: {\bf Protected}.
@@ -1596,77 +1596,77 @@ fineToCoarse(const int & level,
     {
       if( boundaryCondition(side,axis)>0 )
       { 
-	getBoundaryIndex(mgFine.gridIndexRange(),side,axis,I1,I2,I3);  // bndry pts
-	for( dir=0; dir<3; dir++ )
-	  Iv[dir]=Range(Iv[dir].getBase(),Iv[dir].getBound(),2);          // set stride to 2
+        getBoundaryIndex(mgFine.gridIndexRange(),side,axis,I1,I2,I3);  // bndry pts
+        for( dir=0; dir<3; dir++ )
+          Iv[dir]=Range(Iv[dir].getBase(),Iv[dir].getBound(),2);          // set stride to 2
 
-	getBoundaryIndex(mgCoarse.gridIndexRange(),side,axis,J1,J2,J3); 
+        getBoundaryIndex(mgCoarse.gridIndexRange(),side,axis,J1,J2,J3); 
 
-	if( domainDimension==1 )
-	  fCoarse(J1,J2,J3,Rx)=defectFine(I1,I2,I3,Rx);    // inject boundary defects in 1D
-	else if( domainDimension==2 )
-	{
-	  const int axisp1= (axis+1) % domainDimension; // tangential direction
+        if( domainDimension==1 )
+          fCoarse(J1,J2,J3,Rx)=defectFine(I1,I2,I3,Rx);    // inject boundary defects in 1D
+        else if( domainDimension==2 )
+        {
+          const int axisp1= (axis+1) % domainDimension; // tangential direction
 
-       	  is[axisp1]=1;   // we average in this direction
-	  fCoarse(J1,J2,J3,Rx)=BOUNDARY_DEFECT_LINE(is[0],is[1],is[2],I1,I2,I3,Rx);  // average
-       	  is[axisp1]=0;   // reset
+          is[axisp1]=1;   // we average in this direction
+          fCoarse(J1,J2,J3,Rx)=BOUNDARY_DEFECT_LINE(is[0],is[1],is[2],I1,I2,I3,Rx);  // average
+          is[axisp1]=0;   // reset
 
-  	  // Inject values at corners in 2D or edges in 3D (some points are done twice but who cares...)
-	  //                    X -------- X
-	  //                    |          |
-	  //                    |          |
-	  //                    |          |
-	  //                    |          |
-	  //                    X -------- X
-	  if( boundaryCondition(Start,axisp1)>0 )
-	    fCoarse(J1.getBase(),J2.getBase(),J3.getBase(),Rx)=defectFine(I1.getBase(),I2.getBase(),I3.getBase(),Rx);
-	  if( boundaryCondition(End,axisp1)>0 )
-	    fCoarse(J1.getBound(),J2.getBound(),J3.getBase(),Rx)=defectFine(I1.getBound(),I2.getBound(),I3.getBound(),Rx);
+          // Inject values at corners in 2D or edges in 3D (some points are done twice but who cares...)
+          //                    X -------- X
+          //                    |          |
+          //                    |          |
+          //                    |          |
+          //                    |          |
+          //                    X -------- X
+          if( boundaryCondition(Start,axisp1)>0 )
+            fCoarse(J1.getBase(),J2.getBase(),J3.getBase(),Rx)=defectFine(I1.getBase(),I2.getBase(),I3.getBase(),Rx);
+          if( boundaryCondition(End,axisp1)>0 )
+            fCoarse(J1.getBound(),J2.getBound(),J3.getBase(),Rx)=defectFine(I1.getBound(),I2.getBound(),I3.getBound(),Rx);
 
-	}
-	else
-	{
+        }
+        else
+        {
           // boundaries in 3D:  
           //          o average faces using 2D full weighting
           //          o average edges using 1D full weighting
           //          o vertices are injected.
           if( axis==0 )
-  	    fCoarse(J1,J2,J3,Rx)=BOUNDARY_DEFECT_PLANE_011(I1,I2,I3,Rx); // average along boundary face
+            fCoarse(J1,J2,J3,Rx)=BOUNDARY_DEFECT_PLANE_011(I1,I2,I3,Rx); // average along boundary face
           else if( axis==1 )
-  	    fCoarse(J1,J2,J3,Rx)=BOUNDARY_DEFECT_PLANE_101(I1,I2,I3,Rx); // average along boundary face
+            fCoarse(J1,J2,J3,Rx)=BOUNDARY_DEFECT_PLANE_101(I1,I2,I3,Rx); // average along boundary face
           else
-  	    fCoarse(J1,J2,J3,Rx)=BOUNDARY_DEFECT_PLANE_110(I1,I2,I3,Rx); // average along boundary face
+            fCoarse(J1,J2,J3,Rx)=BOUNDARY_DEFECT_PLANE_110(I1,I2,I3,Rx); // average along boundary face
           
           // do the edges of this plane
           Ie1=I1; Ie2=I2; Ie3=I3;  // defines the edge on the fine grid.
           Je1=J1; Je2=J2; Je3=J3;  // defines the edge on the coarse grid.
-	  int side2;
-	  for( side2=Start; side2<=End; side2++ )                // loop over left and right side
-	  {
-	    for( int axist=0; axist<domainDimension-1; axist++ )    // 2 tangential directions
-	    {
-	      const int axisp1= (axis+axist+1) % domainDimension; // edge is defined by axis==side, axisp1=side2
+          int side2;
+          for( side2=Start; side2<=End; side2++ )                // loop over left and right side
+          {
+            for( int axist=0; axist<domainDimension-1; axist++ )    // 2 tangential directions
+            {
+              const int axisp1= (axis+axist+1) % domainDimension; // edge is defined by axis==side, axisp1=side2
               if( boundaryCondition(side2,axisp1)>0 )
-	      {
-		Iev[axisp1]= side2==0 ? Iv[axisp1].getBase() : Iv[axisp1].getBound();
-		Jev[axisp1]= side2==0 ? Jv[axisp1].getBase() : Jv[axisp1].getBound();
+              {
+                Iev[axisp1]= side2==0 ? Iv[axisp1].getBase() : Iv[axisp1].getBound();
+                Jev[axisp1]= side2==0 ? Jv[axisp1].getBase() : Jv[axisp1].getBound();
 
-		const int axisp2= (axisp1+1) % domainDimension; // this direction still varies.
+                const int axisp2= (axisp1+1) % domainDimension; // this direction still varies.
                 is[axisp2]=1;  
-		fCoarse(Je1,Je2,Je3,Rx)=BOUNDARY_DEFECT_LINE(is[0],is[1],is[2],Ie1,Ie2,Ie3,Rx); 
+                fCoarse(Je1,Je2,Je3,Rx)=BOUNDARY_DEFECT_LINE(is[0],is[1],is[2],Ie1,Ie2,Ie3,Rx); 
                 is[axisp2]=0;  
 
                 // vertices are injected
-		if( boundaryCondition(Start,axisp2)>0 )
-		  fCoarse(J1.getBase(),J2.getBase(),J3.getBase(),Rx)=defectFine(I1.getBase(),I2.getBase(),I3.getBase(),Rx);
-		if( boundaryCondition(End,axisp2)>0 )
-		  fCoarse(J1.getBound(),J2.getBound(),J3.getBase(),Rx)=defectFine(I1.getBound(),I2.getBound(),I3.getBound(),Rx);
+                if( boundaryCondition(Start,axisp2)>0 )
+                  fCoarse(J1.getBase(),J2.getBase(),J3.getBase(),Rx)=defectFine(I1.getBase(),I2.getBase(),I3.getBase(),Rx);
+                if( boundaryCondition(End,axisp2)>0 )
+                  fCoarse(J1.getBound(),J2.getBound(),J3.getBase(),Rx)=defectFine(I1.getBound(),I2.getBound(),I3.getBound(),Rx);
 
-	      }
-	    }
-	  }
-	}
+              }
+            }
+          }
+        }
       
       }
     }
@@ -1728,8 +1728,8 @@ fineToCoarse(const int & level,
 
 int EllipticGridGenerator::
 coarseToFine(const int & level,  
-	     const RealMappedGridFunction & uCoarse, 
-	     RealMappedGridFunction & uFineGF,
+             const RealMappedGridFunction & uCoarse, 
+             RealMappedGridFunction & uFineGF,
              const bool & isAGridFunction /* = FALSE */  )
 //===================================================================
 /// \param Access: {\bf Protected}.
@@ -1966,15 +1966,15 @@ multigridVcycle(const int & level )
     {
       for( int side=Start; side<=End; side++ )
       {
-	if( boundaryCondition(side,axis)==noSlipOrthogonalAndSpecifiedSpacing )
-	{
-	  real averageSpacing,minimumSpacing,maximumSpacing;
-	  determineBoundarySpacing( side, axis,averageSpacing,minimumSpacing,maximumSpacing );
+        if( boundaryCondition(side,axis)==noSlipOrthogonalAndSpecifiedSpacing )
+        {
+          real averageSpacing,minimumSpacing,maximumSpacing;
+          determineBoundarySpacing( side, axis,averageSpacing,minimumSpacing,maximumSpacing );
 
-	  printf("BC: (side,axis)=(%i,%i) requested spacing=%6.2e, actual spacing: average=%6.2e,"
-		 " min=%6.2e, max=%6.2e\n",side,axis,boundarySpacing(side,axis),averageSpacing,
-		 minimumSpacing,maximumSpacing);
-	}
+          printf("BC: (side,axis)=(%i,%i) requested spacing=%6.2e, actual spacing: average=%6.2e,"
+                 " min=%6.2e, max=%6.2e\n",side,axis,boundarySpacing(side,axis),averageSpacing,
+                 minimumSpacing,maximumSpacing);
+        }
       }
     }
   }
@@ -2107,21 +2107,21 @@ update(DataPointMapping & dpm,
         "change resolution for elliptic grid",
       "<>multigrid",
         ">smoothing method",
-	  "Jacobi",
-	  "red black",
-	  "line",
+          "Jacobi",
+          "red black",
+          "line",
           "line1",
           "line2",
           "line3",
-	  "zebra",
+          "zebra",
         "<maximum number of iterations",
-	"number of multigrid levels",
+        "number of multigrid levels",
         ">parameters",
-  	  "smoother relaxation coefficient",
-	  "use block tridiagonal solver",
-	  "do not use block tridiagonal solver",
-	  "source relaxation coefficient",
-	  "source interpolation power",
+          "smoother relaxation coefficient",
+          "use block tridiagonal solver",
+          "do not use block tridiagonal solver",
+          "source relaxation coefficient",
+          "source interpolation power",
         "< ",
       "<useNewStuff",
       "change plot parameters",
@@ -2142,10 +2142,10 @@ update(DataPointMapping & dpm,
   aString help[] = 
     {
       "    Transform a Mapping by Elliptic Grid Generation",
-      "transform which mapping? : 		choose the mapping to transform",
-      "elliptic smoothing : 			smooth out grid with elliptic transform",
-      "change resolution for elliptic grid:	change iDim,jDim for elliptic solver",
-      "set number of periods: 			make sources periodic",
+      "transform which mapping? :               choose the mapping to transform",
+      "elliptic smoothing :                     smooth out grid with elliptic transform",
+      "change resolution for elliptic grid:     change iDim,jDim for elliptic solver",
+      "set number of periods:                   make sources periodic",
       "project onto original mapping (toggle)",
       "reset elliptic transform                 start iterations from scratch",
       "set order of interpolation               order of interpolation for data point mapping",
@@ -2201,7 +2201,7 @@ update(DataPointMapping & dpm,
         sScanF( line,"%e",&residualTolerance);
       if( residualTolerance<REAL_EPSILON )
       {
-	residualTolerance=REAL_EPSILON*10.;
+        residualTolerance=REAL_EPSILON*10.;
         printf("ERROR: residualTolerance to small. Setting to %e \n",residualTolerance);
       }
     }
@@ -2219,27 +2219,27 @@ update(DataPointMapping & dpm,
       gi.inputString(line,sPrintF(buff,"Enter the number of points of attraction"));
       if (line != "")
       {
-	sScanF(line,"%i",&numberOfPointsOfAttraction);
+        sScanF(line,"%i",&numberOfPointsOfAttraction);
         if( numberOfPointsOfAttraction>0 )
-	{
-	  pointAttractionParameters.redim(5,numberOfPointsOfAttraction); pointAttractionParameters=0.;
-	  for (int n=0; n<numberOfPointsOfAttraction; n++)	       
-	  {
-	    if( domainDimension==1 )
-	      gi.inputString(line,sPrintF(buff,"Enter a,b,c0 for P_m = -a sign( r_m-c_m ) exp( -b| r-c | )"));
-	    else if( domainDimension==2 )
-	      gi.inputString(line,sPrintF(buff,"Enter a,b,c0,c1 for P_m = -a sign( r_m-c_m ) exp( -b| r-c | )"));
-	    else if( domainDimension==3 )
-	      gi.inputString(line,sPrintF(buff,"Enter a,b,c0,c1,c2 for P_m = -a sign( r_m-c_m ) exp( -b| r-c | )"));
+        {
+          pointAttractionParameters.redim(5,numberOfPointsOfAttraction); pointAttractionParameters=0.;
+          for (int n=0; n<numberOfPointsOfAttraction; n++)             
+          {
+            if( domainDimension==1 )
+              gi.inputString(line,sPrintF(buff,"Enter a,b,c0 for P_m = -a sign( r_m-c_m ) exp( -b| r-c | )"));
+            else if( domainDimension==2 )
+              gi.inputString(line,sPrintF(buff,"Enter a,b,c0,c1 for P_m = -a sign( r_m-c_m ) exp( -b| r-c | )"));
+            else if( domainDimension==3 )
+              gi.inputString(line,sPrintF(buff,"Enter a,b,c0,c1,c2 for P_m = -a sign( r_m-c_m ) exp( -b| r-c | )"));
 
-	    sScanF(line,"%e %e %e %e %e %e",
-		   &pointAttractionParameters(0,n),
-		   &pointAttractionParameters(1,n),
-		   &pointAttractionParameters(2,n),
-		   &pointAttractionParameters(3,n),
-		   &pointAttractionParameters(4,n));
-	  }
-	}
+            sScanF(line,"%e %e %e %e %e %e",
+                   &pointAttractionParameters(0,n),
+                   &pointAttractionParameters(1,n),
+                   &pointAttractionParameters(2,n),
+                   &pointAttractionParameters(3,n),
+                   &pointAttractionParameters(4,n));
+          }
+        }
       }
       controlFunctionComputed=FALSE;
 
@@ -2258,25 +2258,25 @@ update(DataPointMapping & dpm,
       gi.inputString(line,sPrintF(buff,"Enter the number of lines of attraction"));
       if (line != "")
       {
-	sScanF(line,"%i",&numberOfLinesOfAttraction);
+        sScanF(line,"%i",&numberOfLinesOfAttraction);
         if( numberOfLinesOfAttraction>0 )
-	{
-	  lineAttractionDirection.redim(numberOfLinesOfAttraction); lineAttractionDirection=0;
-	  lineAttractionParameters.redim(3,numberOfLinesOfAttraction); lineAttractionParameters=0.;
-	  for (int n=0; n<numberOfLinesOfAttraction; n++)	       
-	  {
-	    gi.inputString(line,sPrintF(buff,"Enter m,a,b,c for P(r) = -a sign( r_m-c ) exp( - b |r_m-c| )"));
-	    sScanF(line,"%i %e %e %e",&lineAttractionDirection(n),
-		   &lineAttractionParameters(0,n),
-		   &lineAttractionParameters(1,n),
-		   &lineAttractionParameters(2,n));
+        {
+          lineAttractionDirection.redim(numberOfLinesOfAttraction); lineAttractionDirection=0;
+          lineAttractionParameters.redim(3,numberOfLinesOfAttraction); lineAttractionParameters=0.;
+          for (int n=0; n<numberOfLinesOfAttraction; n++)              
+          {
+            gi.inputString(line,sPrintF(buff,"Enter m,a,b,c for P(r) = -a sign( r_m-c ) exp( - b |r_m-c| )"));
+            sScanF(line,"%i %e %e %e",&lineAttractionDirection(n),
+                   &lineAttractionParameters(0,n),
+                   &lineAttractionParameters(1,n),
+                   &lineAttractionParameters(2,n));
             if( lineAttractionDirection(n)<0 || lineAttractionDirection(n) >domainDimension )
-	    {
-	      printf("Invalid value for m =%i \n",lineAttractionDirection(n));
-	      gi.stopReadingCommandFile();
-	    }
-	  }
-	}
+            {
+              printf("Invalid value for m =%i \n",lineAttractionDirection(n));
+              gi.stopReadingCommandFile();
+            }
+          }
+        }
       }
       controlFunctionComputed=FALSE;
     }
@@ -2287,18 +2287,18 @@ update(DataPointMapping & dpm,
     else if( answer=="set number of periods (for sourced problems)") // ***** remove this ****
     {
       gi.inputString(line,sPrintF(buff,"Enter number of periods for resolving"
-		     " periodic problem with source (default==%d):",numberOfPeriods));
+                     " periodic problem with source (default==%d):",numberOfPeriods));
       if (line!="")
-	 sScanF(line,"%d",&numberOfPeriods);
+         sScanF(line,"%d",&numberOfPeriods);
       if (numberOfPeriods%2==0) 
-	 numberOfPeriods++;
+         numberOfPeriods++;
       controlFunctionComputed=FALSE;
     }
     else if( answer=="normal curvature weight" )
     {
       gi.inputString(line,sPrintF(buff,"Enter the normal curvature weight (default==%e)",normalCurvatureWeight));
       if (line!="")
-	 sScanF(line,"%e",&normalCurvatureWeight);
+         sScanF(line,"%e",&normalCurvatureWeight);
       printf("normalCurvatureWeight=%e \n",normalCurvatureWeight);
       controlFunctionComputed=FALSE;
     }
@@ -2331,70 +2331,70 @@ update(DataPointMapping & dpm,
 
       for( ;; )
       {
-	int sideChosen = gi.getMenuItem(bcMenu,answer,"choose a menu item");
-	if( answer=="exit" )
-	{
-	  break;
-	}
-	else if( sideChosen<0 )
-	{
-	  gi.outputString( sPrintF(buff,"Unknown response=%s",(const char*)answer2) );
-	  gi.stopReadingCommandFile();
-	  break;
-	}
-	else if( sideChosen>=0 )
-	{
+        int sideChosen = gi.getMenuItem(bcMenu,answer,"choose a menu item");
+        if( answer=="exit" )
+        {
+          break;
+        }
+        else if( sideChosen<0 )
+        {
+          gi.outputString( sPrintF(buff,"Unknown response=%s",(const char*)answer2) );
+          gi.stopReadingCommandFile();
+          break;
+        }
+        else if( sideChosen>=0 )
+        {
           Range A,S;
           if( answer=="all sides" )
-	  {
+          {
             A=Range(0,domainDimension-1);
-	    S=Range(0,1);
-	  }
-	  else
-	  {
+            S=Range(0,1);
+          }
+          else
+          {
             int side=sideChosen %2;
-	    int axis=sideChosen/2;
-	    S=Range(side,side);
-	    A=Range(axis,axis);
-	  }
-	  int itemChosen = gi.getMenuItem(bcChoices,answer2,"choose a boundary condition");
+            int axis=sideChosen/2;
+            S=Range(side,side);
+            A=Range(axis,axis);
+          }
+          int itemChosen = gi.getMenuItem(bcChoices,answer2,"choose a boundary condition");
           itemChosen++;
           if( itemChosen>0 )
-	  {
+          {
             where( boundaryCondition(S,A)>=0 )
               boundaryCondition(S,A)=(BoundaryConditionTypes)itemChosen;
             for( int side=S.getBase(); side<=S.getBound(); side++ )
-	    {
-	      for( int axis=A.getBase(); axis<=A.getBound(); axis++ )
-	      {
-		if( boundaryCondition(side,axis)==noSlipOrthogonalAndSpecifiedSpacing )
-		{
-		  real averageSpacing,minimumSpacing,maximumSpacing;
-		  determineBoundarySpacing( side, axis,averageSpacing,minimumSpacing,maximumSpacing );
-		  printf("Spacing of first grid line for (side,axis)=(%i,%i),  average=%6.3e, minimum=%6.3e, maximum=%6.3e\n",
-			 side,axis,averageSpacing,minimumSpacing,maximumSpacing);
+            {
+              for( int axis=A.getBase(); axis<=A.getBound(); axis++ )
+              {
+                if( boundaryCondition(side,axis)==noSlipOrthogonalAndSpecifiedSpacing )
+                {
+                  real averageSpacing,minimumSpacing,maximumSpacing;
+                  determineBoundarySpacing( side, axis,averageSpacing,minimumSpacing,maximumSpacing );
+                  printf("Spacing of first grid line for (side,axis)=(%i,%i),  average=%6.3e, minimum=%6.3e, maximum=%6.3e\n",
+                         side,axis,averageSpacing,minimumSpacing,maximumSpacing);
                   if( boundarySpacing(side,axis)<=0. )
-  		    boundarySpacing(side,axis)=averageSpacing;
-		  gi.inputString(line, sPrintF(buff,"Enter the spacing for (side,axis)=(%i,%i) (current = %e)",
-					       side,axis,boundarySpacing(side,axis)));
-		  if ( line != "")
-		    sScanF( line,"%e",&boundarySpacing(side,axis));
-		  if( boundarySpacing(side,axis)<=0. )
-		  {
-		    boundarySpacing(side,axis)=REAL_EPSILON*10.;
-		    printf("ERROR: boundarySpacing value is <=0 ! Setting to %e \n",boundarySpacing(side,axis));
-		  }
-		}
-	      }
-	    }
-	  }
-	  else
-	  {
-	    gi.outputString( sPrintF(buff,"Unknown response=%s",(const char*)answer2) );
-	    gi.stopReadingCommandFile();
-	    break;
-	  }
-	}
+                    boundarySpacing(side,axis)=averageSpacing;
+                  gi.inputString(line, sPrintF(buff,"Enter the spacing for (side,axis)=(%i,%i) (current = %e)",
+                                               side,axis,boundarySpacing(side,axis)));
+                  if ( line != "")
+                    sScanF( line,"%e",&boundarySpacing(side,axis));
+                  if( boundarySpacing(side,axis)<=0. )
+                  {
+                    boundarySpacing(side,axis)=REAL_EPSILON*10.;
+                    printf("ERROR: boundarySpacing value is <=0 ! Setting to %e \n",boundarySpacing(side,axis));
+                  }
+                }
+              }
+            }
+          }
+          else
+          {
+            gi.outputString( sPrintF(buff,"Unknown response=%s",(const char*)answer2) );
+            gi.stopReadingCommandFile();
+            break;
+          }
+        }
         controlFunctionComputed=FALSE;
       }
       gi.unAppendTheDefaultPrompt();  // reset
@@ -2404,18 +2404,18 @@ update(DataPointMapping & dpm,
       applyBoundarySourceControlFunction=FALSE;
       for( int axis=0; axis<domainDimension; axis++ )
       {
-	if( boundaryCondition(Start,axis)==noSlipOrthogonalAndSpecifiedSpacing ||
-	    boundaryCondition(End  ,axis)==noSlipOrthogonalAndSpecifiedSpacing )
-	{
-	  applyBoundarySourceControlFunction=TRUE;
-	  break;
-	}
+        if( boundaryCondition(Start,axis)==noSlipOrthogonalAndSpecifiedSpacing ||
+            boundaryCondition(End  ,axis)==noSlipOrthogonalAndSpecifiedSpacing )
+        {
+          applyBoundarySourceControlFunction=TRUE;
+          break;
+        }
       }
 
       if( applyBoundarySourceControlFunction )
       {
-//	stretchTheGrid(*userMap);
-	stretchTheGrid(dpm);
+//      stretchTheGrid(*userMap);
+        stretchTheGrid(dpm);
         plotObject=TRUE;
       }
       
@@ -2478,7 +2478,7 @@ update(DataPointMapping & dpm,
            maximumNumberOfIterations));
       if( line != "" )
       {
-	sScanF(line,"%i",&maximumNumberOfIterations);
+        sScanF(line,"%i",&maximumNumberOfIterations);
       }
     }
     else if( answer=="number of multigrid levels" )
@@ -2487,12 +2487,12 @@ update(DataPointMapping & dpm,
               maximumNumberOfLevels));
       if (line != "")
       {
-	sScanF(line,"%i",&numberOfLevels);
-	if( numberOfLevels>maximumNumberOfLevels)
+        sScanF(line,"%i",&numberOfLevels);
+        if( numberOfLevels>maximumNumberOfLevels)
         {
-	  gi.outputString("Error:: Too big. Using the maximum");
-	  numberOfLevels=maximumNumberOfLevels;
-	}
+          gi.outputString("Error:: Too big. Using the maximum");
+          numberOfLevels=maximumNumberOfLevels;
+        }
       }
     }
     else if( answer=="smoother relaxation coefficient" )
@@ -2504,13 +2504,13 @@ update(DataPointMapping & dpm,
     {
       useBlockTridiag=1;
       if( smoothingMethod==3 || smoothingMethod==4 )
-	printf(" Will use block tridiagonal solver\n");
+        printf(" Will use block tridiagonal solver\n");
     }
     else if( answer=="do not use block tridiagonal solver" )
     {
       useBlockTridiag=0;
       if( smoothingMethod==3 || smoothingMethod==4 )
-	printf(" Will not use block tridiagonal solver\n");
+        printf(" Will not use block tridiagonal solver\n");
     }
     else if( answer=="source relaxation coefficient" )
     {
@@ -2528,45 +2528,45 @@ update(DataPointMapping & dpm,
       
       for( int axis=0; axis<domainDimension; axis++ )
       {
-	for( int side=0; side<=1; side++ )
-	{
-	  printf(" boundaryCondition(side=%i,axis=%i) = %s \n",side,axis,
-		 boundaryCondition(side,axis)==-1 ? "periodic" : 
+        for( int side=0; side<=1; side++ )
+        {
+          printf(" boundaryCondition(side=%i,axis=%i) = %s \n",side,axis,
+                 boundaryCondition(side,axis)==-1 ? "periodic" : 
                  boundaryCondition(side,axis)==dirichlet ? "dirichlet" :
                  boundaryCondition(side,axis)==slipOrthogonal ? "slip orthogonal" :
-		 boundaryCondition(side,axis)==noSlipOrthogonalAndSpecifiedSpacing ? 
- 		                              "noSlip orthogonal and specified spacing" :
+                 boundaryCondition(side,axis)==noSlipOrthogonalAndSpecifiedSpacing ? 
+                                              "noSlip orthogonal and specified spacing" :
                  boundaryCondition(side,axis)==noSlipOrthogonal ? "noSlip orthogonal" :
                  boundaryCondition(side,axis)==freeFloating ? "free floating" :
                  "unknown");
-	}
+        }
       }
       if( numberOfLinesOfAttraction>0 )
       {
         printf("Attraction to a line: P_m =  - a sign( r_m-c ) exp( - b |r_m-c| ) \n"
                "  point    m     a     b     c \n");
-	for(int n=0; n<numberOfPointsOfAttraction; n++)	       
-	{
+        for(int n=0; n<numberOfPointsOfAttraction; n++)        
+        {
           printf("%6i %6.2e %6.2e %6.2e  \n",
-		 lineAttractionDirection(n),
+                 lineAttractionDirection(n),
                  lineAttractionParameters(0,n),
                  lineAttractionParameters(1,n),
                  lineAttractionParameters(2,n));
-	}
+        }
       }
       if( numberOfPointsOfAttraction>0 )
       {
-	printf("Attraction to a point: P_m =  - a sign( r_m-c_m ) exp( - b | r - c| ) m=0,1[,2] \n"
+        printf("Attraction to a point: P_m =  - a sign( r_m-c_m ) exp( - b | r - c| ) m=0,1[,2] \n"
                "  point    a     b     c_0     c_1    c_2 \n");
-	for(int n=0; n<numberOfPointsOfAttraction; n++)	       
-	{
+        for(int n=0; n<numberOfPointsOfAttraction; n++)        
+        {
           printf("%6.2e %6.2e %6.2e %6.2e %6.2e \n",
-		 pointAttractionParameters(0,n),
-		 pointAttractionParameters(1,n),
-		 pointAttractionParameters(2,n),
-		 pointAttractionParameters(3,n),
-		 pointAttractionParameters(4,n));
-	}
+                 pointAttractionParameters(0,n),
+                 pointAttractionParameters(1,n),
+                 pointAttractionParameters(2,n),
+                 pointAttractionParameters(3,n),
+                 pointAttractionParameters(4,n));
+        }
       }
     }
     else if( answer=="plot residual" )

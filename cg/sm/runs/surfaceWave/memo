@@ -1,5 +1,19 @@
 
 
+
+******************************************
+***** Sat Sept 12, 2026
+
+runs for demo?
+
+ogen -noplot sicArg -fixedRadius=.25 -order=2 -interp=e -factor=16  
+
+cgsm surfaceWave.cmd -g=sicFixede16.order2 -ts=modifiedEquationTimeStepping -tf=1 -tp=.1 -cfl=0.9 -known=disk -icase=2 -n=2 -m=3 -bc1=t -bc2=d -cdv=.25 -upwindSOS=1 -useCurlCurl=1 -show=diskTractionG16.show -go=og
+
+plotStuff plotDisk -show=diskTractionG16 -name=diskTractionG16 -solution=7
+
+
+
 ******************************************
 ***** Wed June 29, 2022
 

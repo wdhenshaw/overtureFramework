@@ -6066,34 +6066,35 @@
                                   pSum0zztt  = 0
                                   do iv=0,numberOfPolarizationVectors-1
                                     pce = pc+iv*nd
+                                    ! *wdh* 2026, Nov 11 -- changed pc below to pce (found when working on cgWave)
                                       call ogDeriv(ep, 0,0,0,0, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0 )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0 )
                                       call ogDeriv(ep, 1,0,0,0, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0t )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0t )
                                       call ogDeriv(ep, 2,0,0,0, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0tt )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0tt )
                                       call ogDeriv(ep, 3,0,0,0, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0ttt )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0ttt )
                                       call ogDeriv(ep, 4,0,0,0, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0tttt )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0tttt )
                                       call ogDeriv(ep, 0,2,0,0, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0xx )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0xx )
                                       call ogDeriv(ep, 0,0,2,0, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0yy )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0yy )
                                       call ogDeriv(ep, 0,0,0,2, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0zz )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0zz )
                                       call ogDeriv(ep, 1,2,0,0, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0xxt )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0xxt )
                                       call ogDeriv(ep, 1,0,2,0, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0yyt )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0yyt )
                                       call ogDeriv(ep, 1,0,0,2, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0zzt )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0zzt )
                                       call ogDeriv(ep, 2,2,0,0, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0xxtt )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0xxtt )
                                       call ogDeriv(ep, 2,0,2,0, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0yytt )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0yytt )
                                       call ogDeriv(ep, 2,0,0,2, xy(i1,
-     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pc,p0zztt )
+     & i2,i3,0),xy(i1,i2,i3,1),0.,t, pce,p0zztt )
                                     ! Derivatives of OG individual p eqn forcing terms fp
                                     fp00      = p0tt   + b1v(iv)*p0t   
      & + b0v(iv)*p0   - a1v(iv)*e0t   - a0v(iv)*e0

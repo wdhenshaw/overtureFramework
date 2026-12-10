@@ -885,7 +885,6 @@ initializePlaneMaterialInterface()
             UEX(i1,i2,i3)=exTrue(x,y,tE);
             UEY(i1,i2,i3)=eyTrue(x,y,tE);
             UHZ(i1,i2,i3)=hzTrue(x,y,tH);
-
           }
         }
         else

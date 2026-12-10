@@ -24,7 +24,7 @@ $grid="benardGride4.order2"; $show = " "; $tFinal=500.; $tPlot=.5; $nu=.1; $cfl=
 $Tbottom=10.; $flushFrequency=10; 
 $adcBoussinesq=.5; # artificial dissipation coefficient for T
 $Prandtl=.72; $thermalExpansivity=3.4e-3; 
-$kThermal=-1;   # this is set below based o nu and Prandtl
+$kThermal=-1;   # this is set below based on nu and Prandtl
 $thermalConductivity=.026; # air at 20C 
 $accelerationDueToGravity=9.81; 
 $gravity = "0 -$accelerationDueToGravity 0."; 

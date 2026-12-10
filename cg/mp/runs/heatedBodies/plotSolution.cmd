@@ -21,7 +21,8 @@ $domain1="outerDomain"; $domain2="innerDomain";
 @sol= ();  # list of solutions to plot, this must be null for GetOptions to work, defaults are given below
 # ----------------------------- get command line arguments --------------------------------------- 
 GetOptions( "show=s"=>\$show, "name=s"=>\$name,"solution=i"=>\$solution,"Tmin=f"=>\$Tmin,"Tmax=f"=>\$Tmax ,\
-            "numToPlot=i"=>\$numToPlot,"domain1=s"=>\$domain1,"domain2=s"=>\$domain2,"sol=i{1,}"=>\@sol, "field=s"=>\$field ); 
+            "numToPlot=i"=>\$numToPlot,"domain1=s"=>\$domain1,"domain2=s"=>\$domain2,"sol=i{1,}"=>\@sol, "field=s"=>\$field,\
+            "Tfmin=f"=>\$Tfmin,"Tfmax=f"=>\$Tfmax  ); 
 # 
 $show 
 # 
@@ -40,7 +41,7 @@ plot:T
 contour 
   plot contour lines (toggle)
   vertical scale factor 0.0
-  if( $Tmax>$Tmin ){ $cmd="min max $Tmin $Tmax"; }else{ $cmd="#"; }
+  if( $Tfmax>$Tfmin ){ $cmd="min max $Tfmin $Tfmax"; }else{ $cmd="#"; }
   $cmd
 exit
 # plot streamlines if chosen
@@ -54,6 +55,8 @@ contour
   if( $Tmax>$Tmin ){ $cmd="min max $Tmin $Tmax"; }else{ $cmd="#"; }
   $cmd
 exit
+# for vertical channel, zoom a bit
+set view:0 0.0274943 0.233573 0 1.87379 1 0 0 0 1 0 0 0 1
 #
 pause
 if( $res ne 1024 ){ $cmd="hardcopy vertical resolution:0 $res\n hardcopy horizontal resolution:0 $res\n line width scale factor:0 3"; }else{ $cmd="#"; }
