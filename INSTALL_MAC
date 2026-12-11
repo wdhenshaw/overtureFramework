@@ -41,6 +41,11 @@ Everything below is built in $HOME/software and $HOME/Overture.g; change these i
    NOTE: Overture uses the X11, Motif and OpenGL libraries from Homebrew (/opt/homebrew), not the
    ones in /opt/X11. Do not mix the two: XQuartz is only needed as the X server.
 
+   NOTE for macOS 14 (Sonoma) and older: Homebrew no longer provides pre-built packages
+   ("bottles") for these macOS versions (Homebrew 7, Dec 2026), so openmotif, mesa and their
+   dependencies are compiled from source. This can take several hours and a lot of disk space.
+   On macOS 15 or newer they install from pre-built packages in minutes.
+
 (7) Perl development:
       brew install perl
 
