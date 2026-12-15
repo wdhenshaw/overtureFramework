@@ -617,7 +617,7 @@ plotSubSurfaceNormals(GenericGraphicsInterface &gi, CompositeSurface & cs, Graph
 
   gi.setColour(GenericGraphicsInterface::textColour);
   real lineWidth;
-  glLineWidth(params.get(GraphicsParameters::lineWidth,lineWidth)*3.);
+  ovLineWidth(params.get(GraphicsParameters::lineWidth,lineWidth)*3.);
 
   
   const int n1=3, n2=3;

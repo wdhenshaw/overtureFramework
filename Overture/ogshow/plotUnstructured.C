@@ -894,7 +894,7 @@ plotUnstructured(GenericGraphicsInterface &gi, const UnstructuredMapping & um_, 
   if( drawUnlit && plotNodes )
   {
     gi.setColour(GenericGraphicsInterface::textColour);
-    glPointSize(5.*gi.getLineWidthScaleFactor());   
+    ovPointSize(5.*gi.getLineWidthScaleFactor());   
     glBegin(GL_POINTS);  
 
     if( rangeDimension==2 )
@@ -935,7 +935,7 @@ plotUnstructured(GenericGraphicsInterface &gi, const UnstructuredMapping & um_, 
 	  gi.setColour(GenericGraphicsInterface::textColour);
 	}
       
-      glLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+      ovLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
       
       glBegin(GL_LINES);
 
@@ -995,7 +995,7 @@ plotUnstructured(GenericGraphicsInterface &gi, const UnstructuredMapping & um_, 
 	gi.setColour(um.getColour());
 
       // Make the boundary edges 2 times wider than an interior edge (same as the structured plotter)
-      glLineWidth(par.size(GraphicsParameters::lineWidth)*2.*gi.getLineWidthScaleFactor());
+      ovLineWidth(par.size(GraphicsParameters::lineWidth)*2.*gi.getLineWidthScaleFactor());
 
       const intArray &edges = um.getEntities(UnstructuredMapping::Edge);
 
@@ -1174,7 +1174,7 @@ plotUnstructured(GenericGraphicsInterface &gi, const UnstructuredMapping & um_, 
       
       gi.setColour(GenericGraphicsInterface::textColour);
       
-      glLineWidth(par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+      ovLineWidth(par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
 
       glBegin(GL_LINES);
 
@@ -1282,7 +1282,7 @@ plotUnstructured(GenericGraphicsInterface &gi, const UnstructuredMapping & map, 
   if( drawUnlit && plotNodes )
   {
     gi.setColour(GenericGraphicsInterface::textColour);
-    glPointSize(5.*gi.getLineWidthScaleFactor());   
+    ovPointSize(5.*gi.getLineWidthScaleFactor());   
     glBegin(GL_POINTS);  
 
     for( i=0; i<numberOfNodes; i++ )
@@ -1353,7 +1353,7 @@ plotUnstructured(GenericGraphicsInterface &gi, const UnstructuredMapping & map, 
       gi.setColour(GenericGraphicsInterface::textColour);
     }
 
-    glLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+    ovLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
     
     glBegin(GL_LINES);
     int e;
@@ -1495,7 +1495,7 @@ plotUnstructured(GenericGraphicsInterface &gi, const UnstructuredMapping & map, 
       gi.setColour(map.getColour());
 
 // Make the boundary edges 2 times wider than an interior edge (same as the structured plotter)
-    glLineWidth(par.size(GraphicsParameters::lineWidth)*2.*gi.getLineWidthScaleFactor());
+    ovLineWidth(par.size(GraphicsParameters::lineWidth)*2.*gi.getLineWidthScaleFactor());
 
     int i;
 // AP: There seems to be a bug in Mesa that prevents glPushName/ glPopName from working
@@ -1522,7 +1522,7 @@ plotUnstructured(GenericGraphicsInterface &gi, const UnstructuredMapping & map, 
   {
     gi.setColour(GenericGraphicsInterface::textColour);
 
-    glLineWidth(par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+    ovLineWidth(par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
 
 // Draw element normals
     real center[3], nl=0.2, normal[3], x1[3], x2[3];

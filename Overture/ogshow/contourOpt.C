@@ -532,7 +532,7 @@ contourOpt2d(GenericGraphicsInterface &gi,
                 #define COORD1(i0,i1,i2) YSCALE((ya+dy0*(i1-i1a)))
                 #define COORD2(i0,i1,i2) ZSCALE((za+dz0*(i2-i2a)))
                       	glPushName(gc[grid].getGlobalID()); // assign a name for picking
-                                glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // *wdh* 2014/12/27
+                                ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // *wdh* 2014/12/27
                       	if( plotShadedSurface )
                       	{
                         	  const real delta255 = deltaUInverse*255;
@@ -1090,7 +1090,7 @@ contourOpt2d(GenericGraphicsInterface &gi,
                       	if( showTimings ) printf("contour2d:time for shaded=%8.2e\n",time2a-time1);
                       	if( plotContourLines && deltaU>0.)
                       	{
-                        	  glLineWidth(psp.size(GraphicsParameters::majorContourWidth)*psp.size(GraphicsParameters::lineWidth)*
+                        	  ovLineWidth(psp.size(GraphicsParameters::majorContourWidth)*psp.size(GraphicsParameters::lineWidth)*
                                   		      gi.getLineWidthScaleFactor());  
                         	  if( !psp.colourLineContours )
                           	    gi.setColour(GenericGraphicsInterface::textColour);
@@ -1112,7 +1112,7 @@ contourOpt2d(GenericGraphicsInterface &gi,
                                                 					  uRaise,contourLevels,lineStipple,contourLevelsSpecified,psp );
                           	    }
                         	  }
-                        	  glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // reset
+                        	  ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // reset
                       	}
                       	real time2b=getCPU();
                       	if( showTimings ) printf("contour2d:time for lines=%8.2e\n",time2b-time2a);
@@ -1162,7 +1162,7 @@ contourOpt2d(GenericGraphicsInterface &gi,
                 #define COORD1(i0,i1,i2) YSCALE(coordp[i0+coordDim0*(i1+coordDim1*(i2+coordDim2*(1)))])
                 #define COORD2(i0,i1,i2) ZSCALE(coordp[i0+coordDim0*(i1+coordDim1*(i2+coordDim2*(2)))])
                       	glPushName(gc[grid].getGlobalID()); // assign a name for picking
-                                glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // *wdh* 2014/12/27
+                                ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // *wdh* 2014/12/27
                       	if( plotShadedSurface )
                       	{
                         	  const real delta255 = deltaUInverse*255;
@@ -1720,7 +1720,7 @@ contourOpt2d(GenericGraphicsInterface &gi,
                       	if( showTimings ) printf("contour2d:time for shaded=%8.2e\n",time2a-time1);
                       	if( plotContourLines && deltaU>0.)
                       	{
-                        	  glLineWidth(psp.size(GraphicsParameters::majorContourWidth)*psp.size(GraphicsParameters::lineWidth)*
+                        	  ovLineWidth(psp.size(GraphicsParameters::majorContourWidth)*psp.size(GraphicsParameters::lineWidth)*
                                   		      gi.getLineWidthScaleFactor());  
                         	  if( !psp.colourLineContours )
                           	    gi.setColour(GenericGraphicsInterface::textColour);
@@ -1742,7 +1742,7 @@ contourOpt2d(GenericGraphicsInterface &gi,
                                                 					  uRaise,contourLevels,lineStipple,contourLevelsSpecified,psp );
                           	    }
                         	  }
-                        	  glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // reset
+                        	  ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // reset
                       	}
                       	real time2b=getCPU();
                       	if( showTimings ) printf("contour2d:time for lines=%8.2e\n",time2b-time2a);
@@ -1933,7 +1933,7 @@ contourOpt2d(GenericGraphicsInterface &gi,
       	real *uc= new real [map.getMaxNumberOfNodesPerElement()];
       	real *xc= new real [map.getMaxNumberOfNodesPerElement()*2]; 
             	      
-      	glLineWidth(psp.size(GraphicsParameters::majorContourWidth)*psp.size(GraphicsParameters::lineWidth)*
+      	ovLineWidth(psp.size(GraphicsParameters::majorContourWidth)*psp.size(GraphicsParameters::lineWidth)*
                 		    gi.getLineWidthScaleFactor());  
       	if( !psp.colourLineContours )
         	  gi.setColour(GenericGraphicsInterface::textColour);
@@ -1960,7 +1960,7 @@ contourOpt2d(GenericGraphicsInterface &gi,
               		  
       	}
 
-      	glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // reset
+      	ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // reset
       	delete [] uc;
       	delete [] xc;
             }
@@ -2074,7 +2074,7 @@ drawContourLinesOnAnElement(GenericGraphicsInterface &gi,
     
 
 //   // **** fix this -- 
-//   glLineWidth(psp.size(GraphicsParameters::majorContourWidth)*psp.size(GraphicsParameters::lineWidth)*
+//   ovLineWidth(psp.size(GraphicsParameters::majorContourWidth)*psp.size(GraphicsParameters::lineWidth)*
 // 	      gi.getLineWidthScaleFactor());  
 
 //   if( !psp.colourLineContours )
@@ -2124,7 +2124,7 @@ drawContourLinesOnAnElement(GenericGraphicsInterface &gi,
             }
         }
         glEnd();
-//    glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // reset
+//    ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // reset
     }
     if( lineStipple )
     {

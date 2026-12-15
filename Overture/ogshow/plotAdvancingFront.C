@@ -86,7 +86,7 @@ plotAdvancingFront(GenericGraphicsInterface &gi, const AdvancingFront & front_,
 	  if ( plotFrontFaces || plotFrontEdges )
 	    {
 	      gi.setColour(par.mappingColour);
-	      glLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()*2);
+	      ovLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()*2);
 	      glBegin(GL_LINES);
 	      for (PriorityQueue::const_iterator ff=frnt.begin(); ff!=frnt.end(); ff++)
 		{
@@ -99,7 +99,7 @@ plotAdvancingFront(GenericGraphicsInterface &gi, const AdvancingFront & front_,
 		  
 		}
 	      glEnd();
-	      glLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+	      ovLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
 //>>>>>>> 1.18
 	    }
 	}
@@ -107,7 +107,7 @@ plotAdvancingFront(GenericGraphicsInterface &gi, const AdvancingFront & front_,
 	{
 //  <<<<<<< plotAdvancingFront.C
 //  	  gi.setColour(par.mappingColour);
-//  	  glLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()*2);
+//  	  ovLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()*2);
 //  	  glBegin(GL_LINES);
 //  	  for (PriorityQueue::const_iterator ff=frnt.begin(); ff!=frnt.end(); ff++)
 //  =======
@@ -149,7 +149,7 @@ plotAdvancingFront(GenericGraphicsInterface &gi, const AdvancingFront & front_,
 	  if ( plotFrontEdges )
 	    {
 	      gi.setColour(par.mappingColour);
-	      glLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()*2);
+	      ovLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()*2);
 	      glBegin(GL_LINES);
 	      for (PriorityQueue::const_iterator ff=frnt.begin(); ff!=frnt.end(); ff++)
 		{
@@ -164,7 +164,7 @@ plotAdvancingFront(GenericGraphicsInterface &gi, const AdvancingFront & front_,
 		  
 		}
 	      glEnd();
-	      glLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+	      ovLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
 	    }	
 
 	  if ( plotMeshFaces )
@@ -211,7 +211,7 @@ plotAdvancingFront(GenericGraphicsInterface &gi, const AdvancingFront & front_,
 	    }
 //<<<<<<< plotAdvancingFront.C
 //  	  glEnd();
-//  	  glLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+//  	  ovLineWidth( par.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
 //  =======
 //  >>>>>>> 1.18
 	}
@@ -355,7 +355,7 @@ plotAdvancingFront(GenericGraphicsInterface &gi, const AdvancingFront & front_,
   // plot the vertices on the front
   //int i;
   glColor3(0.,0.,0.);
-  glPointSize(5.*gi.getLineWidthScaleFactor());   
+  ovPointSize(5.*gi.getLineWidthScaleFactor());   
   glBegin(GL_POINTS);  
   for ( int xi=0; xi<front.getNumberOfVertices(); xi++ )
     {

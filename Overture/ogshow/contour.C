@@ -3145,7 +3145,7 @@ contour1d(GenericGraphicsInterface &gi, const realGridCollectionFunction & uGCF,
             cMask=cMask && !( (mask(I1  ,I2  ,I3) & isHiddenByRefinement) ||
                               (mask(I1+1,I2  ,I3) & isHiddenByRefinement) );
 
-          glLineWidth(psp.size(GraphicsParameters::minorContourWidth)*psp.size(GraphicsParameters::lineWidth)*
+          ovLineWidth(psp.size(GraphicsParameters::minorContourWidth)*psp.size(GraphicsParameters::lineWidth)*
                       gi.getLineWidthScaleFactor());
           glBegin(GL_LINES); 
           for( i1=I1.getBase(); i1<=I1.getBound(); i1++ )
@@ -3182,7 +3182,7 @@ contour1d(GenericGraphicsInterface &gi, const realGridCollectionFunction & uGCF,
               cMask=cMask && !( (mask(I1  ,I2  ,I3) & isHiddenByRefinement) );
 
             gi.setColour(GenericGraphicsInterface::textColour);
-            glPointSize((1.+psp.size(GraphicsParameters::curveLineWidth))*psp.size(GraphicsParameters::lineWidth)*
+            ovPointSize((1.+psp.size(GraphicsParameters::curveLineWidth))*psp.size(GraphicsParameters::lineWidth)*
                         gi.getLineWidthScaleFactor());   
             glBegin(GL_POINTS);  
             for( i1=I1.getBase(); i1<=I1.getBound(); i1++ )
@@ -3198,7 +3198,7 @@ contour1d(GenericGraphicsInterface &gi, const realGridCollectionFunction & uGCF,
         }
       } // end for grid
       
-      glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // reset
+      ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor()); // reset
       glEndList();
 
       gi.setAxesDimension(2); // plot axes as if for a 2D grid.

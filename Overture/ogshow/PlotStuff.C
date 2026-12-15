@@ -314,7 +314,7 @@ plot(GenericGraphicsInterface &gi,
 	glPolygonMode(GL_FRONT_AND_BACK,GL_LINE);  // Is this needed?
 
 	gi.setColour("blue");
-//	glLineWidth(contourLineWidth);
+//	ovLineWidth(contourLineWidth);
 
 	for( int j=N.getBase(); j<=N.getBound(); j++)
 	{

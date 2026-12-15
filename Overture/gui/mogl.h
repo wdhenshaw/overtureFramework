@@ -189,6 +189,17 @@ int
 moglGetNWindows();
 int
 moglGetCurrentWindow();
+
+// Use these instead of glLineWidth/glPointSize when building display lists: the widths can then
+// be scaled later (e.g. for high resolution off-screen rendering) without re-plotting. See osRender.C
+void
+ovLineWidth(float width);
+void
+ovPointSize(float size);
+void
+ovSetLineWidthRenderScale(float scale);
+float
+ovGetLineWidthRenderScale();
 int 
 moglSetTitle(int win_number, const aString &windowTitle);
 void

@@ -24,8 +24,11 @@ offScreenRender(const char * fileName,
 // ===============================================================================================
 {
   int returnValue=0;
-  
-  returnValue=offScreenRenderMesa(fileName,parameters);  // first try Mesa. why?
+
+  // First try a framebuffer object in the current context (works with modern OpenGL drivers)
+  returnValue=offScreenRenderFBO(fileName,parameters);
+  if( returnValue==1 )
+    returnValue=offScreenRenderMesa(fileName,parameters);  // old Mesa (OSMesa) rendering
 #ifdef OV_USE_X11
   if( returnValue==1 )
   {
@@ -35,9 +38,366 @@ offScreenRender(const char * fileName,
   if( returnValue==1 )
   {
     printf("ERROR:uanble to perform off-screen rendering for the hardCopy command\n"
-           "      neither OSMesa or X-pixmap rendering seems to be available\n"
+           "      neither FBO, OSMesa or X-pixmap rendering seems to be available\n"
            "      Try choosing the `frame buffer' rendering option\n");
   }
+
+  return returnValue;
+}
+
+
+// ================================================================================================
+//   Off-screen rendering using an OpenGL framebuffer object (FBO)
+//
+// The plot is rendered into an FBO that is created in the *current* (on-screen) context so that
+// all the display lists of the window are available. This requires OpenGL 3.0 or the extension
+// GL_ARB_framebuffer_object or GL_EXT_framebuffer_object (available with the legacy OpenGL 2.1
+// context on macOS/XQuartz, Mesa and NVIDIA/AMD drivers).
+// ================================================================================================
+
+#ifdef OV_USE_X11
+#include <GL/glx.h>
+#endif
+
+#include <map>
+
+// ================================================================================================
+//   Line widths and point sizes that can be scaled at render time
+//
+// glLineWidth/glPointSize values are fixed when a display list is compiled, so changing the
+// "line width scale factor" only affects things plotted afterwards. To be able to scale the
+// widths when an existing plot is rendered at high resolution, ovLineWidth/ovPointSize record,
+// when compiling a display list:
+//      glLineWidth(width);       // the usual value (used if the width list below is empty)
+//      glCallList(widthList);    // a small list that holds glLineWidth(width*scale)
+// A nested glCallList is resolved when the outer list is executed, so redefining the width lists
+// (ovSetLineWidthRenderScale) changes the widths of all existing plots.
+//
+// The width lists use display list numbers far above those used by GL_GraphicsInterface (which
+// numbers its lists starting from 1). Each graphics window has its own OpenGL context and
+// therefore its own set of width lists.
+// ================================================================================================
+namespace
+{
+const GLuint widthListBase=2000000000u;
+
+typedef std::map<GLfloat,GLuint> WidthListMap;
+
+struct WindowWidthLists
+{
+  WindowWidthLists() : nextList(widthListBase), scale(1.f) {}
+  WidthListMap lineLists, pointLists;
+  GLuint nextList;
+  GLfloat scale;
+};
+
+std::map<int,WindowWidthLists> windowWidthLists;
+
+void
+setWidth( const bool isLine, const GLfloat width )
+{
+  WindowWidthLists & wl = windowWidthLists[moglGetCurrentWindow()];
+
+  GLint listIndex=0;
+  glGetIntegerv(GL_LIST_INDEX,&listIndex);  // non-zero if we are compiling a display list
+  if( listIndex==0 )
+  {
+    // not compiling a display list: set the (scaled) width now
+    if( isLine ) glLineWidth(width*wl.scale); else glPointSize(width*wl.scale);
+    return;
+  }
+
+  // compiling a display list
+  if( isLine ) glLineWidth(width); else glPointSize(width);
+
+  WidthListMap & lists = isLine ? wl.lineLists : wl.pointLists;
+  WidthListMap::iterator it=lists.find(width);
+  GLuint widthList;
+  if( it==lists.end() )
+  {
+    // New width: reserve a list number. The list is defined in ovSetLineWidthRenderScale (we cannot
+    // call glNewList while compiling another list); until then it is empty and the width above is used.
+    widthList=wl.nextList++;
+    lists[width]=widthList;
+  }
+  else
+    widthList=it->second;
+
+  glCallList(widthList);
+}
+
+void
+defineWidthLists( const WidthListMap & lists, const bool isLine, const GLfloat scale )
+{
+  for( WidthListMap::const_iterator it=lists.begin(); it!=lists.end(); ++it )
+  {
+    glNewList(it->second,GL_COMPILE);
+    // call the functions directly, (glLineWidth) avoids the glPassThrough macros in GL_GraphicsInterface.h
+    if( isLine ) (glLineWidth)(it->first*scale); else (glPointSize)(it->first*scale);
+    glEndList();
+  }
+}
+}  // end anonymous namespace
+
+void
+ovLineWidth(float width)
+{
+  setWidth(true,width);
+}
+
+void
+ovPointSize(float size)
+{
+  setWidth(false,size);
+}
+
+void
+ovSetLineWidthRenderScale(float scale)
+// =========================================================================================
+// /Description:
+//    Scale all line widths and point sizes (set with ovLineWidth/ovPointSize) in the display
+//    lists of the current graphics window by `scale'. Use scale=1 to restore the normal widths.
+//    This must not be called while a display list is being compiled.
+// =========================================================================================
+{
+  WindowWidthLists & wl = windowWidthLists[moglGetCurrentWindow()];
+  wl.scale=scale;
+  defineWidthLists(wl.lineLists, true, scale);
+  defineWidthLists(wl.pointLists,false,scale);
+}
+
+float
+ovGetLineWidthRenderScale()
+{
+  return windowWidthLists[moglGetCurrentWindow()].scale;
+}
+
+
+namespace
+{
+// Function pointers for the FBO functions (the core and EXT versions have the same signatures)
+struct FBOFunctions
+{
+  bool initialized, available;
+  PFNGLGENFRAMEBUFFERSPROC         genFramebuffers;
+  PFNGLDELETEFRAMEBUFFERSPROC      deleteFramebuffers;
+  PFNGLBINDFRAMEBUFFERPROC         bindFramebuffer;
+  PFNGLCHECKFRAMEBUFFERSTATUSPROC  checkFramebufferStatus;
+  PFNGLGENRENDERBUFFERSPROC        genRenderbuffers;
+  PFNGLDELETERENDERBUFFERSPROC     deleteRenderbuffers;
+  PFNGLBINDRENDERBUFFERPROC        bindRenderbuffer;
+  PFNGLRENDERBUFFERSTORAGEPROC     renderbufferStorage;
+  PFNGLFRAMEBUFFERRENDERBUFFERPROC framebufferRenderbuffer;
+};
+
+FBOFunctions fbo = { false, false };
+
+void *
+getGLProcAddress( const char *name )
+{
+#ifdef OV_USE_X11
+  return (void*)glXGetProcAddressARB( (const GLubyte*)name );
+#else
+  return NULL;
+#endif
+}
+
+bool
+hasExtension( const char *extensions, const char *name )
+// check for the exact name in the space separated list of extensions
+{
+  if( extensions==NULL ) return false;
+  const size_t len=strlen(name);
+  for( const char *p=strstr(extensions,name); p!=NULL; p=strstr(p+len,name) )
+  {
+    if( (p==extensions || p[-1]==' ') && (p[len]==' ' || p[len]=='\0') )
+      return true;
+  }
+  return false;
+}
+
+// Look up the FBO functions. This must be called with a current GL context.
+bool
+initFBOFunctions()
+{
+  if( fbo.initialized )
+    return fbo.available;
+  fbo.initialized=true;
+  fbo.available=false;
+
+  const char *version   =(const char*)glGetString(GL_VERSION);
+  const char *extensions=(const char*)glGetString(GL_EXTENSIONS);
+  if( version==NULL )
+    return false;  // no current context
+
+  int major=0;
+  sscanf(version,"%d",&major);
+
+  // Use the core names for GL>=3.0 or ARB_framebuffer_object, otherwise the EXT names
+  const char *suffix=NULL;
+  if( major>=3 || hasExtension(extensions,"GL_ARB_framebuffer_object") )
+    suffix="";
+  else if( hasExtension(extensions,"GL_EXT_framebuffer_object") )
+    suffix="EXT";
+  else
+  {
+    printf("offScreenRenderFBO: framebuffer objects are not supported (GL_VERSION=%s)\n",version);
+    return false;
+  }
+
+  char name[80];
+  #define OV_GET_FBO_FUNCTION(member,type,base) \
+    snprintf(name,sizeof(name),"%s%s",base,suffix); \
+    fbo.member=(type)getGLProcAddress(name);        \
+    if( fbo.member==NULL ) { printf("offScreenRenderFBO: unable to find %s\n",name); return false; }
+
+  OV_GET_FBO_FUNCTION(genFramebuffers,        PFNGLGENFRAMEBUFFERSPROC,        "glGenFramebuffers");
+  OV_GET_FBO_FUNCTION(deleteFramebuffers,     PFNGLDELETEFRAMEBUFFERSPROC,     "glDeleteFramebuffers");
+  OV_GET_FBO_FUNCTION(bindFramebuffer,        PFNGLBINDFRAMEBUFFERPROC,        "glBindFramebuffer");
+  OV_GET_FBO_FUNCTION(checkFramebufferStatus, PFNGLCHECKFRAMEBUFFERSTATUSPROC, "glCheckFramebufferStatus");
+  OV_GET_FBO_FUNCTION(genRenderbuffers,       PFNGLGENRENDERBUFFERSPROC,       "glGenRenderbuffers");
+  OV_GET_FBO_FUNCTION(deleteRenderbuffers,    PFNGLDELETERENDERBUFFERSPROC,    "glDeleteRenderbuffers");
+  OV_GET_FBO_FUNCTION(bindRenderbuffer,       PFNGLBINDRENDERBUFFERPROC,       "glBindRenderbuffer");
+  OV_GET_FBO_FUNCTION(renderbufferStorage,    PFNGLRENDERBUFFERSTORAGEPROC,    "glRenderbufferStorage");
+  OV_GET_FBO_FUNCTION(framebufferRenderbuffer,PFNGLFRAMEBUFFERRENDERBUFFERPROC,"glFramebufferRenderbuffer");
+  #undef OV_GET_FBO_FUNCTION
+
+  fbo.available=true;
+  return true;
+}
+}  // end anonymous namespace
+
+
+int GL_GraphicsInterface::
+offScreenRenderFBO(const char * fileName,
+                   GraphicsParameters & parameters /* =Overture::defaultGraphicsParameters() */ )
+// ===============================================================================================
+// /Description:
+//    Render off screen into a framebuffer object in the current context and save the
+//    result in a file.
+// /Return value: 0=success, 1=FBO rendering is not available (the caller should try another method).
+//    Set the environment variable OVERTURE_NO_FBO to turn off this method.
+// ===============================================================================================
+{
+  if( getenv("OVERTURE_NO_FBO")!=NULL )
+    return 1;
+
+  if( !initFBOFunctions() )
+    return 1;
+
+  const real time=getCPU();
+
+  GLint params[4];
+  glGetIntegerv(GL_VIEWPORT,params);
+  const GLint oldViewport[4]={params[0],params[1],params[2],params[3]};
+
+  GLint maxViewport[2], maxRenderbufferSize=0;
+  glGetIntegerv(GL_MAX_VIEWPORT_DIMS,maxViewport);
+  glGetIntegerv(GL_MAX_RENDERBUFFER_SIZE,&maxRenderbufferSize);
+
+  int resolution= parameters.isDefault() || parameters.rasterResolution<=0 ?
+    rasterResolution[currentWindow] : parameters.rasterResolution;
+
+  int horizontalResolution= parameters.isDefault() || parameters.rasterResolution<=0 ?
+    horizontalRasterResolution[currentWindow] : parameters.rasterResolution;
+
+  const int width  = min(horizontalResolution, min(maxViewport[0],maxRenderbufferSize));
+  const int height = min(resolution,           min(maxViewport[1],maxRenderbufferSize));
+  if( width<horizontalResolution || height<resolution )
+    printf("offScreenRenderFBO:WARNING: requested raster size %i x %i reduced to the maximum %i x %i\n",
+           horizontalResolution,resolution,width,height);
+  if( width<=0 || height<=0 )
+    return 1;
+
+  // save state that is changed below
+  GLint oldFramebuffer=0, oldRenderbuffer=0, oldDrawBuffer=GL_BACK, oldReadBuffer=GL_BACK;
+  glGetIntegerv(GL_FRAMEBUFFER_BINDING,&oldFramebuffer);
+  glGetIntegerv(GL_RENDERBUFFER_BINDING,&oldRenderbuffer);
+  glGetIntegerv(GL_DRAW_BUFFER,&oldDrawBuffer);
+  glGetIntegerv(GL_READ_BUFFER,&oldReadBuffer);
+
+  while( glGetError()!=GL_NO_ERROR ) {}  // clear any old errors
+
+  // --- create the FBO with a colour and a depth+stencil buffer ---
+  GLuint frameBuffer=0, renderBuffers[2]={0,0};
+  fbo.genFramebuffers(1,&frameBuffer);
+  fbo.bindFramebuffer(GL_FRAMEBUFFER,frameBuffer);
+  fbo.genRenderbuffers(2,renderBuffers);
+
+  fbo.bindRenderbuffer(GL_RENDERBUFFER,renderBuffers[0]);
+  fbo.renderbufferStorage(GL_RENDERBUFFER,GL_RGBA8,width,height);
+  fbo.framebufferRenderbuffer(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_RENDERBUFFER,renderBuffers[0]);
+
+  fbo.bindRenderbuffer(GL_RENDERBUFFER,renderBuffers[1]);
+  fbo.renderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,width,height);
+  fbo.framebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,renderBuffers[1]);
+
+  const GLenum status=fbo.checkFramebufferStatus(GL_FRAMEBUFFER);
+  int returnValue=0;
+  if( status!=GL_FRAMEBUFFER_COMPLETE )
+  {
+    printf("offScreenRenderFBO: framebuffer is not complete (status=0x%x, size=%i x %i)\n",
+           (unsigned int)status,width,height);
+    returnValue=1;
+  }
+  else
+  {
+    glDrawBuffer(GL_COLOR_ATTACHMENT0);
+    glReadBuffer(GL_COLOR_ATTACHMENT0);
+
+    // Scale line widths and point sizes so the image looks like the screen. For backward
+    // compatibility this is only done if the user has not changed the "line width scale factor".
+    real widthScale=1.;
+    if( lineWidthScaleFactor[currentWindow]==1. && oldViewport[2]>0 && oldViewport[3]>0 )
+    {
+      widthScale=min( width/real(oldViewport[2]), height/real(oldViewport[3]) );
+      if( widthScale>1. )
+      {
+        GLfloat lineRange[2]={1.,1.};
+        glGetFloatv(GL_ALIASED_LINE_WIDTH_RANGE,lineRange);
+        printf(" offScreenRenderFBO: scaling line widths and point sizes by %4.2f (max line width=%g)\n"
+               "   (set the `line width scale factor' to turn off this automatic scaling)\n",
+               widthScale,lineRange[1]);
+        ovSetLineWidthRenderScale(widthScale);
+      }
+      else
+        widthScale=1.;
+    }
+
+    glViewport(0,0,width,height);
+    init(currentWindow);     // updates leftSide, rightSide, top and bottom and the projection matrix
+    display(currentWindow);  // renders all display lists of this window
+    glFinish();
+
+    if( widthScale!=1. )
+      ovSetLineWidthRenderScale(1.);  // restore the normal widths
+
+    unsigned char *buffer = new unsigned char [width*height*4];
+    glPixelStorei(GL_PACK_ALIGNMENT,1);
+    glReadPixels(0,0,width,height,GL_RGBA,GL_UNSIGNED_BYTE,buffer);
+
+    const GLenum err=glGetError();
+    if( err!=GL_NO_ERROR )
+      printf("offScreenRenderFBO:WARNING: OpenGL error 0x%x during off-screen rendering\n",(unsigned int)err);
+
+    int rgbType=1;  // buffer holds (r,g,b,a) unsigned bytes
+    saveRasterInAFile(fileName,buffer,width,height,rgbType,parameters);
+    delete [] buffer;
+  }
+
+  // --- restore the on-screen frame buffer and the viewing transformations ---
+  fbo.bindFramebuffer(GL_FRAMEBUFFER,oldFramebuffer);
+  fbo.bindRenderbuffer(GL_RENDERBUFFER,oldRenderbuffer);
+  fbo.deleteRenderbuffers(2,renderBuffers);
+  fbo.deleteFramebuffers(1,&frameBuffer);
+  glDrawBuffer(oldDrawBuffer);
+  glReadBuffer(oldReadBuffer);
+  glViewport(oldViewport[0],oldViewport[1],oldViewport[2],oldViewport[3]);
+  init(currentWindow);
+
+  if( returnValue==0 )
+    printf(" offScreenRenderFBO: image was rendered, raster size=%i by %i, cpu=%5.1f (s)\n",
+           width,height,getCPU()-time);
 
   return returnValue;
 }

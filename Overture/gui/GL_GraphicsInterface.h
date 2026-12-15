@@ -920,6 +920,11 @@ int
 offScreenRender(const char * fileName, 
 		GraphicsParameters & parameters=Overture::defaultGraphicsParameters() );
 
+// This version renders into an OpenGL framebuffer object (FBO) in the current context
+int
+offScreenRenderFBO(const char * fileName,
+		GraphicsParameters & parameters=Overture::defaultGraphicsParameters() );
+
 // This version uses X pixmaps
 int
 offScreenRenderX(const char * fileName, 

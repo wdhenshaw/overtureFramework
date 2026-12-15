@@ -1650,7 +1650,7 @@ plot3dContours(GenericGraphicsInterface &gi,
   {
     if( plotOnThisProcessor ) 
     {
-      glLineWidth(psp.size(GraphicsParameters::majorContourWidth)*
+      ovLineWidth(psp.size(GraphicsParameters::majorContourWidth)*
 		  psp.size(GraphicsParameters::lineWidth)*
 		  gi.getLineWidthScaleFactor());  
       gi.setColour("black");
@@ -1732,7 +1732,7 @@ plot3dContours(GenericGraphicsInterface &gi,
   if( plotOnThisProcessor ) 
   {
     glDisable(GL_POLYGON_OFFSET_FILL);
-    glLineWidth(psp.size(GraphicsParameters::lineWidth)*
+    ovLineWidth(psp.size(GraphicsParameters::lineWidth)*
 		gi.getLineWidthScaleFactor());  // reset
     glEndList();
   }
@@ -1822,7 +1822,7 @@ plot3dContours(GenericGraphicsInterface &gi,
   if( plotOnThisProcessor )
   {
     //   glDisable(GL_POLYGON_OFFSET_FILL);
-    glLineWidth(psp.size(GraphicsParameters::lineWidth)*
+    ovLineWidth(psp.size(GraphicsParameters::lineWidth)*
 		gi.getLineWidthScaleFactor());  // reset
 
     glEndList(); // the lit list ends here

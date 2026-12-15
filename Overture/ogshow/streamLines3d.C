@@ -925,12 +925,12 @@ streamLines3d(GenericGraphicsInterface &gi, GridCollection & gc,
 
 	  // plot points at initial positions of the seeds
 	  glColor3(0.,0.,0.);
-	  glPointSize(tracerPointSize*gi.getLineWidthScaleFactor());   
+	  ovPointSize(tracerPointSize*gi.getLineWidthScaleFactor());   
 	  glBegin(GL_POINTS);  
 	  for( i=0; i<numberOfSeeds; i++ )
 	    glVertex3(XSCALE(seed(i,0)),YSCALE(seed(i,1)),ZSCALE(seed(i,2)));
 	  glEnd();
-	  glPointSize(1.);
+	  ovPointSize(1.);
 
 	  InterpolatePoints interp;
 
@@ -981,7 +981,7 @@ streamLines3d(GenericGraphicsInterface &gi, GridCollection & gc,
 	  x[0].redim(numberOfSeeds,3);  x[0]=seed(R,R3);
 	  x[1].redim(numberOfSeeds,3);
 
-	  glLineWidth(2.*psp.size(GraphicsParameters::streamLineWidth)*
+	  ovLineWidth(2.*psp.size(GraphicsParameters::streamLineWidth)*
 		      psp.size(GraphicsParameters::lineWidth)*
 		      gi.getLineWidthScaleFactor());
 	  glBegin(GL_LINES); 
@@ -1096,12 +1096,12 @@ streamLines3d(GenericGraphicsInterface &gi, GridCollection & gc,
 		{
 		  // plot points at equal time intervals
 		  glColor3(0.,0.,0.);
-		  glPointSize(2.);   
+		  ovPointSize(2.);   
 		  glBegin(GL_POINTS);  
 		  for( int i=0; i<numberOfSeeds; i++ )
 		    glVertex3(x[m1](i,0),x[m1](i,1),x[m1](i,2));
 		  glEnd();
-		  glPointSize(1.);
+		  ovPointSize(1.);
 		
 		}
 	      }
