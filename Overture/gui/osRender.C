@@ -61,6 +61,39 @@ offScreenRender(const char * fileName,
 
 #include <map>
 
+// Constants for framebuffer objects, in case the GL headers are too old to define them (e.g. Mesa 7.x).
+// The values are fixed by the OpenGL specification and are the same for the core and EXT versions.
+#ifndef GL_FRAMEBUFFER
+#define GL_FRAMEBUFFER                0x8D40
+#endif
+#ifndef GL_RENDERBUFFER
+#define GL_RENDERBUFFER               0x8D41
+#endif
+#ifndef GL_COLOR_ATTACHMENT0
+#define GL_COLOR_ATTACHMENT0          0x8CE0
+#endif
+#ifndef GL_DEPTH_ATTACHMENT
+#define GL_DEPTH_ATTACHMENT           0x8D00
+#endif
+#ifndef GL_FRAMEBUFFER_COMPLETE
+#define GL_FRAMEBUFFER_COMPLETE       0x8CD5
+#endif
+#ifndef GL_FRAMEBUFFER_BINDING
+#define GL_FRAMEBUFFER_BINDING        0x8CA6
+#endif
+#ifndef GL_RENDERBUFFER_BINDING
+#define GL_RENDERBUFFER_BINDING       0x8CA7
+#endif
+#ifndef GL_MAX_RENDERBUFFER_SIZE
+#define GL_MAX_RENDERBUFFER_SIZE      0x84E8
+#endif
+#ifndef GL_DEPTH_COMPONENT24
+#define GL_DEPTH_COMPONENT24          0x81A6
+#endif
+#ifndef GL_ALIASED_LINE_WIDTH_RANGE
+#define GL_ALIASED_LINE_WIDTH_RANGE   0x846E
+#endif
+
 // ================================================================================================
 //   Line widths and point sizes that can be scaled at render time
 //
@@ -176,18 +209,33 @@ ovGetLineWidthRenderScale()
 namespace
 {
 // Function pointers for the FBO functions (the core and EXT versions have the same signatures)
+// Our own types for the FBO function pointers, so that this file compiles with old GL headers
+// (e.g. Mesa 7.x) whose glext.h predates OpenGL 3.0. The core and EXT versions have the same signatures.
+#ifndef APIENTRY
+#define APIENTRY
+#endif
+typedef void   (APIENTRY *ovGenFramebuffersProc)(GLsizei n, GLuint *framebuffers);
+typedef void   (APIENTRY *ovDeleteFramebuffersProc)(GLsizei n, const GLuint *framebuffers);
+typedef void   (APIENTRY *ovBindFramebufferProc)(GLenum target, GLuint framebuffer);
+typedef GLenum (APIENTRY *ovCheckFramebufferStatusProc)(GLenum target);
+typedef void   (APIENTRY *ovGenRenderbuffersProc)(GLsizei n, GLuint *renderbuffers);
+typedef void   (APIENTRY *ovDeleteRenderbuffersProc)(GLsizei n, const GLuint *renderbuffers);
+typedef void   (APIENTRY *ovBindRenderbufferProc)(GLenum target, GLuint renderbuffer);
+typedef void   (APIENTRY *ovRenderbufferStorageProc)(GLenum target, GLenum internalformat, GLsizei width, GLsizei height);
+typedef void   (APIENTRY *ovFramebufferRenderbufferProc)(GLenum target, GLenum attachment, GLenum renderbuffertarget, GLuint renderbuffer);
+
 struct FBOFunctions
 {
   bool initialized, available;
-  PFNGLGENFRAMEBUFFERSPROC         genFramebuffers;
-  PFNGLDELETEFRAMEBUFFERSPROC      deleteFramebuffers;
-  PFNGLBINDFRAMEBUFFERPROC         bindFramebuffer;
-  PFNGLCHECKFRAMEBUFFERSTATUSPROC  checkFramebufferStatus;
-  PFNGLGENRENDERBUFFERSPROC        genRenderbuffers;
-  PFNGLDELETERENDERBUFFERSPROC     deleteRenderbuffers;
-  PFNGLBINDRENDERBUFFERPROC        bindRenderbuffer;
-  PFNGLRENDERBUFFERSTORAGEPROC     renderbufferStorage;
-  PFNGLFRAMEBUFFERRENDERBUFFERPROC framebufferRenderbuffer;
+  ovGenFramebuffersProc         genFramebuffers;
+  ovDeleteFramebuffersProc      deleteFramebuffers;
+  ovBindFramebufferProc         bindFramebuffer;
+  ovCheckFramebufferStatusProc  checkFramebufferStatus;
+  ovGenRenderbuffersProc        genRenderbuffers;
+  ovDeleteRenderbuffersProc     deleteRenderbuffers;
+  ovBindRenderbufferProc        bindRenderbuffer;
+  ovRenderbufferStorageProc     renderbufferStorage;
+  ovFramebufferRenderbufferProc framebufferRenderbuffer;
 };
 
 FBOFunctions fbo = { false, false };
@@ -251,15 +299,15 @@ initFBOFunctions()
     fbo.member=(type)getGLProcAddress(name);        \
     if( fbo.member==NULL ) { printf("offScreenRenderFBO: unable to find %s\n",name); return false; }
 
-  OV_GET_FBO_FUNCTION(genFramebuffers,        PFNGLGENFRAMEBUFFERSPROC,        "glGenFramebuffers");
-  OV_GET_FBO_FUNCTION(deleteFramebuffers,     PFNGLDELETEFRAMEBUFFERSPROC,     "glDeleteFramebuffers");
-  OV_GET_FBO_FUNCTION(bindFramebuffer,        PFNGLBINDFRAMEBUFFERPROC,        "glBindFramebuffer");
-  OV_GET_FBO_FUNCTION(checkFramebufferStatus, PFNGLCHECKFRAMEBUFFERSTATUSPROC, "glCheckFramebufferStatus");
-  OV_GET_FBO_FUNCTION(genRenderbuffers,       PFNGLGENRENDERBUFFERSPROC,       "glGenRenderbuffers");
-  OV_GET_FBO_FUNCTION(deleteRenderbuffers,    PFNGLDELETERENDERBUFFERSPROC,    "glDeleteRenderbuffers");
-  OV_GET_FBO_FUNCTION(bindRenderbuffer,       PFNGLBINDRENDERBUFFERPROC,       "glBindRenderbuffer");
-  OV_GET_FBO_FUNCTION(renderbufferStorage,    PFNGLRENDERBUFFERSTORAGEPROC,    "glRenderbufferStorage");
-  OV_GET_FBO_FUNCTION(framebufferRenderbuffer,PFNGLFRAMEBUFFERRENDERBUFFERPROC,"glFramebufferRenderbuffer");
+  OV_GET_FBO_FUNCTION(genFramebuffers,        ovGenFramebuffersProc,        "glGenFramebuffers");
+  OV_GET_FBO_FUNCTION(deleteFramebuffers,     ovDeleteFramebuffersProc,     "glDeleteFramebuffers");
+  OV_GET_FBO_FUNCTION(bindFramebuffer,        ovBindFramebufferProc,        "glBindFramebuffer");
+  OV_GET_FBO_FUNCTION(checkFramebufferStatus, ovCheckFramebufferStatusProc, "glCheckFramebufferStatus");
+  OV_GET_FBO_FUNCTION(genRenderbuffers,       ovGenRenderbuffersProc,       "glGenRenderbuffers");
+  OV_GET_FBO_FUNCTION(deleteRenderbuffers,    ovDeleteRenderbuffersProc,    "glDeleteRenderbuffers");
+  OV_GET_FBO_FUNCTION(bindRenderbuffer,       ovBindRenderbufferProc,       "glBindRenderbuffer");
+  OV_GET_FBO_FUNCTION(renderbufferStorage,    ovRenderbufferStorageProc,    "glRenderbufferStorage");
+  OV_GET_FBO_FUNCTION(framebufferRenderbuffer,ovFramebufferRenderbufferProc,"glFramebufferRenderbuffer");
   #undef OV_GET_FBO_FUNCTION
 
   fbo.available=true;
