@@ -1,4 +1,106 @@
+*************************************
+****** Tues Dec 15, 2026
 
+
+
+❯ My goal is to get off screen rendering to work for Overture with newer versions of OpenGL. Currently Overture's off screen rendering requires an older verion of Mesa and this does not work on a mac. The main overture graphics routines are in overtureFramework/Overture/gui and overtureFramework/Overture/ogshow. The Makefile in these folders are broken for the mac and so these will need to be fixed at some point. Overture has been built in ~/Overture.g. Can you have a look through the files to see if you can understand where the off screen rendering is done and what is a good test routine. You can then suggest how to do off screen rendering with new versions of OpenGL.
+
+∷ Login expired · Please run /login
+
+❯ /login
+Login successful
+
+I'll start by finding where the off-screen rendering lives.
+
+  Listed 1 directory, ran 6 shell commands
+17 skills available
+
+Still looking: I've found the off-screen code (gui/osRender.C). Now I'm checking how the GL context gets created and which test drivers are already built.
+
+  Listed 1 directory, ran 4 shell commands
+
+How off-screen rendering works now
+
+Everything goes through hardCopy() (GL_GraphicsInterface.C:2133). This happens when you give the command hardcopy save:0.
+
+- Frame-buffer mode (hardcopy rendering:0 frameBuffer): it redraws the window and reads the front buffer with glReadPixels. The image can only be as big as the on-screen window.
+- Off-screen mode (the default, set in GenericGraphicsInterface.C:90): it calls offScreenRender() in gui/osRender.C, which tries two methods in turn:
+  a. offScreenRenderMesa (osRender.C:213): the reason you need an old Mesa. Overture keeps everything it draws in display lists, and those lists belong to the window's GL context. To reuse them, this code copies Mesa's private internal context structure into an OSMesa context. It does this by copying a struct from osmesa.c and including src/mesa/main/context.h. That only worked with Mesa 4–6. Your ~/Overture.g build has #define OV_USE_MESA 2, so on the Mac this function is just a stub that returns 1 ("not available").
+  b. offScreenRenderX (osRender.C:52): renders into an X Pixmap through glXCreateGLXPixmap. Old GLX 1.2 pixmaps generally don't work with direct rendering, and the code prints a warning saying so. With XQuartz plus Homebrew Mesa (applegl direct rendering) this is fragile, and it may fail or produce black images.
+
+Two other points:
+- Homebrew's Mesa 24.2.2 still ships libOSMesa.8, but its internals can't be reached, so method 1 can't be revived. OSMesa was also removed from Mesa altogether in 25.1, so it's a dead end on Linux too.
+- ogshow/imageDump.C is an old standalone GLX-pixmap example. It isn't part of the library.
+
+Recommendation: render into a framebuffer object (FBO) in the existing context
+
+Since the problem is sharing display lists between contexts, the fix is to stay in the same context and render into a framebuffer object instead of the window. The display lists then just work, and no second context, Pixmap or OSMesa is needed. Framebuffer objects are core in OpenGL 3.0. They're also available as GL_EXT/ARB_framebuffer_object in the legacy OpenGL 2.1 context you get on macOS through XQuartz, in NVIDIA/AMD drivers, and in Mesa llvmpipe.
+
+I checked that display() and init() never call glDrawBuffer or swap buffers, so they can draw into a bound FBO unchanged. A new offScreenRenderFBO() would look roughly like this:
+
+GLint vp[4]; glGetIntegerv(GL_VIEWPORT, vp);          // save the window size
+GLint maxRB;  glGetIntegerv(GL_MAX_RENDERBUFFER_SIZE, &maxRB);
+int w = min(horizontalResolution, maxRB), h = min(resolution, maxRB);
+
+GLuint fbo, rbColor, rbDepth;
+glGenFramebuffers(1,&fbo); glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+glGenRenderbuffers(1,&rbColor); glBindRenderbuffer(GL_RENDERBUFFER, rbColor);
+glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, w, h);
+glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, rbColor);
+glGenRenderbuffers(1,&rbDepth); glBindRenderbuffer(GL_RENDERBUFFER, rbDepth);
+glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, w, h);
+glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, rbDepth);
+if( glCheckFramebufferStatus(GL_FRAMEBUFFER)!=GL_FRAMEBUFFER_COMPLETE ) { /* clean up, return 1 */ }
+
+glViewport(0,0,w,h);
+init(currentWindow);  display(currentWindow);  glFinish();
+
+unsigned char *buf = new unsigned char[4*w*h];
+glPixelStorei(GL_PACK_ALIGNMENT,1);
+glReadBuffer(GL_COLOR_ATTACHMENT0);
+glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,buf);
+saveRasterInAFile(fileName,buf,w,h,/*rgbType=*/1,parameters);   // same format the Mesa path used
+
+glBindFramebuffer(GL_FRAMEBUFFER,0);                  // back to the window
+glDeleteRenderbuffers(1,&rbColor); glDeleteRenderbuffers(1,&rbDepth); glDeleteFramebuffers(1,&fbo);
+glViewport(vp[0],vp[1],vp[2],vp[3]); init(currentWindow);
+delete [] buf;
+
+Practical notes:
+- Ordering: in offScreenRender(), try the FBO first, then fall back to the X-pixmap path. Keep the Mesa path only under #if OV_USE_MESA==1, or remove it.
+- Function pointers: the headers in /opt/homebrew/include/GL need #define GL_GLEXT_PROTOTYPES, or you can load the functions with glXGetProcAddress. Use the ...EXT names if the context reports a version below 3.0. Check that glGenFramebuffers is non-null before using it.
+- Size limits: GL_MAX_RENDERBUFFER_SIZE is usually 8k–16k. That covers the current "hardcopy resolution" settings. Tiled rendering would only be needed for anything larger.
+- Optional anti-aliasing: render into a multisampled renderbuffer (glRenderbufferStorageMultisample), then copy it to a plain FBO with glBlitFramebuffer before glReadPixels. That gives smoother hardcopies than the old OSMesa output.
+- Scaling: line widths are already handled by lineWidthScaleFactor. Anything drawn with glBitmap (for example the anchor bitmap in display()) won't scale with resolution. Stroke text should be fine.
+
+A later step for running with no X server (batch runs on clusters, or a Mac without XQuartz): create a context with EGL (EGL_PLATFORM_SURFACELESS_MESA or a pbuffer; this is Mesa's replacement for OSMesa on Linux) or with CGL on macOS, and reuse exactly the same FBO code. That needs the -nographics path to separate creating the GL context from creating the Motif windows, which is a bigger refactor. The FBO approach doesn't depend on it.
+
+Suggested test
+
+You don't need a new driver. hardcopy commands are handled in getAnswer.C:2182 from any menu, so a command file with ogen or plotStuff (both are already built in ~/Overture.g/bin) is enough. Take a copy of ~/Overture.g/sampleGrids/cic.cmd and add these lines after the grid is generated, before exit:
+
+hardcopy format:0 ppm
+hardcopy rendering:0 offScreen
+hardcopy vertical resolution:0 2048
+hardcopy horizontal resolution:0 2048
+hardcopy file name:0 cicOS.ppm
+hardcopy save:0
+hardcopy rendering:0 frameBuffer
+hardcopy file name:0 cicFB.ppm
+hardcopy save:0
+
+Then run ogen cicTest.cmd. Three things to check:
+- cicOS.ppm is 2048², which is bigger than the window, so the image really is off-screen.
+- It looks the same as cicFB.ppm apart from resolution.
+- The window still redraws correctly afterwards, which confirms the viewport and context were restored.
+
+A 3D grid such as sib.cmd would also exercise the depth buffer and lighting. For a much smaller binary to iterate with, ogshow/small-GI-test.C is a short driver, but it needs the Makefile fixes first.
+
+If you'd like, I can write offScreenRenderFBO() in osRender.C and rebuild just that object into ~/Overture.g to try it, which avoids touching the broken gui/ogshow Makefiles for now.
+
+
+
+***********
 =================================================================================================
 **** Here is a list of the files in Kyle's GUI/src directory
 

@@ -583,7 +583,7 @@ plotStructured(GenericGraphicsInterface &gi, Mapping & map,
 	  if( plotShadedMappingBoundaries )
 	  {
 	    //..................Draw Lines...........................
-	    glLineWidth(par.size(GraphicsParameters::curveLineWidth)*par.size(GraphicsParameters::lineWidth)*
+	    ovLineWidth(par.size(GraphicsParameters::curveLineWidth)*par.size(GraphicsParameters::lineWidth)*
 			gi.getLineWidthScaleFactor() );
 	    glBegin(GL_LINES);
 	
@@ -622,10 +622,10 @@ plotStructured(GenericGraphicsInterface &gi, Mapping & map,
 	    // *** plot points on curves ****
             gi.setColour(par.pointColour);
 
-	    // glPointSize((1.+par.size(curveLineWidth))*par.size(lineWidth)*
+	    // ovPointSize((1.+par.size(curveLineWidth))*par.size(lineWidth)*
 	    // 	lineWidthScaleFactor[currentWindow]);   
 
-            glPointSize(par.pointSize*gi.getLineWidthScaleFactor() );  
+            ovPointSize(par.pointSize*gi.getLineWidthScaleFactor() );  
 
 	    glBegin(GL_POINTS);  
 	    i2=Ig2.getBase();
@@ -649,7 +649,7 @@ plotStructured(GenericGraphicsInterface &gi, Mapping & map,
 	    // *** plot end points on curves ****
             gi.setColour(gi.getColour(GenericGraphicsInterface::textColour));
 
-            glPointSize(int(1.5*par.pointSize*gi.getLineWidthScaleFactor()+.5));  
+            ovPointSize(int(1.5*par.pointSize*gi.getLineWidthScaleFactor()+.5));  
 
 	    glBegin(GL_POINTS);  
 	    i2=Ig2.getBase();

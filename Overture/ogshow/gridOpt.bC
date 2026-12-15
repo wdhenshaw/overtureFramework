@@ -402,9 +402,9 @@ collectInterpolationData( int srcProcessor, int destProcessor, int grid, Composi
       if( plotInterpolationPoints && plotOnThisProcessor )
       {
 	gi.setColour(GenericGraphicsInterface::textColour);
-	glPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor() );   
+	ovPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor() );   
 	glBegin(GL_POINTS);  
-//		    glPointSize(5.*lineWidthScaleFactor[currentWindow]);   
+//		    ovPointSize(5.*lineWidthScaleFactor[currentWindow]);   
 
 //              printf("plotInterpolationPoints: grid=%i num=%i ptSize=%8.2e -> %8.2e \n",
 //  		   grid,cg.numberOfInterpolationPoints(grid),
@@ -459,9 +459,9 @@ collectInterpolationData( int srcProcessor, int destProcessor, int grid, Composi
 
 	// setXColour(colourNames[min(grid,numberOfColourNames-1)]);
 	gi.setColour( GenericGraphicsInterface::textColour); 
-	glPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor() );   
+	ovPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor() );   
 	glBegin(GL_POINTS);  
-//		    glPointSize(6.*lineWidthScaleFactor[currentWindow]);   
+//		    ovPointSize(6.*lineWidthScaleFactor[currentWindow]);   
 
 	for( i=ip.getBase(0); i<=ip.getBound(0); i++ )
 	{
@@ -604,7 +604,7 @@ for( int p=0; p<np; p++ )
   {
     gi.setColour(col);
 	      
-    glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+    ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
     if( psp.plotGridLines % 2  )
     {
       //..................Draw Grid Lines...........................

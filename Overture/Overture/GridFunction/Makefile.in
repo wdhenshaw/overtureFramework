@@ -82,15 +82,15 @@ GridFunction2_date: $(GridFunction2)
 filesOpt = Interpolant.C interpolateExposedPoints.C InterpolatePoints.C ExposedPoints.C \
            ParallelOverlappingGridInterpolator.C AssignInterpNeighbours.C InterpolatePointsOnAGrid.C pogip.C \
            findNearestValidGridPoint.C
-Interpolant.o :                         ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-interpolateExposedPoints.o :            ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-InterpolatePoints.o :                   ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-ExposedPoints.o :                       ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-ParallelOverlappingGridInterpolator.o : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-AssignInterpNeighbours.o :              ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-InterpolatePointsOnAGrid.o :            ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-pogip.o :                               ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-findNearestValidGridPoint.o :           ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+Interpolant.o :                         Interpolant.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+interpolateExposedPoints.o :            interpolateExposedPoints.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+InterpolatePoints.o :                   InterpolatePoints.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+ExposedPoints.o :                       ExposedPoints.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+ParallelOverlappingGridInterpolator.o : ParallelOverlappingGridInterpolator.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+AssignInterpNeighbours.o :              AssignInterpNeighbours.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+InterpolatePointsOnAGrid.o :            InterpolatePointsOnAGrid.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+pogip.o :                               pogip.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+findNearestValidGridPoint.o :           findNearestValidGridPoint.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
 GridFunction_Opt_date: ${filesOpt:.C=.o}
 	  touch $@
 
@@ -160,125 +160,125 @@ fortran_files = coeff.f xFDeriv.f yFDeriv.f zFDeriv.f xxFDeriv.f xyFDeriv.f xzFD
                 rCoeff6.f sCoeff6.f tCoeff6.f rrCoeff6.f rsCoeff6.f rtCoeff6.f ssCoeff6.f stCoeff6.f ttCoeff6.f 
                 
 
-coeff.o :              ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xFDeriv.o :            ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yFDeriv.o :            ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-zFDeriv.o :            ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xxFDeriv.o :           ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xyFDeriv.o :           ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xzFDeriv.o :           ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yyFDeriv.o :           ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yzFDeriv.o :           ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-zzFDeriv.o :           ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-laplacianFDeriv.o :    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-initExplicitInterp.o : ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-interpOpt.o :          ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+coeff.o :              coeff.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xFDeriv.o :            xFDeriv.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yFDeriv.o :            yFDeriv.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+zFDeriv.o :            zFDeriv.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xxFDeriv.o :           xxFDeriv.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xyFDeriv.o :           xyFDeriv.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xzFDeriv.o :           xzFDeriv.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yyFDeriv.o :           yyFDeriv.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yzFDeriv.o :           yzFDeriv.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+zzFDeriv.o :           zzFDeriv.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+laplacianFDeriv.o :    laplacianFDeriv.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+initExplicitInterp.o : initExplicitInterp.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+interpOpt.o :          interpOpt.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
 
 # The 32 bit intel compiler dies on interpOptFull.f with -g
 # The 64 bit intel compiler dies on interpOptFull.f with -O
-interpOptFull.o :               ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+interpOptFull.o :               interpOptFull.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
 #ifort64 interpOptFull.o :      ${@:.o=.f}; $(FC) $(FFLAGSG2) -c ${@:.o=.f}
 
-interpOptTP.o :                 ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-interpOptSP.o :                 ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-normOpt.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-ncarfft.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+interpOptTP.o :                 interpOptTP.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+interpOptSP.o :                 interpOptSP.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+normOpt.o :                     normOpt.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+ncarfft.o :                     ncarfft.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
 
-dsg.o :                         ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-dsg2.o :                        ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-dsg3.o :                        ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-dsgr.o :                        ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-dsgc4.o :                       ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-dsgc6.o :                       ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-laplaceNC.o :                   ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-divScalarGradNC.o :             ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-opcoeff.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-assignBoundaryConditions.o :    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-assignOptNeumann.o :            ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-assignOptGenDiv.o :             ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-assignOptNormalDer.o :          ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-assignOptNormalComponent.o :    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-extrapolateOpt.o :              ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-assignCornersOpt.o :            ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-fixBCOptEdge1.o :               ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-fixBCOptEdge2.o :               ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-fixBCOptEdge3.o :               ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-fixBCOptVerticies.o :           ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-findInterpolationNeighbours.o : ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-findInterpNeighbours.o :        ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-standardDerivative.o :          ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-div.o :                         ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-assignOptTangentialComponent.o :${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+dsg.o :                         dsg.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+dsg2.o :                        dsg2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+dsg3.o :                        dsg3.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+dsgr.o :                        dsgr.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+dsgc4.o :                       dsgc4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+dsgc6.o :                       dsgc6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+laplaceNC.o :                   laplaceNC.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+divScalarGradNC.o :             divScalarGradNC.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+opcoeff.o :                     opcoeff.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+assignBoundaryConditions.o :    assignBoundaryConditions.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+assignOptNeumann.o :            assignOptNeumann.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+assignOptGenDiv.o :             assignOptGenDiv.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+assignOptNormalDer.o :          assignOptNormalDer.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+assignOptNormalComponent.o :    assignOptNormalComponent.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+extrapolateOpt.o :              extrapolateOpt.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+assignCornersOpt.o :            assignCornersOpt.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+fixBCOptEdge1.o :               fixBCOptEdge1.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+fixBCOptEdge2.o :               fixBCOptEdge2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+fixBCOptEdge3.o :               fixBCOptEdge3.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+fixBCOptVerticies.o :           fixBCOptVerticies.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+findInterpolationNeighbours.o : findInterpolationNeighbours.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+findInterpNeighbours.o :        findInterpNeighbours.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+standardDerivative.o :          standardDerivative.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+div.o :                         div.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+assignOptTangentialComponent.o :assignOptTangentialComponent.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
 
 # order 2 coefficient operators
-divScalarGradCoeff2.o :         ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-rCoeff2.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-sCoeff2.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-tCoeff2.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-rrCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-rsCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-rtCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-ssCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-stCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-ttCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xCoeff2.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yCoeff2.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-zCoeff2.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xxCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xyCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xzCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yyCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yzCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-zzCoeff2.o :                    ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-laplacianCoeff2.o :             ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-identityCoeff2.o :              ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+divScalarGradCoeff2.o :         divScalarGradCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rCoeff2.o :                     rCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+sCoeff2.o :                     sCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+tCoeff2.o :                     tCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rrCoeff2.o :                    rrCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rsCoeff2.o :                    rsCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rtCoeff2.o :                    rtCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+ssCoeff2.o :                    ssCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+stCoeff2.o :                    stCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+ttCoeff2.o :                    ttCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xCoeff2.o :                     xCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yCoeff2.o :                     yCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+zCoeff2.o :                     zCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xxCoeff2.o :                    xxCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xyCoeff2.o :                    xyCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xzCoeff2.o :                    xzCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yyCoeff2.o :                    yyCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yzCoeff2.o :                    yzCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+zzCoeff2.o :                    zzCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+laplacianCoeff2.o :             laplacianCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+identityCoeff2.o :              identityCoeff2.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
 
 
 # order 4 coefficient operators
-rCoeff4.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-sCoeff4.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-tCoeff4.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-rrCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-rsCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-rtCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-ssCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-stCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-ttCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xCoeff4.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yCoeff4.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-zCoeff4.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xxCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xyCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xzCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yyCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yzCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-zzCoeff4.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-laplacianCoeff4.o :              ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-divScalarGradCoeff4.o :          ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-identityCoeff4.o :               ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rCoeff4.o :                      rCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+sCoeff4.o :                      sCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+tCoeff4.o :                      tCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rrCoeff4.o :                     rrCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rsCoeff4.o :                     rsCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rtCoeff4.o :                     rtCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+ssCoeff4.o :                     ssCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+stCoeff4.o :                     stCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+ttCoeff4.o :                     ttCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xCoeff4.o :                      xCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yCoeff4.o :                      yCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+zCoeff4.o :                      zCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xxCoeff4.o :                     xxCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xyCoeff4.o :                     xyCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xzCoeff4.o :                     xzCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yyCoeff4.o :                     yyCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yzCoeff4.o :                     yzCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+zzCoeff4.o :                     zzCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+laplacianCoeff4.o :              laplacianCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+divScalarGradCoeff4.o :          divScalarGradCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+identityCoeff4.o :               identityCoeff4.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
 
 # order 6 coefficient operators
-rCoeff6.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-sCoeff6.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-tCoeff6.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-rrCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-rsCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-rtCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-ssCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-stCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-ttCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yCoeff6.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xCoeff6.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-zCoeff6.o :                      ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xxCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xyCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-xzCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yyCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-yzCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-zzCoeff6.o :                     ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-laplacianCoeff6.o :              ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-divScalarGradCoeff6.o :          ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
-identityCoeff6.o :               ${@:.o=.f}; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rCoeff6.o :                      rCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+sCoeff6.o :                      sCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+tCoeff6.o :                      tCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rrCoeff6.o :                     rrCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rsCoeff6.o :                     rsCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+rtCoeff6.o :                     rtCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+ssCoeff6.o :                     ssCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+stCoeff6.o :                     stCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+ttCoeff6.o :                     ttCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yCoeff6.o :                      yCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xCoeff6.o :                      xCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+zCoeff6.o :                      zCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xxCoeff6.o :                     xxCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xyCoeff6.o :                     xyCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+xzCoeff6.o :                     xzCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yyCoeff6.o :                     yyCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+yzCoeff6.o :                     yzCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+zzCoeff6.o :                     zzCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+laplacianCoeff6.o :              laplacianCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+divScalarGradCoeff6.o :          divScalarGradCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
+identityCoeff6.o :               identityCoeff6.f; $(FC) $(FFLAGSGO) -c ${@:.o=.f}
 
 GridFunction4_date: ${fortran_files:.f=.o}
 	  touch $@
@@ -298,7 +298,7 @@ GridFunction4_date: ${fortran_files:.f=.o}
 # The pgf compiler has trouble with derivativeScalarDerivativeNC.f and -O
 #ifort FFLAGS = $(FFLAGSGO)
 
-derivativeScalarDerivativeNC.o : ${@:.o=.f}; $(FC) $(FFLAGS) -c ${@:.o=.f}
+derivativeScalarDerivativeNC.o : derivativeScalarDerivativeNC.f; $(FC) $(FFLAGS) -c ${@:.o=.f}
 
 
 

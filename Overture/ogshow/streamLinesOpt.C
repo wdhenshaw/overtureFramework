@@ -438,7 +438,7 @@ plotStreamLines(GenericGraphicsInterface &gi, const GridCollection & gc,
   real ui[2];  // we interpolate 1 point at a time and 2 component values (u,v)
   int indexGuessp[4]={1,1,0,0};
 
-  glLineWidth(psp.size(GraphicsParameters::streamLineWidth)*psp.size(GraphicsParameters::lineWidth)*
+  ovLineWidth(psp.size(GraphicsParameters::streamLineWidth)*psp.size(GraphicsParameters::lineWidth)*
                 gi.getLineWidthScaleFactor());
     
   for( int i=0; i<nxg; i++ )
@@ -550,7 +550,7 @@ drawAStreamLine(GenericGraphicsInterface &gi, const GridCollection & gc,
   {
     if( debug) printf("***Start a line x=%e, y=%e \n",x,y);
     
-//     glLineWidth(psp.size(GraphicsParameters::streamLineWidth)*psp.size(GraphicsParameters::lineWidth)*
+//     ovLineWidth(psp.size(GraphicsParameters::streamLineWidth)*psp.size(GraphicsParameters::lineWidth)*
 //              gi.getLineWidthScaleFactor());
     if( glLines )
       glBegin(GL_LINES); 
@@ -659,7 +659,7 @@ drawAStreamLine(GenericGraphicsInterface &gi, const GridCollection & gc,
             gi.setColour(GenericGraphicsInterface::textColour);  // arrow colour
             gi.xLabel("V",xScale,yScale,size,0,angle,psp);
 
-            glLineWidth(psp.size(GraphicsParameters::streamLineWidth)*
+            ovLineWidth(psp.size(GraphicsParameters::streamLineWidth)*
                         psp.size(GraphicsParameters::lineWidth)*
                         gi.getLineWidthScaleFactor());
             if( glLines )

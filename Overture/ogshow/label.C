@@ -164,7 +164,7 @@ label(const aString & string,
   else
     setColour(GenericGraphicsInterface::textColour);  
 
-  glLineWidth(parameters.size(lineWidth)*parameters.size(labelLineWidth)*lineWidthScaleFactor[currentWindow]);
+  ovLineWidth(parameters.size(lineWidth)*parameters.size(labelLineWidth)*lineWidthScaleFactor[currentWindow]);
   for( int i=0; i<string.length(); i++ )       
     strokeCharacter(string[i]);  
 //    glutStrokeCharacter(font,string[i]);  // 
@@ -681,7 +681,7 @@ xLabel(const aString & string,
   glTranslate(-xPos,-yPos,0.);                      // translate to center the string 
   glScale(xScale,yScale,1.);
 
-  glLineWidth(parameters.size(lineWidth)*parameters.size(labelLineWidth)*lineWidthScaleFactor[win_number]);
+  ovLineWidth(parameters.size(lineWidth)*parameters.size(labelLineWidth)*lineWidthScaleFactor[win_number]);
   for( int i=firstChar; i<string.length(); i++ )       
     strokeCharacter(string[i]);  
 //    glutStrokeCharacter(font,string[i]);  // 
@@ -797,7 +797,7 @@ xLabel(const aString & string,
   glTranslate(-xPos,-yPos,0.);                      // translate to center the string 
   glScale(xScale,yScale,1.);
 
-  glLineWidth(parameters.size(lineWidth)*parameters.size(labelLineWidth)*lineWidthScaleFactor[win_number]);
+  ovLineWidth(parameters.size(lineWidth)*parameters.size(labelLineWidth)*lineWidthScaleFactor[win_number]);
   for( int i=firstChar; i<string.length(); i++ )       
     strokeCharacter(string[i]);  
 //    glutStrokeCharacter(font,string[i]);  // 

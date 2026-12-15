@@ -235,7 +235,7 @@ plotAxes(const RealArray & xBound_,
   }
   dxmax /= magnificationFactor[win_number]; 
 
-  glLineWidth(parameters.size(lineWidth)*lineWidthScaleFactor[win_number]); // reset
+  ovLineWidth(parameters.size(lineWidth)*lineWidthScaleFactor[win_number]); // reset
   setColour(textColour);
   for( axis=axis1; axis<numberOfDimensions; axis++ )
   {

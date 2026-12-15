@@ -158,12 +158,12 @@ plotMappingBoundaries(GenericGraphicsInterface &gi,
 
   ForBoundary(side,axis)
   {
-    glLineWidth(parameters.size(GraphicsParameters::lineWidth)*3.*
+    ovLineWidth(parameters.size(GraphicsParameters::lineWidth)*3.*
 		gi.getLineWidthScaleFactor());   // make coloured lines 3 times normal
     if( colourOption==0 || mapping.getBoundaryCondition(side,axis)<0 )
     {
       gi.setColour(GenericGraphicsInterface::textColour); 
-      glLineWidth(parameters.size(GraphicsParameters::lineWidth)*2.*
+      ovLineWidth(parameters.size(GraphicsParameters::lineWidth)*2.*
 		  gi.getLineWidthScaleFactor());      // boundary line is twice normal
     }
     else if( parameters.boundaryColourOption==GraphicsParameters::colourByBoundaryCondition  || 
@@ -197,7 +197,7 @@ plotMappingBoundaries(GenericGraphicsInterface &gi,
     }
     glEnd();
   }
-  glLineWidth(parameters.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor() );  // reset
+  ovLineWidth(parameters.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor() );  // reset
 }
 
 //=======================================================================================================
@@ -469,7 +469,7 @@ plotLinesOnSurface(GenericGraphicsInterface &gi,
     gi.setColour(GenericGraphicsInterface::textColour);
   }
 
-  glLineWidth( parameters.size(GraphicsParameters::lineWidth)*
+  ovLineWidth( parameters.size(GraphicsParameters::lineWidth)*
 	       gi.getLineWidthScaleFactor());
   glBegin(GL_LINES);
   for( int dir=1; dir<=2; dir++ )
@@ -538,7 +538,7 @@ plotMappingEdges(GenericGraphicsInterface &gi,
   }
   
 
-  glLineWidth(parameters.size(GraphicsParameters::lineWidth)*2.*gi.getLineWidthScaleFactor());
+  ovLineWidth(parameters.size(GraphicsParameters::lineWidth)*2.*gi.getLineWidthScaleFactor());
  
   if( !maskPoints )
   {

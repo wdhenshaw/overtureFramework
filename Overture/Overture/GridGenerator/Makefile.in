@@ -40,24 +40,24 @@ GridGenerator2_date: $(filesOpt:.C=.o)
 	  touch $@
 
 # Define targets for compiling optimized by default:
-boundaryAdjustment.o : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-Regrid.o             : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-ErrorEstimator.o     : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-classify.o           : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-cutHoles.o           : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-cutHolesNew.o        : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-cutHolesNewer.o      : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-updateRefinement.o   : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-markPointsNeeded.o   : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-CanInterpolate.o     : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-computeOverlap.o     : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-checkOverlap.o       : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-movingUpdate.o       : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-lastChance.o         : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-adjustBoundary.o     : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-explicitHoleCutting.o: ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-InterfaceInfo.o      : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
-matchInterfaces.o    : ${@:.o=.C}; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+boundaryAdjustment.o : boundaryAdjustment.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+Regrid.o             : Regrid.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+ErrorEstimator.o     : ErrorEstimator.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+classify.o           : classify.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+cutHoles.o           : cutHoles.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+cutHolesNew.o        : cutHolesNew.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+cutHolesNewer.o      : cutHolesNewer.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+updateRefinement.o   : updateRefinement.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+markPointsNeeded.o   : markPointsNeeded.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+CanInterpolate.o     : CanInterpolate.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+computeOverlap.o     : computeOverlap.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+checkOverlap.o       : checkOverlap.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+movingUpdate.o       : movingUpdate.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+lastChance.o         : lastChance.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+adjustBoundary.o     : adjustBoundary.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+explicitHoleCutting.o: explicitHoleCutting.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+InterfaceInfo.o      : InterfaceInfo.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
+matchInterfaces.o    : matchInterfaces.C; $(CC) $(CCFLAGSO) -c ${@:.o=.C}
 
 # Always compile these next files optimized
 fortran_files = interpFineFromCoarse.f interpCoarseFromFine.f

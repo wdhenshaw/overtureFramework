@@ -344,7 +344,7 @@ plotPoints(const realArray & points_,
       const int base=points.getBase(0), bound=points.getBound(0);  
       #endif
 
-      glPointSize(pointSize*lineWidthScaleFactor[currentWindow]);   
+      ovPointSize(pointSize*lineWidthScaleFactor[currentWindow]);   
       setColour(pointColour);
       if( !plotSpheres ) glBegin(GL_POINTS);  
       if( rangeDimension==2 )
@@ -593,7 +593,7 @@ plotLines(const realArray & arrows,
 // plot lines
   real cw;
   parameters.get(GraphicsParameters::curveLineWidth, cw);
-  glLineWidth(cw * lineWidthScaleFactor[currentWindow]);
+  ovLineWidth(cw * lineWidthScaleFactor[currentWindow]);
   setColour(lineColour);
 
   glBegin(GL_LINES);  

@@ -697,7 +697,7 @@ pickPoints( RealArray & x,
       glNewList(list,GL_COMPILE);
 
       real pointSize=4.;
-      glPointSize(pointSize);   
+      ovPointSize(pointSize);   
       setColour(textColour);
       glBegin(GL_POINTS);  
       if (numberOfDimensions == 2)

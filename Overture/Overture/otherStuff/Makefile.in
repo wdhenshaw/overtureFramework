@@ -44,14 +44,14 @@ FFLAGS_POLY = $(FFLAGSO)
 #ifort FFLAGS_POLY = $(FFLAGSO) -DIFORT_COMPILER
 
 # compile one at a time to avoid compiler problems
-polyEvaluate3D.o  : ${@:.o=.F}; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.F}
+polyEvaluate3D.o  : polyEvaluate3D.F; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.F}
 
-polyFunction2D5.o : ${@:.o=.f}; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
-polyFunction2D6.o : ${@:.o=.f}; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
-polyFunction3D.o  : ${@:.o=.f}; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
-polyFunction3D4.o : ${@:.o=.f}; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
-polyFunction3D5.o : ${@:.o=.f}; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
-polyFunction3D6.o : ${@:.o=.f}; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
+polyFunction2D5.o : polyFunction2D5.f; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
+polyFunction2D6.o : polyFunction2D6.f; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
+polyFunction3D.o  : polyFunction3D.f; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
+polyFunction3D4.o : polyFunction3D4.f; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
+polyFunction3D5.o : polyFunction3D5.f; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
+polyFunction3D6.o : polyFunction3D6.f; $(FC) $(FFLAGS_POLY) $(EXTRA_FFLAGS) -c ${@:.o=.f}
 
 otherStuff_f_date: $(filesF:.f=.o)
 	  touch $@

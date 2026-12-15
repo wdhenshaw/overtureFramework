@@ -790,7 +790,7 @@ grid3d(GenericGraphicsInterface &gi,
                         else if( psp.blockBoundaryColourOption==GraphicsParameters::defaultColour || true )
                         {
                         }
-                        glLineWidth(psp.size(GraphicsParameters::lineWidth)*2.*gi.getLineWidthScaleFactor());
+                        ovLineWidth(psp.size(GraphicsParameters::lineWidth)*2.*gi.getLineWidthScaleFactor());
                         Index Jv[3], &J1=Jv[0], &J2=Jv[1], &J3=Jv[2];
                         for(axis=axis1; axis<gc.numberOfDimensions(); axis++ ) // plot lines parallel to axis
                         {
@@ -882,7 +882,7 @@ grid3d(GenericGraphicsInterface &gi,
                             const int includeGhost=1;
                             bool ok = ParallelUtility::getLocalArrayBounds(c.mask(),mask,I1a,I2a,I3a,includeGhost);
                             if( !ok ) continue;
-                            glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+                            ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
                             glBegin(GL_LINES);
                             int in1= (isVertexCentered && axis==axis1) ? -side : 0;  // shift for mask
                             int in2= (isVertexCentered && axis==axis2) ? -side : 0;
@@ -1102,7 +1102,7 @@ grid3d(GenericGraphicsInterface &gi,
         	  //  	    printf("grid3d: Start of plotInterpolation loop: OpenGL Error: %s\n", errString);
         	  //  	  }
                         	  gi.setColour(GenericGraphicsInterface::textColour);
-                        	  glPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor());   
+                        	  ovPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor());   
                         	  glBegin(GL_POINTS);  
                         	  int oldInterpolationPointColour=-1;
         	  // for( int i=0; i<numberOfInterpolationPoints; i++ )
@@ -1131,9 +1131,9 @@ grid3d(GenericGraphicsInterface &gi,
                       	{
         	  // Now plot points that use back up interpolation
                         	  gi.setColour(GenericGraphicsInterface::textColour);
-                        	  glPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor());   
+                        	  ovPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor());   
                         	  glBegin(GL_POINTS);  
-        	  // glPointSize(6.*lineWidthScaleFactor[currentWindow]);   
+        	  // ovPointSize(6.*lineWidthScaleFactor[currentWindow]);   
                         	  plotBackupInterp=true;
                         	  int numBackup=0;
         	  // for( int i=0; i<cg.numberOfInterpolationPoints(grid); i++ )
@@ -1282,7 +1282,7 @@ grid3d(GenericGraphicsInterface &gi,
                         else if( psp.blockBoundaryColourOption==GraphicsParameters::defaultColour || true )
                         {
                         }
-                        glLineWidth(psp.size(GraphicsParameters::lineWidth)*2.*gi.getLineWidthScaleFactor());
+                        ovLineWidth(psp.size(GraphicsParameters::lineWidth)*2.*gi.getLineWidthScaleFactor());
                         Index Jv[3], &J1=Jv[0], &J2=Jv[1], &J3=Jv[2];
                         for(axis=axis1; axis<gc.numberOfDimensions(); axis++ ) // plot lines parallel to axis
                         {
@@ -1374,7 +1374,7 @@ grid3d(GenericGraphicsInterface &gi,
                             const int includeGhost=1;
                             bool ok = ParallelUtility::getLocalArrayBounds(c.mask(),mask,I1a,I2a,I3a,includeGhost);
                             if( !ok ) continue;
-                            glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+                            ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
                             glBegin(GL_LINES);
                             int in1= (isVertexCentered && axis==axis1) ? -side : 0;  // shift for mask
                             int in2= (isVertexCentered && axis==axis2) ? -side : 0;
@@ -1603,7 +1603,7 @@ grid3d(GenericGraphicsInterface &gi,
         	  //  	    printf("grid3d: Start of plotInterpolation loop: OpenGL Error: %s\n", errString);
         	  //  	  }
                         	  gi.setColour(GenericGraphicsInterface::textColour);
-                        	  glPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor());   
+                        	  ovPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor());   
                         	  glBegin(GL_POINTS);  
                         	  int oldInterpolationPointColour=-1;
         	  // for( int i=0; i<numberOfInterpolationPoints; i++ )
@@ -1632,9 +1632,9 @@ grid3d(GenericGraphicsInterface &gi,
                       	{
         	  // Now plot points that use back up interpolation
                         	  gi.setColour(GenericGraphicsInterface::textColour);
-                        	  glPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor());   
+                        	  ovPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor());   
                         	  glBegin(GL_POINTS);  
-        	  // glPointSize(6.*lineWidthScaleFactor[currentWindow]);   
+        	  // ovPointSize(6.*lineWidthScaleFactor[currentWindow]);   
                         	  plotBackupInterp=true;
                         	  int numBackup=0;
         	  // for( int i=0; i<cg.numberOfInterpolationPoints(grid); i++ )
@@ -1960,11 +1960,11 @@ surfaceGrid3d(GenericGraphicsInterface &gi, const GridCollection & gc,
                       	    }
                       	    Iva[axis]=c.gridIndexRange(side,axis);
                                     gi.setColour(getGridColour(0,side,axis,grid,gc,gi,psp));
-                      	    glLineWidth(psp.size(GraphicsParameters::lineWidth)*3.*
+                      	    ovLineWidth(psp.size(GraphicsParameters::lineWidth)*3.*
                               			gi.getLineWidthScaleFactor());  // make lines wider so we can see them
                       	    if ( psp.boundaryColourOption==GraphicsParameters::colourBlack )
                       	    {
-                        	      glLineWidth(psp.size(GraphicsParameters::lineWidth)*2.*
+                        	      ovLineWidth(psp.size(GraphicsParameters::lineWidth)*2.*
                                 			  gi.getLineWidthScaleFactor());      // boundaries are twice as thick as other lines
                       	    } 
                       	    else if( psp.boundaryColourOption==GraphicsParameters::defaultColour || 
@@ -2039,14 +2039,14 @@ surfaceGrid3d(GenericGraphicsInterface &gi, const GridCollection & gc,
                       	    glEnd();
                     	  }
                   	}
-                  	glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+                  	ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
                         }
             // 
             // plot grid lines
             // 
                         if( psp.plotGridLines % 2  )
                   	{
-                    	  glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+                    	  ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
                     	  gi.setColour(getGridColour(1,0,0,grid,gc,gi,psp));
                     	  bool cellVertex = (bool)c.isAllVertexCentered();
                     	  bool cellCentre = (bool)c.isAllCellCentered();
@@ -2160,11 +2160,11 @@ surfaceGrid3d(GenericGraphicsInterface &gi, const GridCollection & gc,
                       	    }
                       	    Iva[axis]=c.gridIndexRange(side,axis);
                                     gi.setColour(getGridColour(0,side,axis,grid,gc,gi,psp));
-                      	    glLineWidth(psp.size(GraphicsParameters::lineWidth)*3.*
+                      	    ovLineWidth(psp.size(GraphicsParameters::lineWidth)*3.*
                               			gi.getLineWidthScaleFactor());  // make lines wider so we can see them
                       	    if ( psp.boundaryColourOption==GraphicsParameters::colourBlack )
                       	    {
-                        	      glLineWidth(psp.size(GraphicsParameters::lineWidth)*2.*
+                        	      ovLineWidth(psp.size(GraphicsParameters::lineWidth)*2.*
                                 			  gi.getLineWidthScaleFactor());      // boundaries are twice as thick as other lines
                       	    } 
                       	    else if( psp.boundaryColourOption==GraphicsParameters::defaultColour || 
@@ -2239,14 +2239,14 @@ surfaceGrid3d(GenericGraphicsInterface &gi, const GridCollection & gc,
                       	    glEnd();
                     	  }
                   	}
-                  	glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+                  	ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
                         }
             // 
             // plot grid lines
             // 
                         if( psp.plotGridLines % 2  )
                   	{
-                    	  glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+                    	  ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
                     	  gi.setColour(getGridColour(1,0,0,grid,gc,gi,psp));
                     	  bool cellVertex = (bool)c.isAllVertexCentered();
                     	  bool cellCentre = (bool)c.isAllCellCentered();

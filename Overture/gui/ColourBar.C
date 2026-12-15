@@ -183,10 +183,10 @@ drawColourBar(const int & numberOfContourLevels,
     for( i=0; i<numberOfContourLevels; i+=skipLabel )
     {
       if( ((i+4+100) % 5)/4 == 0 )  // make every fifth line wider
-	glLineWidth(parameters.size(minorContourWidth)*parameters.size(lineWidth)*
+	ovLineWidth(parameters.size(minorContourWidth)*parameters.size(lineWidth)*
 		    lineWidthScaleFactor[currentWindow]); 
       else
-	glLineWidth(parameters.size(majorContourWidth)*parameters.size(lineWidth)*
+	ovLineWidth(parameters.size(majorContourWidth)*parameters.size(lineWidth)*
 		    lineWidthScaleFactor[currentWindow]);  
       if( contourLevelsSpecified )
 	y=yBottom+(yTop-yBottom)*(contourLevels(i)-uMin)/(uMax-uMin);
@@ -201,7 +201,7 @@ drawColourBar(const int & numberOfContourLevels,
       }
       glEnd();
     }
-    glLineWidth(parameters.size(lineWidth)*lineWidthScaleFactor[currentWindow]);   // reset
+    ovLineWidth(parameters.size(lineWidth)*lineWidthScaleFactor[currentWindow]);   // reset
   }
   
   
@@ -342,7 +342,7 @@ draw(const int & numberOfContourLevels_,
   drawLabels();
 
   //..Finish up 
-  glLineWidth( sizeLineWidth * lineWidthScaleFactor ); // reset
+  ovLineWidth( sizeLineWidth * lineWidthScaleFactor ); // reset
 // *AP* the following function is obsolete and does absolutely nothing
 //  _gi->unsetNormalizedCoordinates();  
   glEndList(); // close display
@@ -863,7 +863,7 @@ drawBarLines()
     computeBarLevelLine( r, xa, ya, xb, yb);
     const real barZOffset = .95+ 0.01; //raise the lines so we can see them
     const real width = computeContourLineWidth( i );
-    glLineWidth( width ); //computeContourLineWidth( i ) );
+    ovLineWidth( width ); //computeContourLineWidth( i ) );
     glBegin(GL_LINES);
     glVertex3( xa, ya, barZOffset );
     glVertex3( xb, yb, barZOffset );
@@ -871,7 +871,7 @@ drawBarLines()
 	   i,xa,ya,xb,yb, r, width);
     glEnd();
   }
-  glLineWidth( sizeLineWidth * lineWidthScaleFactor ); // reset
+  ovLineWidth( sizeLineWidth * lineWidthScaleFactor ); // reset
 }
 
 void ColourBar::

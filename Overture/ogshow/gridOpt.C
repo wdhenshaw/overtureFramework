@@ -446,9 +446,9 @@ plotGrid2d(GenericGraphicsInterface &gi, GridCollection & gc,
                         if( plotInterpolationPoints && plotOnThisProcessor )
                         {
                   	gi.setColour(GenericGraphicsInterface::textColour);
-                  	glPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor() );   
+                  	ovPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor() );   
                   	glBegin(GL_POINTS);  
-      //		    glPointSize(5.*lineWidthScaleFactor[currentWindow]);   
+      //		    ovPointSize(5.*lineWidthScaleFactor[currentWindow]);   
       //              printf("plotInterpolationPoints: grid=%i num=%i ptSize=%8.2e -> %8.2e \n",
       //  		   grid,cg.numberOfInterpolationPoints(grid),
       //                     (real)psp.pointSize,psp.pointSize*1.67*gi.getLineWidthScaleFactor());
@@ -493,9 +493,9 @@ plotGrid2d(GenericGraphicsInterface &gi, GridCollection & gc,
             #define MASK(i0,i1,i2) maskp[i0+maskDim0*(i1+maskDim1*(i2))]
       	// setXColour(colourNames[min(grid,numberOfColourNames-1)]);
                   	gi.setColour( GenericGraphicsInterface::textColour); 
-                  	glPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor() );   
+                  	ovPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor() );   
                   	glBegin(GL_POINTS);  
-      //		    glPointSize(6.*lineWidthScaleFactor[currentWindow]);   
+      //		    ovPointSize(6.*lineWidthScaleFactor[currentWindow]);   
                   	for( i=ip.getBase(0); i<=ip.getBound(0); i++ )
                   	{
                     	  if( numberOfDimensions==2 )
@@ -591,7 +591,7 @@ plotGrid2d(GenericGraphicsInterface &gi, GridCollection & gc,
                 if( gridsToPlot(grid)&GraphicsParameters::toggleGrids && plotOnThisProcessor )
                 {
                     gi.setColour(col);
-                    glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+                    ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
                     if( psp.plotGridLines % 2  )
                     {
             //..................Draw Grid Lines...........................
@@ -942,9 +942,9 @@ plotGrid2d(GenericGraphicsInterface &gi, GridCollection & gc,
                             if( plotInterpolationPoints && plotOnThisProcessor )
                             {
                       	gi.setColour(GenericGraphicsInterface::textColour);
-                      	glPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor() );   
+                      	ovPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor() );   
                       	glBegin(GL_POINTS);  
-        //		    glPointSize(5.*lineWidthScaleFactor[currentWindow]);   
+        //		    ovPointSize(5.*lineWidthScaleFactor[currentWindow]);   
         //              printf("plotInterpolationPoints: grid=%i num=%i ptSize=%8.2e -> %8.2e \n",
         //  		   grid,cg.numberOfInterpolationPoints(grid),
         //                     (real)psp.pointSize,psp.pointSize*1.67*gi.getLineWidthScaleFactor());
@@ -989,9 +989,9 @@ plotGrid2d(GenericGraphicsInterface &gi, GridCollection & gc,
                 #define MASK(i0,i1,i2) maskp[i0+maskDim0*(i1+maskDim1*(i2))]
         	// setXColour(colourNames[min(grid,numberOfColourNames-1)]);
                       	gi.setColour( GenericGraphicsInterface::textColour); 
-                      	glPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor() );   
+                      	ovPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor() );   
                       	glBegin(GL_POINTS);  
-        //		    glPointSize(6.*lineWidthScaleFactor[currentWindow]);   
+        //		    ovPointSize(6.*lineWidthScaleFactor[currentWindow]);   
                       	for( i=ip.getBase(0); i<=ip.getBound(0); i++ )
                       	{
                         	  if( numberOfDimensions==2 )
@@ -1095,7 +1095,7 @@ plotGrid2d(GenericGraphicsInterface &gi, GridCollection & gc,
                 if( gridsToPlot(grid)&GraphicsParameters::toggleGrids && plotOnThisProcessor )
                 {
                     gi.setColour(col);
-                    glLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
+                    ovLineWidth(psp.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor());
                     if( psp.plotGridLines % 2  )
                     {
             //..................Draw Grid Lines...........................
@@ -1459,9 +1459,9 @@ plotGrid2d(GenericGraphicsInterface &gi, GridCollection & gc,
                             if( plotInterpolationPoints && plotOnThisProcessor )
                             {
                       	gi.setColour(GenericGraphicsInterface::textColour);
-                      	glPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor() );   
+                      	ovPointSize(psp.pointSize*1.67*gi.getLineWidthScaleFactor() );   
                       	glBegin(GL_POINTS);  
-        //		    glPointSize(5.*lineWidthScaleFactor[currentWindow]);   
+        //		    ovPointSize(5.*lineWidthScaleFactor[currentWindow]);   
         //              printf("plotInterpolationPoints: grid=%i num=%i ptSize=%8.2e -> %8.2e \n",
         //  		   grid,cg.numberOfInterpolationPoints(grid),
         //                     (real)psp.pointSize,psp.pointSize*1.67*gi.getLineWidthScaleFactor());
@@ -1506,9 +1506,9 @@ plotGrid2d(GenericGraphicsInterface &gi, GridCollection & gc,
                 #define MASK(i0,i1,i2) maskp[i0+maskDim0*(i1+maskDim1*(i2))]
         	// setXColour(colourNames[min(grid,numberOfColourNames-1)]);
                       	gi.setColour( GenericGraphicsInterface::textColour); 
-                      	glPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor() );   
+                      	ovPointSize(psp.pointSize*2.*gi.getLineWidthScaleFactor() );   
                       	glBegin(GL_POINTS);  
-        //		    glPointSize(6.*lineWidthScaleFactor[currentWindow]);   
+        //		    ovPointSize(6.*lineWidthScaleFactor[currentWindow]);   
                       	for( i=ip.getBase(0); i<=ip.getBound(0); i++ )
                       	{
                         	  if( numberOfDimensions==2 )

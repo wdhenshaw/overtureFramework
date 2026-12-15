@@ -39,20 +39,20 @@ HypeObjectFiles=HyperbolicMapping.o update.o startCurve.o util.o implicitSolve.o
                 generate.o project.o applyBoundaryConditions.o plot.o stretch.o GridSmoother.o \
                 GridStretcher.o MatchingCurve.o ellipticSmooth.o generateParallel.o
 
-HyperbolicMapping.o       : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-update.o                  : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-startCurve.o              : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-implicitSolve.o           : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-util.o                    : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-generate.o                : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-generateParallel.o        : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-project.o                 : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-applyBoundaryConditions.o : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-plot.o                    : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-stretch.o                 : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-GridSmoother.o            : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-GridStretcher.o           : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
-MatchingCurve.o           : hype/${@:.o=.C}; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+HyperbolicMapping.o       : hype/HyperbolicMapping.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+update.o                  : hype/update.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+startCurve.o              : hype/startCurve.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+implicitSolve.o           : hype/implicitSolve.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+util.o                    : hype/util.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+generate.o                : hype/generate.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+generateParallel.o        : hype/generateParallel.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+project.o                 : hype/project.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+applyBoundaryConditions.o : hype/applyBoundaryConditions.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+plot.o                    : hype/plot.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+stretch.o                 : hype/stretch.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+GridSmoother.o            : hype/GridSmoother.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+GridStretcher.o           : hype/GridStretcher.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
+MatchingCurve.o           : hype/MatchingCurve.C; $(CC) $(CCFLAGS) -c hype/${@:.o=.C}
 
 # ellipticSmooth.o :hype/ellipticSmooth.f; $(FC) $(FFLAGS) -c $?
 # fort77 had trouble with the above line so we do the following
@@ -61,7 +61,7 @@ ellipticSmooth.o : hype/ellipticSmooth.f
 	$(FC) $(FFLAGS) -c ellipticSmooth.f
 
 # Compile this optimized (note extra macro definition)
-nurbs_eval.o : ${@:.o=.F}; $(FC) $(FFLAGSO) -DKK_NRB_BLOCKED -c ${@:.o=.F}
+nurbs_eval.o : nurbs_eval.F; $(FC) $(FFLAGSO) -DKK_NRB_BLOCKED -c ${@:.o=.F}
 #xlc nurbs_eval.o : ${@:.o=.F}; $(FC) $(FFLAGSO) -WF,-DKK_NRB_BLOCKED -c ${@:.o=.F}
 
 Mapping1= ${Source1:.C=.o} 
@@ -89,21 +89,21 @@ filesOpt = stencilWalk.C Inverse.C NurbsMapping.C TrimmedMapping.C nurbsEvaluati
            StretchMapping.C nurbsInterpolate.C
 Mapping_Opt_date: ${filesOpt:.C=.o}
 	  touch $@
-stencilWalk.o          : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-Inverse.o              : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-NurbsMapping.o         : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-nurbsInterpolate       : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-TrimmedMapping.o       : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-nurbsEvaluation.o      : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-dpmInverse.o           : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-dpmScalar.o            : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-dpmMap.o               : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-mappingUtil.o          : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-AnnulusMapping.o       : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-unstructuredProject.o  : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-compositeTopology.o    : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-findNearestGridPoint.o : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
-StretchMapping.o       : ${@:.o=.C}; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+stencilWalk.o          : stencilWalk.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+Inverse.o              : Inverse.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+NurbsMapping.o         : NurbsMapping.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+nurbsInterpolate.o       : nurbsInterpolate.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+TrimmedMapping.o       : TrimmedMapping.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+nurbsEvaluation.o      : nurbsEvaluation.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+dpmInverse.o           : dpmInverse.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+dpmScalar.o            : dpmScalar.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+dpmMap.o               : dpmMap.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+mappingUtil.o          : mappingUtil.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+AnnulusMapping.o       : AnnulusMapping.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+unstructuredProject.o  : unstructuredProject.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+compositeTopology.o    : compositeTopology.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+findNearestGridPoint.o : findNearestGridPoint.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
+StretchMapping.o       : StretchMapping.C; $(CC) $(CCFLAGSOPT) $(CC_SUN5_TEMPLATEFLAG) -c ${@:.o=.C}
 
 
 

@@ -543,12 +543,12 @@ plotGridBoundaries(GenericGraphicsInterface &gi, const GridCollection & gc,
 		(parameters.plotNonPhysicalBoundaries && gc[grid].boundaryCondition(side,axis)==0) ||
 		(parameters.plotBranchCuts            && gc[grid].boundaryCondition(side,axis)<0) )
 	    {
-	      glLineWidth(parameters.size(GraphicsParameters::lineWidth)*boundaryLineWidth*
+	      ovLineWidth(parameters.size(GraphicsParameters::lineWidth)*boundaryLineWidth*
 			  gi.getLineWidthScaleFactor());  // make lines wider so we can see them
 	      if( colourOption==0 || parameters.boundaryColourOption==GraphicsParameters::colourBlack )
 	      {
 		gi.setColour(GenericGraphicsInterface::textColour); 
-		glLineWidth(parameters.size(GraphicsParameters::lineWidth)*boundaryLineWidth*
+		ovLineWidth(parameters.size(GraphicsParameters::lineWidth)*boundaryLineWidth*
 			    gi.getLineWidthScaleFactor());      // boundaries are twice as thick as other lines
 	      }
 	      else if( parameters.boundaryColourOption==GraphicsParameters::colourByBoundaryCondition || 
@@ -667,7 +667,7 @@ plotGridBoundaries(GenericGraphicsInterface &gi, const GridCollection & gc,
 	      glEnd();
 	    }
 	  }
-	  glLineWidth(parameters.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor() );
+	  ovLineWidth(parameters.size(GraphicsParameters::lineWidth)*gi.getLineWidthScaleFactor() );
 	  
 	} // end if plotOnThisProcessor
       }
@@ -2860,7 +2860,7 @@ plotGrid(GenericGraphicsInterface &gi, GridCollection & gc,
 	    
 	      glNewList(pointList,GL_COMPILE);
 	      gi.setColour(GenericGraphicsInterface::textColour);
-	      glPointSize(5.*gi.getLineWidthScaleFactor());   
+	      ovPointSize(5.*gi.getLineWidthScaleFactor());   
 	      glBegin(GL_POINTS);  
 
 	      if( gc.numberOfDimensions()==2 )
