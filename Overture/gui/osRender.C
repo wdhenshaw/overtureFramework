@@ -244,7 +244,13 @@ void *
 getGLProcAddress( const char *name )
 {
 #ifdef OV_USE_X11
-  return (void*)glXGetProcAddressARB( (const GLubyte*)name );
+  // glXGetProcAddress is standard in GLX 1.4; the declaration of glXGetProcAddressARB in glx.h
+  // is skipped by some headers (e.g. if glxext.h was included first)
+  #ifdef GLX_VERSION_1_4
+    return (void*)glXGetProcAddress( (const GLubyte*)name );
+  #else
+    return (void*)glXGetProcAddressARB( (const GLubyte*)name );
+  #endif
 #else
   return NULL;
 #endif
