@@ -30,46 +30,46 @@ CCFLAGSOGMG = $(CCFLAGSO)
 # Don't compile optimized for now:
 # CCFLAGSOGMG = $(CCFLAGS)
 
-assignBoundaryConditionCoefficients.o : ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-buildExtraLevelsNew.o :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-buildExtraLevels.o    :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-boundaryConditions.o  :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-checkGrid.o           :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-coarseToFine.o        :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-defect.o              :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-fineToCoarse.o        :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-lineSmooth.o          :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-ogmgUtil.o            :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-operatorAveraging.o   :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-predefined.o          :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-smooth.o              :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
-smoothBoundary.o      :                 ${@:.o=.C}; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+assignBoundaryConditionCoefficients.o : assignBoundaryConditionCoefficients.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+buildExtraLevelsNew.o :                 buildExtraLevelsNew.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+buildExtraLevels.o    :                 buildExtraLevels.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+boundaryConditions.o  :                 boundaryConditions.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+checkGrid.o           :                 checkGrid.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+coarseToFine.o        :                 coarseToFine.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+defect.o              :                 defect.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+fineToCoarse.o        :                 fineToCoarse.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+lineSmooth.o          :                 lineSmooth.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+ogmgUtil.o            :                 ogmgUtil.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+operatorAveraging.o   :                 operatorAveraging.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+predefined.o          :                 predefined.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+smooth.o              :                 smooth.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
+smoothBoundary.o      :                 smoothBoundary.C; $(CC) $(CCFLAGSOGMG) -c ${@:.o=.C}
 
 # Always compile these next files optimized
 
-defectOpt.o         : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smoothOpt.o         : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-averageOpt.o        : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-bcOpt.o             : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-bc3dOrder4.o        : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-lineSmoothOpt.o     : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-defect2dOrder2.o    : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-defect2dOrder4.o    : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-defect3dOrder2.o    : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-defect3dOrder4.o    : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smoothRB2dOrder2.o  : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smoothRB2dOrder4.o  : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smoothRB3dOrder2.o  : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smoothRB3dOrder4.o  : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smoothJAC2dOrder2.o : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smoothJAC2dOrder4.o : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smoothJAC3dOrder2.o : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smoothJAC3dOrder4.o : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smOpt.o             : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smRB2dOrder2.o      : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smRB2dOrder4.o      : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smRB3dOrder2.o      : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
-smRB3dOrder4.o      : ${@:.o=.f}; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+defectOpt.o         : defectOpt.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smoothOpt.o         : smoothOpt.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+averageOpt.o        : averageOpt.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+bcOpt.o             : bcOpt.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+bc3dOrder4.o        : bc3dOrder4.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+lineSmoothOpt.o     : lineSmoothOpt.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+defect2dOrder2.o    : defect2dOrder2.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+defect2dOrder4.o    : defect2dOrder4.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+defect3dOrder2.o    : defect3dOrder2.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+defect3dOrder4.o    : defect3dOrder4.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smoothRB2dOrder2.o  : smoothRB2dOrder2.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smoothRB2dOrder4.o  : smoothRB2dOrder4.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smoothRB3dOrder2.o  : smoothRB3dOrder2.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smoothRB3dOrder4.o  : smoothRB3dOrder4.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smoothJAC2dOrder2.o : smoothJAC2dOrder2.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smoothJAC2dOrder4.o : smoothJAC2dOrder4.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smoothJAC3dOrder2.o : smoothJAC3dOrder2.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smoothJAC3dOrder4.o : smoothJAC3dOrder4.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smOpt.o             : smOpt.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smRB2dOrder2.o      : smRB2dOrder2.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smRB2dOrder4.o      : smRB2dOrder4.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smRB3dOrder2.o      : smRB3dOrder2.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
+smRB3dOrder4.o      : smRB3dOrder4.f; $(FC) $(FFLAGSO) -c ${@:.o=.f}
 
 SourceF= defectOpt.f smoothOpt.f averageOpt.f bcOpt.f bc3dOrder4.f lineSmoothOpt.f \
          defect2dOrder2.f defect2dOrder4.f defect3dOrder2.f defect3dOrder4.f  \

@@ -55,19 +55,19 @@ filesOpt = grid3d.C contourOpt.C plotMapping.C gridOpt.C contour3dOpt.C streamLi
 Ogshow_Opt_date: ${filesOpt:.C=.o}
 	  touch $@
 
-grid3d.o :                    ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-contourOpt.o :                ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-plotMapping.o :               ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-gridOpt.o :                   ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-contour3dOpt.o :              ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-streamLinesOpt.o :            ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-plotUnstructured.o :          ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-GridStatistics.o :            ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-ParallelUtility.o :           ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-CopyArray.o :                 ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-ParallelGridUtility.o :       ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-getLocalInterpolationData.o : ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
-GhostBoundaryUpdate.o :       ${@:.o=.C}; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+grid3d.o :                    grid3d.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+contourOpt.o :                contourOpt.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+plotMapping.o :               plotMapping.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+gridOpt.o :                   gridOpt.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+contour3dOpt.o :              contour3dOpt.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+streamLinesOpt.o :            streamLinesOpt.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+plotUnstructured.o :          plotUnstructured.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+GridStatistics.o :            GridStatistics.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+ParallelUtility.o :           ParallelUtility.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+CopyArray.o :                 CopyArray.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+ParallelGridUtility.o :       ParallelGridUtility.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+getLocalInterpolationData.o : getLocalInterpolationData.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
+GhostBoundaryUpdate.o :       GhostBoundaryUpdate.C; $(CC) $(CCFLAGSF) -c ${@:.o=.C}
 
 
 
