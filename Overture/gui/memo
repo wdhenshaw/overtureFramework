@@ -100,6 +100,50 @@ If you'd like, I can write offScreenRenderFBO() in osRender.C and rebuild just t
 
 
 
+❯ Ok, so I can pull on linux and test it, correct? The linux version uses the old Mesa, and so I can switch that to a newer OpenGL?
+
+Before answering I'll check how configure decides whether to use Mesa, so my advice for the Linux switch is accurate.
+
+  Ran 2 shell commands
+
+Yes. Pull master on Linux and rebuild, and the new code is used automatically. A few points for each case:
+
+1. With your current old-Mesa build
+
+offScreenRender() now tries the FBO path first in every build. The OSMesa code is still there as a fallback.
+- Mesa 6.5 or later (or another driver with framebuffer objects): the FBO path is used. You'll see offScreenRenderFBO: ... scaling line widths ....
+- Older Mesa (your old defenv points at 6.4.2, which I believe predates framebuffer objects): the log shows offScreenRenderFBO: framebuffer objects are not supported, and the old OSMesa path runs as before. The image will then have unscaled 1-pixel lines, because only the FBO path scales them.
+
+Either way, the log tells you which path ran.
+
+2. Switching to the system OpenGL
+
+You don't need to change the code. configure already handles a modern OpenGL:
+- If gl.h mentions Mesa but src/mesa/main/context.h isn't there (true of any packaged Mesa), it sets OV_USE_MESA 2, the same as on your Mac. If gl.h mentions NVIDIA, it also sets 2. Either way the old OSMesa code is compiled out and the FBO path is used.
+
+Steps:
+1. Install the development packages, for example libgl-dev libglu1-mesa-dev on Ubuntu or mesa-libGL-devel mesa-libGLU-devel on RHEL/Fedora.
+2. Point OpenGL at them. configure looks for libGLU in $OpenGL/lib or $OpenGL/lib64:
+   - RHEL/Fedora: setenv OpenGL /usr works, because the libraries are in /usr/lib64.
+   - Ubuntu/Debian: the libraries are in /usr/lib/x86_64-linux-gnu, which configure won't find. The easiest fix is a directory of links:
+mkdir -p ~/software/OpenGL-system
+ln -s /usr/include ~/software/OpenGL-system/include
+ln -s /usr/lib/x86_64-linux-gnu ~/software/OpenGL-system/lib
+setenv OpenGL ~/software/OpenGL-system
+3. Rerun configure, check that the generated include/OvertureDefine.h has #define OV_USE_MESA 2, then build and run make check.
+4. Run cicTest.cmd and compare the result with your existing Linux cicOS.ppm. The size and layout should match, and the lines should now be thicker.
+
+One limitation: remote displays
+
+The FBO path still needs an X display, because it renders inside the window's GL context.
+- Local display, or a VNC/Xvfb session on the machine: this works with any modern driver, including Mesa's software renderer llvmpipe.
+- ssh -X to another machine: GL usually runs as "indirect GLX", which normally doesn't offer framebuffer objects. The FBO path then reports it isn't supported and falls back to the X-pixmap method. That method was designed for indirect rendering, so it may still work. If it doesn't, use frameBuffer rendering, or run under Xvfb on the remote machine.
+
+Running with no X display at all (using EGL) would be the next step if you need that for batch jobs on clusters.
+
+
+
+
 ***********
 =================================================================================================
 **** Here is a list of the files in Kyle's GUI/src directory
