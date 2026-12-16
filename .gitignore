@@ -74,3 +74,20 @@ Overture/mapping/mbuilder
 Overture/mapping/testNurbsInterpolate
 
 
+#
+# test programs built with the gui and ogshow development Makefiles
+Overture/gui/dia
+Overture/ogshow/decompress
+Overture/ogshow/hc
+Overture/ogshow/nl
+Overture/ogshow/pl
+Overture/ogshow/plotStuff
+Overture/ogshow/ps2ppm
+Overture/ogshow/readShowFile
+Overture/ogshow/small-GI-test
+Overture/ogshow/tbsf
+Overture/ogshow/tds
+Overture/ogshow/togshow
+Overture/ogshow/togshowb
+Overture/ogshow/tsf
+Overture/ogshow/tug
