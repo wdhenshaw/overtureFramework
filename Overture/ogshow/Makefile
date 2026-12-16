@@ -1,5 +1,4 @@
-# include ../config/Makefile.$(VENDOR)
-include ../config/Makefile.intel
+include ../config/Makefile.$(VENDOR)
 
 current = .
 mapping = $(current)/../mapping
@@ -140,7 +139,7 @@ togshow: $(togshow)
         $(togshow) $(CLIBS) $(FLIBS) $(GLIBS)
 
 # try linking without Xlibs ("batch")
-togshowb =  togshow.o Ogshow.o  ../gui/moglNull.o
+togshowb =  togshow.o Ogshow.o  moglNull.o
 togshowb: $(togshowb) 
 	$(CC) $(CCFLAGS) -o togshowb \
         $(togshowb) $(CLIBS) $(FLIBS) $(GLIBS)

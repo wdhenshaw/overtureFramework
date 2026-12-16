@@ -6,6 +6,10 @@
 #       GL_LIBS 
 #       USE_PPP_FLAG   (for P++ : setenv USE_PPP_FLAG "-DUSE_PPP -I${MPI_ROOT}/include")
 #
+# Settings found by the Overture configure script (Fortran, OpenGL, Motif and X libraries for
+# this machine). This must come before cc and CC are set below since make.options sets CC = gcc.
+include $(Overture)/make.options
+
 cc = gcc
 CC = g++
 # take this from the environment: FC = pgf77
@@ -100,8 +104,8 @@ ifeq ($(FC),pgf77)
   FORTRAN_LIBS =-Wl,-rpath,$(PGI_LIB) -L$(PGI_LIB) -lpgftnrtl -lpgmp  -lpgc -lrt -lstd
 endif
 ifeq ($(FC),gfortran)
-  FORTRAN_LIBS = -L/usr/local/gfortran/lib -lgfortran
-  FORTRAN_LIBS = -L/opt/local/lib -lgfortran
+  # use the gfortran library found by configure (in make.options)
+  FORTRAN_LIBS = $(OV_FORTRAN_LIBRARIES)
 endif
 LIB_TARGETS= lib_date libso_date
 LIB_DEPENDENCIES= ../lib/lib_date
@@ -131,7 +135,9 @@ LDFLAGS = -Wl,-rpath,$(Overture)/lib
 RANLIB = ranlib
 SOFLAGS = -shared
 OpenGLibs =$(GL_LIBS)
-GLIBS=  $(OV_PERL_LIBRARIES) -Wl,-rpath,$(OpenGL)/$(LIB64) -L$(OpenGL)/$(LIB64) $(OpenGLibs)  -Wl,-rpath,$(MOTIF)/$(LIB64) -L$(MOTIF)/$(LIB64) -lXm  -lXpm -lXp -Wl,-rpath,$(XLIBS)/$(LIB64) -L$(XLIBS)/$(LIB64) -lXt -lXmu -lXi -lXext -lX11 -lm
+# Use the OpenGL, Motif and X libraries found by configure (in make.options). Newer Macs (Homebrew)
+# do not have libXpm or libXi.
+GLIBS=  $(OV_PERL_LIBRARIES) -Wl,-rpath,$(OV_OPENGL_LIB_DIR) $(OV_OPENGL_LIBRARIES) $(OV_MOTIF_LIBRARIES) $(OV_X_LIBRARIES) -lm
 #
 #
 CLIBS=   $(LDFLAGS) -L$(Overture)/lib $(LibOverture) -Wl,-rpath,$(HDF)/lib -L$(HDF)/lib $(HDF_LIBS)
