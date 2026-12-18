@@ -309,20 +309,20 @@ if( $useGL )
         $contextFile = "$OpenGLibPath/../src/mesa/main/context.h";
         if( -e $contextFile )
         {
-          printf("Mesa off-screen rendering library and $contextFile found. Will build Mesa OS rendering.\n");
+          printf("Mesa off-screen rendering library and $contextFile found. Will build Mesa OS rendering\n");
+          printf("  (used as a fallback; off-screen rendering normally uses OpenGL framebuffer objects).\n");
           $OpenGLibs = "$OpenGLibs -lOSMesa";
         }
         else
         {
-          printf("Mesa file: $contextFile NOT found. Off-screen rendering is disabled\n");
+          printf("Mesa file: $contextFile not found. The old OSMesa off-screen rendering will not be built.\n");
           $length=0;
         }
       }
       # if( $length eq 0 || $machine eq "darwin" ) # *wdh* 081212 -- hopefully this is not needed anymore
       if( $length eq 0 )
       {
-        printf("Mesa off-screen will not be supported since I couldn't find the library and files I need.\n");
-        printf("Using Mesa `OpenGL' but treating it as native OpenGL. (no off-screen rendering)\n");
+        printf("Using Mesa `OpenGL' as native OpenGL (without the old OSMesa off-screen rendering).\n");
         $useMesa="2";
       }
       # osRender.C needs to be changed for the new version
@@ -361,8 +361,26 @@ if( $useGL )
     {
       printf("ERROR: Unable to find OpenGL library libGL, libGLU or libMesaGL in  $OpenGLibPath \n");
       printf("Check the OpenGL environmental variable and try again\n");
-      $numberOfErrors++;  
+      $numberOfErrors++;
+      $openGLNotFound = 1;
     }
+  }
+
+  # Summarize how off-screen hardcopies will be rendered (see gui/osRender.C):
+  #   - OpenGL framebuffer objects (FBO) in the window's context (needs X11 to look up the FBO functions)
+  #   - the old OSMesa method is compiled in only for old Mesa versions (useMesa = newMesa or oldMesa)
+  if( !$openGLNotFound )
+  {
+    $offScreenMethods = $useX11 ? "OpenGL framebuffer objects (FBO)" : "";
+    if( $useMesa eq "newMesa" || $useMesa eq "oldMesa" )
+    {
+      $offScreenMethods = $offScreenMethods ne "" ? "$offScreenMethods, with OSMesa fallback" : "OSMesa";
+    }
+    if( $offScreenMethods eq "" )
+    {
+      $offScreenMethods = "not available (needs X11 or OSMesa)";
+    }
+    printf("Off-screen rendering: $offScreenMethods\n");
   }
   
   # check for the libGLw.a or .so library **** we nolonger require this to be built ****
