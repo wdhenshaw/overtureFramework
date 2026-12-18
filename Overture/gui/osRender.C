@@ -399,23 +399,26 @@ offScreenRenderFBO(const char * fileName,
     glDrawBuffer(GL_COLOR_ATTACHMENT0);
     glReadBuffer(GL_COLOR_ATTACHMENT0);
 
-    // Scale line widths and point sizes so the image looks like the screen. For backward
-    // compatibility this is only done if the user has not changed the "line width scale factor".
+    // Scale line widths and point sizes with the raster size, relative to the default off-screen
+    // resolution of 1024 x 1024 (scale=1 at 1024, 2 at 2048, 0.5 at 512). The smaller side is used
+    // since the plot keeps its aspect ratio and so its size is limited by the smaller side.
+    // The scaling does not depend on the size of the graphics window. For backward compatibility
+    // this is only done if the user has not changed the "line width scale factor".
+    const real defaultRasterResolution=1024.;  // default for rasterResolution and horizontalRasterResolution
     real widthScale=1.;
-    if( lineWidthScaleFactor[currentWindow]==1. && oldViewport[2]>0 && oldViewport[3]>0 )
+    if( lineWidthScaleFactor[currentWindow]==1. )
     {
-      widthScale=min( width/real(oldViewport[2]), height/real(oldViewport[3]) );
-      if( widthScale>1. )
+      widthScale=min(width,height)/defaultRasterResolution;
+      if( widthScale!=1. )
       {
         GLfloat lineRange[2]={1.,1.};
         glGetFloatv(GL_ALIASED_LINE_WIDTH_RANGE,lineRange);
-        printf(" offScreenRenderFBO: scaling line widths and point sizes by %4.2f (max line width=%g)\n"
+        printf(" offScreenRenderFBO: scaling line widths and point sizes by %4.2f (raster %i x %i relative to %g x %g,"
+               " max line width=%g)\n"
                "   (set the `line width scale factor' to turn off this automatic scaling)\n",
-               widthScale,lineRange[1]);
+               widthScale,width,height,defaultRasterResolution,defaultRasterResolution,lineRange[1]);
         ovSetLineWidthRenderScale(widthScale);
       }
-      else
-        widthScale=1.;
     }
 
     glViewport(0,0,width,height);
